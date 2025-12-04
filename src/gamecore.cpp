@@ -42,12 +42,11 @@ GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent)
 
     Sprite* pPersonnage = new Sprite(pixmap);
     m_pScene->addSpriteToScene(pPersonnage);
-    pPersonnage->setPos(m_pScene->width() / 2.0, m_pScene->height() - 100);
+    pPersonnage->setPos(m_pScene->width() / 2.0, m_pScene->height() / 2.0);
     m_pPersonnage = pPersonnage;
 
-    level* level1;
-    loadLevel(level1);
-
+    level* pLevel = new level();
+    pLevel->load(m_pScene, 1);
 
     // Démarre le tick pour que les animations qui en dépendent fonctionnent correctement.
     // Attention : il est important que l'enclenchement du tick soit fait vers la fin de cette fonction,
@@ -135,22 +134,42 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         QRectF perso = m_pPersonnage->sceneBoundingRect();
         QRectF obj   = item->sceneBoundingRect();
 
-        // Collision par LE DESSUS (le perso tombe sur l'objet)
-        bool collisionTop =
-            perso.bottom() >= obj.top() &&
-            perso.bottom() <= obj.top() + 20 &&   // marge de sécurité
-            m_velocityY > 0;                      // on tombe
+        // ------------- Collision par le dessus -------------
+        if (perso.bottom() >= obj.top() &&
+            perso.bottom() <= obj.top() + 20 &&
+            m_velocityY > 0) {
 
-        if (collisionTop) {
-
-            // replacer le joueur juste au-dessus de l’objet
             m_pPersonnage->setY(obj.top() - perso.height());
-
-            // reset saut
             m_velocityY = 0;
             m_isJumping = false;
             onSurface = true;
-            break;
+            }
+
+        // ------------- Collision par le dessous (plafond) -------------
+        else if (perso.top() <= obj.bottom() &&
+                 perso.top() >= obj.bottom() - 20 &&
+                 m_velocityY < 0) {
+
+            m_pPersonnage->setY(obj.bottom());
+            m_velocityY = 0;
+                 }
+
+        // ------------- Collision par la gauche -------------
+        if (perso.left() <= obj.right() &&
+            perso.right() > obj.right() &&
+            perso.bottom() > obj.top() + 2 &&
+            perso.top() < obj.bottom() - 2) {
+
+            m_pPersonnage->setX(obj.right());
+            }
+
+        // ------------- Collision par la droite -------------
+        else if (perso.right() >= obj.left() &&
+                 perso.left() < obj.left() &&
+                 perso.bottom() > obj.top() + 2 &&
+                 perso.top() < obj.bottom() - 2) {
+
+            m_pPersonnage->setX(obj.left() - perso.width());
         }
     }
 
@@ -184,14 +203,4 @@ void GameCore::mouseButtonReleased(QPointF mousePosition, Qt::MouseButtons butto
     emit notifyMouseButtonReleased(mousePosition, buttons);
 }
 
-/*
-void GameCore::loadLevel(level* level) {
-    m_pScene->clear();
-    level->load(m_pScene);
-    m_currentLevel = level;
-}
-*/
 
-
-
-//Test

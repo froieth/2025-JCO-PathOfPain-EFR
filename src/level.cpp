@@ -1,46 +1,36 @@
 #include "level.h"
 #include "gamecore.h"
 
-void loadLevel1(GameScene* scene) {
-    int W = scene->width();
-    int H = scene->height();
+const int EPAISSEUR_MUR = 100;
+const Qt::GlobalColor COULEUR_MUR = Qt::blue;
 
-    // --- murs ---
-    QPixmap wallTexture(20, 20);
-    wallTexture.fill(Qt::gray);
+void level::load(GameScene* scene, int level) {
+    // ------------------------------
+    // MONDE DE BASE
+    // ------------------------------
+    QPixmap pixmapSol(scene->width(), EPAISSEUR_MUR);
+    QPixmap pixmapMur(EPAISSEUR_MUR, scene->height());
+    pixmapSol.fill(COULEUR_MUR);
+    pixmapMur.fill(COULEUR_MUR);
 
-    // Mur gauche
-    Sprite* wallLeft = new Sprite(wallTexture);
-    wallLeft->setPos(0, 0);
-    wallLeft->setScale(H / wallLeft->height());
-    scene->addSpriteToScene(wallLeft);
+    Sprite* pSol = new Sprite(pixmapSol);
+    scene->addSpriteToScene(pSol);
+    pSol->setPos(0, scene->height() - EPAISSEUR_MUR);
 
-    // Mur droit
-    Sprite* wallRight = new Sprite(wallTexture);
-    wallRight->setPos(W - wallRight->width(), 0);
-    wallRight->setScale(H / wallRight->height());
-    scene->addSpriteToScene(wallRight);
+    Sprite* pPlafond = new Sprite(pixmapSol);
+    scene->addSpriteToScene(pPlafond);
+    pPlafond->setPos(0, 0);
 
-    // Plafond
-    Sprite* ceiling = new Sprite(wallTexture);
-    ceiling->setPos(0, 0);
-    ceiling->setScale(W / ceiling->width());
-    scene->addSpriteToScene(ceiling);
+    Sprite* pMurDroite = new Sprite(pixmapMur);
+    scene->addSpriteToScene(pMurDroite);
+    pMurDroite->setPos(scene->width() - EPAISSEUR_MUR, 0);
 
-    // Sol
-    Sprite* floor = new Sprite(wallTexture);
-    floor->setPos(0, H - floor->height());
-    floor->setScale(W / floor->width());
-    scene->addSpriteToScene(floor);
+    Sprite* pMurGauche = new Sprite(pixmapMur);
+    scene->addSpriteToScene(pMurGauche);
+    pMurGauche->setPos(0, 0);
 
-    // --- personnage ---
-    QPixmap pixmap(50, 100);
-    pixmap.fill(Qt::red);
-    Sprite* pPersonnage = new Sprite(pixmap);
-    scene->addSpriteToScene(pPersonnage);
-    pPersonnage->setPos(W / 2.0, H - 100);
-
-    // --- plateformes / obstacles propres au niveau 1 ---
-    // Exemple : ajouter quelques plateformes ou blocs
+    switch(level) {
+        case 1:break;
+    }
 }
 

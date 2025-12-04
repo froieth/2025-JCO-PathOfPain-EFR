@@ -9,13 +9,14 @@
 #include "gamescene.h"
 #include "sprite.h"
 
+
 class level {
 public:
-    void loadLevel1(GameScene* scene);
-
-private:
-    level* m_currentLevel = nullptr;
+    void load(GameScene* scene, int level);
 };
+
+#endif // PATHOFPAIN_LEVEL_H
+
 
 
 
