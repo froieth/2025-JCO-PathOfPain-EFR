@@ -15,7 +15,7 @@
 #include "utilities.h"
 #include "level.h"
 
-const int SCENE_WIDTH = 1280;
+const int SCENE_WIDTH = 1400;// De base c'ets 1280
 const int SCENE_HEIGHT = 720;
 const int PERSONNAGE_SPEED = 500;
 
@@ -23,6 +23,45 @@ const int PERSONNAGE_SPEED = 500;
 //! \param pGameCanvas  GameCanvas pour lequel cet objet travaille.
 //! \param pParent      Pointeur sur le parent (afin d'obtenir une destruction automatique de cet objet).
 GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent) {
+    // Animation static
+    m_animIdle = {
+        "pathOfPain/static/static_1.png",
+        "pathOfPain/static/static_2.png",
+        "pathOfPain/static/static_3.png",
+        "pathOfPain/static/static_2.png",
+        "pathOfPain/static/static_1.png",
+        "pathOfPain/static/static_left_1.png",
+        "pathOfPain/static/static_left_2.png",
+        "pathOfPain/static/static_left_3.png",
+        "pathOfPain/static/static_left_2.png",
+        "pathOfPain/static/static_left_1.png"
+    };
+
+    // Animation droite
+    m_animRight = {
+        "pathOfPain/running/Perso_running_1.png",
+        "pathOfPain/running/Perso_running_2.png",
+        "pathOfPain/running/Perso_running_3.png",
+        "pathOfPain/running/Perso_running_4.png",
+        "pathOfPain/running/Perso_running_5.png",
+        "pathOfPain/running/Perso_running_6.png",
+        "pathOfPain/running/Perso_running_7.png",
+        "pathOfPain/running/Perso_running_8.png"
+    };
+
+    // Animation gauche
+    m_animLeft = {
+        "pathOfPain/running/Perso_running_left_1.png",
+        "pathOfPain/running/Perso_running_left_2.png",
+        "pathOfPain/running/Perso_running_left_3.png",
+        "pathOfPain/running/Perso_running_left_4.png",
+        "pathOfPain/running/Perso_running_left_5.png",
+        "pathOfPain/running/Perso_running_left_6.png",
+        "pathOfPain/running/Perso_running_left_7.png",
+        "pathOfPain/running/Perso_running_left_8.png"
+    };
+
+
 
     // Mémorise l'accès au canvas (qui gère le tick et l'affichage d'une scène)
     m_pGameCanvas = pGameCanvas;
@@ -33,20 +72,20 @@ GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent)
     // Si on veut une scène dont les dimensions correspondent à celle de la fenêtre : createScene(0, 0, pGameCanvas->gameView()->size().width(), pGameCanvas->gameView()->size().height());
     pGameCanvas->setCurrentScene(m_pScene);
 
-    // Trace un rectangle blanc tout autour des limites de la scène.
-    m_pScene->addRect(m_pScene->sceneRect(), QPen(Qt::white));
-
     // Instancier et initialiser les sprite ici :
-    QPixmap pixmap(50, 100);
-    pixmap.fill(Qt::red);
-
-    Sprite* pPersonnage = new Sprite(pixmap);
+    Sprite* pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/static_1.png");
     m_pScene->addSpriteToScene(pPersonnage);
-    pPersonnage->setPos(m_pScene->width() / 2.0, m_pScene->height() / 2.0);
     m_pPersonnage = pPersonnage;
 
-    level* pLevel = new level();
-    pLevel->load(m_pScene, 1);
+/*
+    QPixmap ewafefaw(10, 10);
+    ewafefaw.fill(Qt::red);
+    Sprite* pique = new Sprite(ewafefaw);
+    m_pScene->addSpriteToScene(pique);
+    pique->setPos(500, 500);
+    pPique = pique;
+*/
+    pLevel->load(m_pScene, m_pPersonnage, 1);
 
     // Démarre le tick pour que les animations qui en dépendent fonctionnent correctement.
     // Attention : il est important que l'enclenchement du tick soit fait vers la fin de cette fonction,
@@ -104,8 +143,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
     // ------------------------
     double personnageMovement =
         m_personnageDirection * PERSONNAGE_SPEED * dt;
-
-    m_pPersonnage->setX(m_pPersonnage->x() + personnageMovement);
+        m_pPersonnage->setX(m_pPersonnage->x() + personnageMovement);
 
     if (m_pPersonnage->right() > m_pScene->width())
         m_pPersonnage->setX(m_pScene->width() - m_pPersonnage->width());
@@ -120,58 +158,74 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
     m_pPersonnage->setY(m_pPersonnage->y() + m_velocityY * dt);
 
 
+    //---------------------
+    // CHANGEMENT D'ANIMATION
+    //---------------------
+    if (m_personnageDirection == 1 && m_lastDirection != 1) {
+        playAnimation(m_pPersonnage, m_animRight);
+        m_lastDirection = 1;
+    }
+    else if (m_personnageDirection == -1 && m_lastDirection != -1) {
+        playAnimation(m_pPersonnage, m_animLeft);
+        m_lastDirection = -1;
+    }
+    else if (m_personnageDirection == 0 && m_lastDirection != 0) {
+        playAnimation(m_pPersonnage, m_animIdle);
+        m_lastDirection = 0;
+    }
+
+
     // ------------------------
     //  COLISION AVEC TOUTES LES SURFACES
     // ------------------------
     QList<QGraphicsItem*> collisions = m_pPersonnage->collidingItems();
 
     bool onSurface = false;
+    bool deadThisTick = false;
 
-    for (QGraphicsItem* item : collisions) {
-
-        if (item == nullptr) continue;
+    for(QGraphicsItem* item : collisions) {
+        if(!item) continue;
 
         QRectF perso = m_pPersonnage->sceneBoundingRect();
-        QRectF obj   = item->sceneBoundingRect();
+        QRectF obj = item->sceneBoundingRect();
 
-        // ------------- Collision par le dessus -------------
-        if (perso.bottom() >= obj.top() &&
-            perso.bottom() <= obj.top() + 20 &&
-            m_velocityY > 0) {
+        // --- Détection piques ---
+        QList<Sprite*> m_piques = pLevel->getPiques();
+        for(Sprite* pPique : m_piques) {
+            if(item == pPique) {
+                deadThisTick = true;
+                break;
+            }
+        }
 
+        if(deadThisTick) {
+            m_etatPersonnage = DEAD;
+            break; // ne plus traiter d'autres collisions ce tick
+        }
+
+        // --- Collisions normales (sol, plafond, murs) ---
+        // Dessus
+        if(perso.bottom() >= obj.top() && perso.bottom() <= obj.top() + 20 && m_velocityY > 0){
             m_pPersonnage->setY(obj.top() - perso.height());
             m_velocityY = 0;
             m_isJumping = false;
             onSurface = true;
-            }
-
-        // ------------- Collision par le dessous (plafond) -------------
-        else if (perso.top() <= obj.bottom() &&
-                 perso.top() >= obj.bottom() - 20 &&
-                 m_velocityY < 0) {
-
+        }
+        // Dessous
+        else if(perso.top() <= obj.bottom() && perso.top() >= obj.bottom() - 20 && m_velocityY < 0){
             m_pPersonnage->setY(obj.bottom());
             m_velocityY = 0;
-                 }
-
-        // ------------- Collision par la gauche -------------
-        if (perso.left() <= obj.right() &&
-            perso.right() > obj.right() &&
-            perso.bottom() > obj.top() + 2 &&
-            perso.top() < obj.bottom() - 2) {
-
+        }
+        // Gauche
+        if(perso.left() <= obj.right() && perso.right() > obj.right() && perso.bottom() > obj.top()+2 && perso.top() < obj.bottom()-2){
             m_pPersonnage->setX(obj.right());
-            }
-
-        // ------------- Collision par la droite -------------
-        else if (perso.right() >= obj.left() &&
-                 perso.left() < obj.left() &&
-                 perso.bottom() > obj.top() + 2 &&
-                 perso.top() < obj.bottom() - 2) {
-
+        }
+        // Droite
+        else if(perso.right() >= obj.left() && perso.left() < obj.left() && perso.bottom() > obj.top()+2 && perso.top() < obj.bottom()-2){
             m_pPersonnage->setX(obj.left() - perso.width());
         }
     }
+
 
     // ------------------------
     //  SOL DE LA SCÈNE
@@ -182,6 +236,10 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         m_pPersonnage->setY(groundY);
         m_velocityY = 0;
         m_isJumping = false;
+    }
+
+    if (m_etatPersonnage == DEAD) {
+        resetLevel();
     }
 }
 
@@ -201,6 +259,32 @@ void GameCore::mouseButtonPressed(QPointF mousePosition, Qt::MouseButtons button
 //! Traite le relâchement d'un bouton de la souris.
 void GameCore::mouseButtonReleased(QPointF mousePosition, Qt::MouseButtons buttons) {
     emit notifyMouseButtonReleased(mousePosition, buttons);
+}
+
+void GameCore::playAnimation(Sprite* s, const QStringList& frames) {
+    s->clearAnimationFrames();
+    for (const QString& f : frames)
+        s->addAnimationFrame(GameFramework::imagesPath() + f);
+    s->startAnimation(100);
+}
+
+
+void GameCore::resetLevel() {
+    // Supprime tous les items sauf le personnage si tu veux garder le pointeur
+    QList<QGraphicsItem*> allItems = m_pScene->items();
+    for(QGraphicsItem* item : allItems) {
+        m_pScene->removeItem(item);
+        delete item;
+    }
+
+    // Réinitialise le personnage
+    m_pPersonnage = nullptr;
+    m_pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/static_1.png");
+    m_pScene->addSpriteToScene(m_pPersonnage);
+    m_etatPersonnage = RUNNING;
+
+    // Recharge le level
+    pLevel->load(m_pScene, m_pPersonnage, 1);
 }
 
 

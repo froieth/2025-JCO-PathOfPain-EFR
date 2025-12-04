@@ -34,6 +34,8 @@ public:
     void mouseButtonPressed(QPointF mousePosition, Qt::MouseButtons buttons);
     void mouseButtonReleased(QPointF mousePosition, Qt::MouseButtons buttons);
     void loadLevel();
+    void playAnimation(Sprite* s, const QStringList& frames);
+    void resetLevel();
 
     void tick(long long elapsedTimeInMilliseconds);
 
@@ -44,7 +46,13 @@ public:
     void notifyKeyPressed(int key);
     void notifyKeyReleased(int key);
 
+
 private:
+
+    enum EtatPersonnage {
+        RUNNING,
+        DEAD
+    };
 
     GameCanvas* m_pGameCanvas = nullptr;
     GameScene* m_pScene = nullptr;
@@ -55,6 +63,14 @@ private:
     const double GRAVITY = 1800.0;// Acceleration vers le bas
     const double JUMP_FORCE = 700.0;// Vitesse initiale du saut
     bool m_isJumping = false;// Indique si le personnage est entrain de sauter
+    EtatPersonnage m_etatPersonnage = RUNNING;
+    level* pLevel = new level();
+
+    QStringList m_animIdle;
+    QStringList m_animRight;
+    QStringList m_animLeft;
+    int m_lastDirection = 0; // -1 gauche, 1 droite, 0 idle
+
 
 private slots:
 

@@ -1,10 +1,11 @@
 #include "level.h"
 #include "gamecore.h"
 
+
 const int EPAISSEUR_MUR = 100;
 const Qt::GlobalColor COULEUR_MUR = Qt::blue;
 
-void level::load(GameScene* scene, int level) {
+void level::load(GameScene* scene, Sprite* pPersonnage, int level) {
     // ------------------------------
     // MONDE DE BASE
     // ------------------------------
@@ -29,8 +30,18 @@ void level::load(GameScene* scene, int level) {
     scene->addSpriteToScene(pMurGauche);
     pMurGauche->setPos(0, 0);
 
+
+
     switch(level) {
-        case 1:break;
+        case 1: pPersonnage->setPos(150, scene->height() - EPAISSEUR_MUR - 25);
+            for (int i = 0; i < 3; i++) {
+                Sprite* pPique = pObstacle->getPique();
+                pPique->setPos(600+44*i,600-24);
+                scene->addSpriteToScene(pPique);
+                m_piques.append(pPique);
+            }
+
+            break;
     }
 }
 

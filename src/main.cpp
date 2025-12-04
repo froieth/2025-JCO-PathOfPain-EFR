@@ -205,10 +205,10 @@ int main(int argc, char *argv[])
     }
 
     MainFrm w;
-    w.show();
+    //w.show();
 
     // Pour un mode d'affichage fenêtré, plein écran
-    // w.showMaximized();
+     w.showMaximized();
 
     // Pour un mode d'affichage non-fenêtré, plein écran
     // w.showFullScreen();

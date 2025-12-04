@@ -29,6 +29,8 @@ set(PROJECT_SOURCES
         mainfrm.ui
 		level.cpp
 		level.h
+		obstacle.cpp
+		obstacle.h
 )
 
 
