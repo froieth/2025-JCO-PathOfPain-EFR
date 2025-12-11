@@ -1,8 +1,8 @@
 /**
   Fichier qui contient toute la logique du jeu.
   
-  @author   JCO
-  @date     Février 2014
+  @author   Ethan Froidevaux
+  @date     Décemebre 2025
  */
 #include "gamecore.h"
 
@@ -61,8 +61,6 @@ GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent)
         "pathOfPain/running/Perso_running_left_8.png"
     };
 
-
-
     // Mémorise l'accès au canvas (qui gère le tick et l'affichage d'une scène)
     m_pGameCanvas = pGameCanvas;
 
@@ -81,14 +79,6 @@ GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent)
     m_pScene->addSpriteToScene(pPersonnage);
     m_pPersonnage = pPersonnage;
 
-/*
-    QPixmap ewafefaw(10, 10);
-    ewafefaw.fill(Qt::red);
-    Sprite* pique = new Sprite(ewafefaw);
-    m_pScene->addSpriteToScene(pique);
-    pique->setPos(500, 500);
-    pPique = pique;
-*/
     pLevel = new level();
     pLevel->load(m_pScene, m_pPersonnage, levelActuel);
 
@@ -137,7 +127,7 @@ void GameCore::keyReleased(int key) {
         m_personnageDirection = 0;
     } else if (key == Qt::Key_Right && m_personnageDirection == 1 || key == Qt::Key_D && m_personnageDirection == 1) {
         m_personnageDirection = 0;
-    } else if (key == Qt::Key_R) {
+    } else if (key == Qt::Key_Space) {
         resetLevel();
     }
 }
@@ -145,6 +135,10 @@ void GameCore::keyReleased(int key) {
 //! Cadence.
 //! \param elapsedTimeInMilliseconds  Temps écoulé depuis le dernier appel.
 void GameCore::tick(long long elapsedTimeInMilliseconds) {
+    // Si le personnage est mort, on ne traite RIEN (pas de mouvement, pas de gravité)
+    if (m_etatPersonnage == DEAD) {
+        return;  // ← Sortir immédiatement de tick()
+    }
 
     double dt = elapsedTimeInMilliseconds / 1000.0;
 
@@ -217,7 +211,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
 
         if(deadThisTick) {
             m_etatPersonnage = DEAD;
-            break; // ne plus traiter d'autres collisions ce tick
+            break;
         }
 
         // --- Collisions normales (sol, plafond, murs) ---
@@ -256,7 +250,13 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
     }
 
     if (m_etatPersonnage == DEAD) {
-        resetLevel();
+        displayInformation("Appuyez sur espace pour recommencer");
+        m_pPersonnage->hide();
+        QPointF centerPersonnage(m_pPersonnage->x() + m_pPersonnage->width()/2,
+                   m_pPersonnage->y() + m_pPersonnage->height()/2);
+        createExplosion(centerPersonnage);
+        m_pPersonnage->removeTickHandler();
+        //resetLevel();
     } else if (m_etatPersonnage == WIN) {
         levelActuel++;
         resetLevel();
@@ -292,6 +292,7 @@ void GameCore::playAnimation(Sprite* s, const QStringList& frames) {
 void GameCore::resetLevel() {
     // Nettoyer le niveau actuel
     pLevel->clear(m_pScene);
+    clearInformation();
 
     // Réinitialiser les variables physiques
     m_velocityY = 0;
@@ -311,4 +312,54 @@ void GameCore::resetLevel() {
 
     // Recharger le niveau
     pLevel->load(m_pScene, m_pPersonnage, levelActuel);
+}
+
+
+//! Affiche une explosion à la position donnée.
+//! Cette méthode démontre comment créer un sprite qui affiche une animation et
+//! qui se détruit automatiquement dès que l'animation est terminée.
+//! \param pos Position de l'explosion.
+void GameCore::createExplosion(QPointF pos) {
+    Sprite* pExplosion = new Sprite();
+    for (int imageNumber = 1; imageNumber <= 7; imageNumber++) {
+        pExplosion->addAnimationFrame(GameFramework::imagesPath() +
+        QString("pathOfPain/mort/mort_%1.png").arg(imageNumber));
+    }
+    pExplosion->setAnimationSpeed(25);
+    pExplosion->setOffset(-pExplosion->width()/2, -pExplosion->height()/2);
+    pExplosion->setPos(pos);
+    // Faire en sorte qu'à la fin de l'animation, le sprite est automatiquement détruit.
+    pExplosion->setEmitSignalEndOfAnimationEnabled(true);
+    connect(pExplosion, &Sprite::animationFinished, pExplosion, &Sprite::deleteLater);
+    // Démarrage de l'animation
+    m_pScene->addSpriteToScene(pExplosion);
+    pExplosion->startAnimation();
+}
+
+
+//! Affiche le message d'information donné au centre de l'espace de jeu.
+//! Si un message est déjà affiché, il est remplacé par ce nouveau message.
+//! \param rMessage Message à afficher.
+void GameCore::displayInformation(const QString& rMessage) {
+    clearInformation();
+    // Affichage du message en gras
+    QGraphicsSimpleTextItem* pText = m_pScene->createText(QPointF(0,0),
+    rMessage,
+   50,
+   Qt::white);
+    QFont boldFont = pText->font();
+    boldFont.setBold(true);
+    pText->setFont(boldFont);
+    // Centrage du texte
+    pText->setPos((m_pScene->width() - pText->boundingRect().width()) / 2,
+    m_pScene->height()/2 - 30);
+    m_pDisplayedInformation = pText;
+}
+
+//! Efface le message d'information.
+void GameCore::clearInformation() {
+    if (m_pDisplayedInformation != nullptr) {
+        delete m_pDisplayedInformation;
+        m_pDisplayedInformation = nullptr;
+    }
 }

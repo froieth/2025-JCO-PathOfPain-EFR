@@ -36,6 +36,9 @@ public:
     void loadLevel();
     void playAnimation(Sprite* s, const QStringList& frames);
     void resetLevel();
+    void createExplosion(QPointF pos);
+    void displayInformation(const QString& rMessage);
+    void clearInformation();
 
     void tick(long long elapsedTimeInMilliseconds);
 
@@ -67,6 +70,8 @@ private:
     bool m_isJumping = false;// Indique si le personnage est entrain de sauter
     EtatPersonnage m_etatPersonnage = RUNNING;
     level* pLevel = nullptr;
+
+    QGraphicsItem* m_pDisplayedInformation = nullptr;
 
     QStringList m_animIdle;
     QStringList m_animRight;
