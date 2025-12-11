@@ -3,7 +3,7 @@
 
 
 const int EPAISSEUR_MUR = 100;
-const Qt::GlobalColor COULEUR_MUR = Qt::blue;
+const Qt::GlobalColor COULEUR_MUR = Qt::white;
 
 void level::load(GameScene* scene, Sprite* pPersonnage, int level) {
     // ------------------------------
