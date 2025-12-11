@@ -43,6 +43,22 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
 
             // RECRÉER la porte à chaque load
             pFinishDoor = pFinishPoint->getFinishPoint();
+            pFinishDoor->setPos(1200, 600-14.5);
+            scene->addSpriteToScene(pFinishDoor);
+            break;
+
+        case 2:
+            pPersonnage->setPos(150, scene->height() - EPAISSEUR_MUR - 25);
+
+            for (int i = 0; i < 3; i++) {
+                Sprite* pPique = pObstacle->getPique();
+                pPique->setPos(600+44*i, 600-24);
+                scene->addSpriteToScene(pPique);
+                m_piques.append(pPique);
+            }
+
+            // RECRÉER la porte à chaque load
+            pFinishDoor = pFinishPoint->getFinishPoint();
             pFinishDoor->setPos(900, 600-14.5);
             scene->addSpriteToScene(pFinishDoor);
             break;

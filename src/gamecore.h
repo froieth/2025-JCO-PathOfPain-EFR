@@ -48,6 +48,7 @@ public:
 
 
 private:
+    int levelActuel = 1;
 
     enum EtatPersonnage {
         RUNNING,

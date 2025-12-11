@@ -77,7 +77,7 @@ GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent)
 
 
     // Instancier et initialiser les sprite ici :
-    Sprite* pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/static_1.png");
+    Sprite* pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
     m_pScene->addSpriteToScene(pPersonnage);
     m_pPersonnage = pPersonnage;
 
@@ -90,7 +90,7 @@ GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent)
     pPique = pique;
 */
     pLevel = new level();
-    pLevel->load(m_pScene, m_pPersonnage, 1);
+    pLevel->load(m_pScene, m_pPersonnage, levelActuel);
 
     // Démarre le tick pour que les animations qui en dépendent fonctionnent correctement.
     // Attention : il est important que l'enclenchement du tick soit fait vers la fin de cette fonction,
@@ -111,12 +111,15 @@ GameCore::~GameCore() {
 void GameCore::keyPressed(int key) {
     emit notifyKeyPressed(key);
     switch (key) {
+        case Qt::Key_A:
         case Qt::Key_Left:
             m_personnageDirection = -1;
             break;
+        case Qt::Key_D:
         case Qt::Key_Right:
             m_personnageDirection = 1;
             break;
+        case Qt::Key_W:
         case Qt::Key_Up:
             if (!m_isJumping) {
                 m_velocityY = - JUMP_FORCE;
@@ -130,9 +133,9 @@ void GameCore::keyPressed(int key) {
 //! \param key Numéro de la touche (voir les constantes Qt)
 void GameCore::keyReleased(int key) {
     emit notifyKeyReleased(key);
-    if (key == Qt::Key_Left && m_personnageDirection == -1) {
+    if (key == Qt::Key_Left && m_personnageDirection == -1 || key == Qt::Key_A && m_personnageDirection == -1) {
         m_personnageDirection = 0;
-    } else if (key == Qt::Key_Right && m_personnageDirection == 1) {
+    } else if (key == Qt::Key_Right && m_personnageDirection == 1 || key == Qt::Key_D && m_personnageDirection == 1) {
         m_personnageDirection = 0;
     } else if (key == Qt::Key_R) {
         resetLevel();
@@ -209,6 +212,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         if (item == pLevel->getFinishDoor()) {
             m_pPersonnage->hide();
             pLevel->animationEnd(m_pScene);
+            m_etatPersonnage = WIN;
         }
 
         if(deadThisTick) {
@@ -252,6 +256,9 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
     }
 
     if (m_etatPersonnage == DEAD) {
+        resetLevel();
+    } else if (m_etatPersonnage == WIN) {
+        levelActuel++;
         resetLevel();
     }
 }
@@ -299,9 +306,9 @@ void GameCore::resetLevel() {
         delete m_pPersonnage;
     }
 
-    m_pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/static_1.png");
+    m_pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
     m_pScene->addSpriteToScene(m_pPersonnage);
 
     // Recharger le niveau
-    pLevel->load(m_pScene, m_pPersonnage, 1);
+    pLevel->load(m_pScene, m_pPersonnage, levelActuel);
 }
