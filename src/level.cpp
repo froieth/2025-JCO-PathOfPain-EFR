@@ -40,8 +40,12 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int level) {
                 scene->addSpriteToScene(pPique);
                 m_piques.append(pPique);
             }
-
+            pFinishDoor->setPos(900,600-14.5);
+            scene->addSpriteToScene(pFinishDoor);
             break;
     }
 }
 
+void level::animationEnd(GameScene* scene) {
+    pFinishPoint->changeAnimation(pFinishDoor);
+}

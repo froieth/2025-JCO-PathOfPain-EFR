@@ -71,6 +71,10 @@ GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent)
     // Si on veut une scène dont les dimensions sont proportionnelles à celles de l'écran : createScene(0, 0, SCENE_WIDTH, SCENE_WIDTH / GameFramework::screenRatio());
     // Si on veut une scène dont les dimensions correspondent à celle de la fenêtre : createScene(0, 0, pGameCanvas->gameView()->size().width(), pGameCanvas->gameView()->size().height());
     pGameCanvas->setCurrentScene(m_pScene);
+    // Remettre à la fin pour le fond
+    //m_pScene->setBackgroundColor(Qt::white);
+    //m_pScene->setBackgroundImage(QImage(GameFramework::imagesPath()+"pathOfPain/background/background_1.jpg"));
+
 
     // Instancier et initialiser les sprite ici :
     Sprite* pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/static_1.png");
@@ -129,6 +133,8 @@ void GameCore::keyReleased(int key) {
         m_personnageDirection = 0;
     } else if (key == Qt::Key_Right && m_personnageDirection == 1) {
         m_personnageDirection = 0;
+    } else if (key == Qt::Key_R) {
+        resetLevel();
     }
 }
 
@@ -196,6 +202,12 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
                 deadThisTick = true;
                 break;
             }
+        }
+
+        // --- Détection du finish point ---
+        if (item == pLevel->getFinishDoor()) {
+            m_pPersonnage->hide();
+            pLevel->animationEnd(m_pScene);
         }
 
         if(deadThisTick) {

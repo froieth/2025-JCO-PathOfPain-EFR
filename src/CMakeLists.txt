@@ -31,6 +31,8 @@ set(PROJECT_SOURCES
 		level.h
 		obstacle.cpp
 		obstacle.h
+		FinishPoint.cpp
+		FinishPoint.h
 )
 
 

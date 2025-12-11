@@ -51,7 +51,8 @@ private:
 
     enum EtatPersonnage {
         RUNNING,
-        DEAD
+        DEAD,
+        WIN
     };
 
     GameCanvas* m_pGameCanvas = nullptr;
@@ -70,8 +71,6 @@ private:
     QStringList m_animRight;
     QStringList m_animLeft;
     int m_lastDirection = 0; // -1 gauche, 1 droite, 0 idle
-
-
 private slots:
 
 };
