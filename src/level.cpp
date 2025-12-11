@@ -1,46 +1,117 @@
 #include "level.h"
 #include "gamecore.h"
 
-void loadLevel1(GameScene* scene) {
-    int W = scene->width();
-    int H = scene->height();
 
-    // --- murs ---
-    QPixmap wallTexture(20, 20);
-    wallTexture.fill(Qt::gray);
+const int EPAISSEUR_MUR = 100;
+const Qt::GlobalColor COULEUR_MUR = Qt::white;
 
-    // Mur gauche
-    Sprite* wallLeft = new Sprite(wallTexture);
-    wallLeft->setPos(0, 0);
-    wallLeft->setScale(H / wallLeft->height());
-    scene->addSpriteToScene(wallLeft);
+void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
+    // ------------------------------
+    // MONDE DE BASE
+    // ------------------------------
+    QPixmap pixmapSol(scene->width(), EPAISSEUR_MUR);
+    QPixmap pixmapMur(EPAISSEUR_MUR, scene->height());
+    pixmapSol.fill(COULEUR_MUR);
+    pixmapMur.fill(COULEUR_MUR);
 
-    // Mur droit
-    Sprite* wallRight = new Sprite(wallTexture);
-    wallRight->setPos(W - wallRight->width(), 0);
-    wallRight->setScale(H / wallRight->height());
-    scene->addSpriteToScene(wallRight);
+    m_pSol = new Sprite(pixmapSol);
+    scene->addSpriteToScene(m_pSol);
+    m_pSol->setPos(0, scene->height() - EPAISSEUR_MUR);
 
-    // Plafond
-    Sprite* ceiling = new Sprite(wallTexture);
-    ceiling->setPos(0, 0);
-    ceiling->setScale(W / ceiling->width());
-    scene->addSpriteToScene(ceiling);
+    m_pPlafond = new Sprite(pixmapSol);
+    scene->addSpriteToScene(m_pPlafond);
+    m_pPlafond->setPos(0, 0);
 
-    // Sol
-    Sprite* floor = new Sprite(wallTexture);
-    floor->setPos(0, H - floor->height());
-    floor->setScale(W / floor->width());
-    scene->addSpriteToScene(floor);
+    m_pMurDroite = new Sprite(pixmapMur);
+    scene->addSpriteToScene(m_pMurDroite);
+    m_pMurDroite->setPos(scene->width() - EPAISSEUR_MUR, 0);
 
-    // --- personnage ---
-    QPixmap pixmap(50, 100);
-    pixmap.fill(Qt::red);
-    Sprite* pPersonnage = new Sprite(pixmap);
-    scene->addSpriteToScene(pPersonnage);
-    pPersonnage->setPos(W / 2.0, H - 100);
+    m_pMurGauche = new Sprite(pixmapMur);
+    scene->addSpriteToScene(m_pMurGauche);
+    m_pMurGauche->setPos(0, 0);
 
-    // --- plateformes / obstacles propres au niveau 1 ---
-    // Exemple : ajouter quelques plateformes ou blocs
+    switch(levelNum) {
+        case 1:
+            pPersonnage->setPos(150, scene->height() - EPAISSEUR_MUR - 25);
+
+            for (int i = 0; i < 3; i++) {
+                Sprite* pPique = pObstacle->getPique();
+                pPique->setPos(600+44*i, 600-24);
+                scene->addSpriteToScene(pPique);
+                m_piques.append(pPique);
+            }
+
+            // RECRÉER la porte à chaque load
+            pFinishDoor = pFinishPoint->getFinishPoint();
+            pFinishDoor->setPos(1200, 600-14.5);
+            scene->addSpriteToScene(pFinishDoor);
+            break;
+
+        case 2:
+            pPersonnage->setPos(150, scene->height() - EPAISSEUR_MUR - 25);
+
+            for (int i = 0; i < 3; i++) {
+                Sprite* pPique = pObstacle->getPique();
+                pPique->setPos(600+44*i, 600-24);
+                scene->addSpriteToScene(pPique);
+                m_piques.append(pPique);
+            }
+
+            // RECRÉER la porte à chaque load
+            pFinishDoor = pFinishPoint->getFinishPoint();
+            pFinishDoor->setPos(900, 600-14.5);
+            scene->addSpriteToScene(pFinishDoor);
+            break;
+    }
 }
 
+void level::animationEnd(GameScene* scene) {
+    pFinishPoint->changeAnimation(pFinishDoor);
+}
+
+
+void level::clear(GameScene* scene) {
+    // Supprimer tous les piques
+    for (Sprite* pique : m_piques) {
+        if (pique) {
+            scene->removeSpriteFromScene(pique);
+            delete pique;
+        }
+    }
+    m_piques.clear();
+
+    // Supprimer la porte de fin
+    if (pFinishDoor) {
+        scene->removeSpriteFromScene(pFinishDoor);
+        delete pFinishDoor;
+        pFinishDoor = nullptr;  // Important: remettre à nullptr
+    }
+
+    // Supprimer le sol
+    if (m_pSol) {
+        scene->removeSpriteFromScene(m_pSol);
+        delete m_pSol;
+        m_pSol = nullptr;
+    }
+
+    // Supprimer le plafond
+    if (m_pPlafond) {
+        scene->removeSpriteFromScene(m_pPlafond);
+        delete m_pPlafond;
+        m_pPlafond = nullptr;
+    }
+
+    // Supprimer le mur droit
+    if (m_pMurDroite) {
+        scene->removeSpriteFromScene(m_pMurDroite);
+        delete m_pMurDroite;
+        m_pMurDroite = nullptr;
+    }
+
+    // Supprimer le mur gauche
+    if (m_pMurGauche) {
+        scene->removeSpriteFromScene(m_pMurGauche);
+        delete m_pMurGauche;
+        m_pMurGauche = nullptr;
+    }
+}

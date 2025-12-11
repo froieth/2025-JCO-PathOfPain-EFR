@@ -7,15 +7,37 @@
 #define PATHOFPAIN_LEVEL_H
 
 #include "gamescene.h"
+#include "obstacle.h"
 #include "sprite.h"
+#include "FinishPoint.h"
+
 
 class level {
 public:
-    void loadLevel1(GameScene* scene);
+    void load(GameScene* scene, Sprite* pPersonnage, int level);
+    void animationEnd(GameScene* scene);
+    void clear(GameScene* scene);
+    QList<Sprite*> getPiques() {
+        return m_piques;
+    };
 
+    Sprite* getFinishDoor() {
+        return pFinishDoor;
+    }
 private:
-    level* m_currentLevel = nullptr;
+    obstacle* pObstacle = new obstacle();
+    QList<Sprite*> m_piques;
+    FinishPoint *pFinishPoint = new FinishPoint();
+    Sprite* pFinishDoor = nullptr;
+
+    Sprite* m_pSol = nullptr;
+    Sprite* m_pPlafond = nullptr;
+    Sprite* m_pMurDroite = nullptr;
+    Sprite* m_pMurGauche = nullptr;
 };
+
+#endif // PATHOFPAIN_LEVEL_H
+
 
 
 

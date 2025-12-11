@@ -9,7 +9,6 @@
 
 #include <QObject>
 #include <QPointF>
-
 #include "level.h"
 #include "sprite.h"
 
@@ -34,7 +33,12 @@ public:
     void mouseMoved(QPointF newMousePosition);
     void mouseButtonPressed(QPointF mousePosition, Qt::MouseButtons buttons);
     void mouseButtonReleased(QPointF mousePosition, Qt::MouseButtons buttons);
-    void loadLevel(level* level);
+    void loadLevel();
+    void playAnimation(Sprite* s, const QStringList& frames);
+    void resetLevel();
+    void createExplosion(QPointF pos);
+    void displayInformation(const QString& rMessage);
+    void clearInformation();
 
     void tick(long long elapsedTimeInMilliseconds);
 
@@ -45,20 +49,34 @@ public:
     void notifyKeyPressed(int key);
     void notifyKeyReleased(int key);
 
+
 private:
+    int levelActuel = 1;
+
+    enum EtatPersonnage {
+        RUNNING,
+        DEAD,
+        WIN
+    };
 
     GameCanvas* m_pGameCanvas = nullptr;
     GameScene* m_pScene = nullptr;
 
     Sprite * m_pPersonnage = nullptr;
     int m_personnageDirection = 0;
-    double m_velocityY = 0;          // Vitesse verticale
-    const double GRAVITY = 1800.0;   // Accélération vers le bas (à ajuster)
-    const double JUMP_FORCE = 700.0; // Vitesse initiale du saut
-    bool m_isJumping = false;        // Indique si le personnage est en l'air
-    level* level1 = nullptr;
-    level* m_currentLevel = nullptr;
+    double m_velocityY = 0;// Vitesse verticale
+    const double GRAVITY = 1800.0;// Acceleration vers le bas
+    const double JUMP_FORCE = 700.0;// Vitesse initiale du saut
+    bool m_isJumping = false;// Indique si le personnage est entrain de sauter
+    EtatPersonnage m_etatPersonnage = RUNNING;
+    level* pLevel = nullptr;
 
+    QGraphicsItem* m_pDisplayedInformation = nullptr;
+
+    QStringList m_animIdle;
+    QStringList m_animRight;
+    QStringList m_animLeft;
+    int m_lastDirection = 0; // -1 gauche, 1 droite, 0 idle
 private slots:
 
 };
