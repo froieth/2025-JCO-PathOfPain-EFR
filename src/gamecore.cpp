@@ -89,6 +89,7 @@ GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent)
     pique->setPos(500, 500);
     pPique = pique;
 */
+    pLevel = new level();
     pLevel->load(m_pScene, m_pPersonnage, 1);
 
     // Démarre le tick pour que les animations qui en dépendent fonctionnent correctement.
@@ -282,21 +283,25 @@ void GameCore::playAnimation(Sprite* s, const QStringList& frames) {
 
 
 void GameCore::resetLevel() {
-    // Supprime tous les items sauf le personnage si tu veux garder le pointeur
-    QList<QGraphicsItem*> allItems = m_pScene->items();
-    for(QGraphicsItem* item : allItems) {
-        m_pScene->removeItem(item);
-        delete item;
-    }
+    // Nettoyer le niveau actuel
+    pLevel->clear(m_pScene);
 
-    // Réinitialise le personnage
-    m_pPersonnage = nullptr;
-    m_pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/static_1.png");
-    m_pScene->addSpriteToScene(m_pPersonnage);
+    // Réinitialiser les variables physiques
+    m_velocityY = 0;
+    m_isJumping = false;
+    m_personnageDirection = 0;
+    m_lastDirection = 0;
     m_etatPersonnage = RUNNING;
 
-    // Recharge le level
+    // Recréer le personnage
+    if (m_pPersonnage) {
+        m_pScene->removeSpriteFromScene(m_pPersonnage);
+        delete m_pPersonnage;
+    }
+
+    m_pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/static_1.png");
+    m_pScene->addSpriteToScene(m_pPersonnage);
+
+    // Recharger le niveau
     pLevel->load(m_pScene, m_pPersonnage, 1);
 }
-
-

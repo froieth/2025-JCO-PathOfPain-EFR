@@ -65,7 +65,7 @@ private:
     const double JUMP_FORCE = 700.0;// Vitesse initiale du saut
     bool m_isJumping = false;// Indique si le personnage est entrain de sauter
     EtatPersonnage m_etatPersonnage = RUNNING;
-    level* pLevel = new level();
+    level* pLevel = nullptr;
 
     QStringList m_animIdle;
     QStringList m_animRight;

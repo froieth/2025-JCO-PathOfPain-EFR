@@ -16,6 +16,7 @@ class level {
 public:
     void load(GameScene* scene, Sprite* pPersonnage, int level);
     void animationEnd(GameScene* scene);
+    void clear(GameScene* scene);
     QList<Sprite*> getPiques() {
         return m_piques;
     };
@@ -27,7 +28,12 @@ private:
     obstacle* pObstacle = new obstacle();
     QList<Sprite*> m_piques;
     FinishPoint *pFinishPoint = new FinishPoint();
-    Sprite* pFinishDoor = pFinishPoint->getFinishPoint();
+    Sprite* pFinishDoor = nullptr;
+
+    Sprite* m_pSol = nullptr;
+    Sprite* m_pPlafond = nullptr;
+    Sprite* m_pMurDroite = nullptr;
+    Sprite* m_pMurGauche = nullptr;
 };
 
 #endif // PATHOFPAIN_LEVEL_H
