@@ -17,7 +17,7 @@
 
 const int SCENE_WIDTH = 1400;// De base c'ets 1280
 const int SCENE_HEIGHT = 720;
-const int PERSONNAGE_SPEED = 500;
+const int PERSONNAGE_SPEED = 400;
 
 //! Initialise le contrôleur de jeu.
 //! \param pGameCanvas  GameCanvas pour lequel cet objet travaille.
@@ -128,13 +128,16 @@ void GameCore::keyReleased(int key) {
         m_personnageDirection = 0;
     } else if (key == Qt::Key_Right && m_personnageDirection == 1 || key == Qt::Key_D && m_personnageDirection == 1) {
         m_personnageDirection = 0;
-    } else if (key == Qt::Key_Space) {
-        resetLevel();
-    } else if (key == Qt::Key_R) {
-        if (levelActuel != 1) {
-            levelActuel--;
+    } else {
+        switch (key) {
+            case Qt::Key_R:
+                if (levelActuel != 1) {
+                    levelActuel--;
+                }
+            case Qt::Key_Space:
+                resetLevel();
+                break;
         }
-        resetLevel();
     }
 }
 
@@ -296,8 +299,8 @@ void GameCore::mouseButtonReleased(QPointF mousePosition, Qt::MouseButtons butto
 
 void GameCore::playAnimation(Sprite* s, const QStringList& frames) {
     s->clearAnimationFrames();
-    for (const QString& f : frames)
-        s->addAnimationFrame(GameFramework::imagesPath() + f);
+    for (const QString& frame : frames)
+        s->addAnimationFrame(GameFramework::imagesPath() + frame);
     s->startAnimation(100);
 }
 
@@ -360,13 +363,13 @@ void GameCore::displayInformation(const QString& rMessage) {
     QGraphicsSimpleTextItem* pText = m_pScene->createText(QPointF(0,0),
     rMessage,
    50,
-   Qt::white);
+   Qt::black);
     QFont boldFont = pText->font();
     boldFont.setBold(true);
     pText->setFont(boldFont);
     // Centrage du texte
     pText->setPos((m_pScene->width() - pText->boundingRect().width()) / 2,
-    m_pScene->height()/2 - 30);
+    m_pScene->height()/5);
     m_pDisplayedInformation = pText;
 }
 

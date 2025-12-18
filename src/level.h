@@ -22,6 +22,8 @@ public:
     Sprite* getFinishDoor() {
         return pFinishDoor;
     }
+    int nombreLevel = 3;
+
 private:
     obstacle* pObstacle = new obstacle();
     QList<Sprite*> m_piques;
@@ -33,6 +35,8 @@ private:
     Sprite* m_pPlafond = nullptr;
     Sprite* m_pMurDroite = nullptr;
     Sprite* m_pMurGauche = nullptr;
+    Sprite* m_pLevelNumber = nullptr;
+    Sprite* m_pLevelNumberAcutal = nullptr;
 };
 
 #endif // PATHOFPAIN_LEVEL_H

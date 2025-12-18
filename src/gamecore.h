@@ -65,8 +65,8 @@ private:
     Sprite * m_pPersonnage = nullptr;
     int m_personnageDirection = 0;
     double m_velocityY = 0;// Vitesse verticale
-    const double GRAVITY = 1800.0;// Acceleration vers le bas
-    const double JUMP_FORCE = 700.0;// Vitesse initiale du saut
+    const double GRAVITY = 2000.0;// Acceleration vers le bas
+    const double JUMP_FORCE = 600.0;// Vitesse initiale du saut
     bool m_isJumping = false;// Indique si le personnage est entrain de sauter
     EtatPersonnage m_etatPersonnage = RUNNING;
     level* pLevel = nullptr;
