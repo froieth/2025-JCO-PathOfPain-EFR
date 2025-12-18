@@ -33,6 +33,8 @@ set(PROJECT_SOURCES
 		obstacle.h
 		FinishPoint.cpp
 		FinishPoint.h
+		Trigger.cpp
+		Trigger.h
 )
 
 

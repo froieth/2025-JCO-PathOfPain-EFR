@@ -10,23 +10,22 @@
 #include "obstacle.h"
 #include "sprite.h"
 #include "FinishPoint.h"
-
+#include "trigger.h"
 
 class level {
 public:
     void load(GameScene* scene, Sprite* pPersonnage, int level);
     void animationEnd(GameScene* scene);
     void clear(GameScene* scene);
-    QList<Sprite*> getPiques() {
-        return m_piques;
-    };
-
+    QList<Sprite*> getPiques();
+    QList<Trigger*> getTriggers();
     Sprite* getFinishDoor() {
         return pFinishDoor;
     }
 private:
     obstacle* pObstacle = new obstacle();
     QList<Sprite*> m_piques;
+    QList<Trigger*> m_triggers;
     FinishPoint *pFinishPoint = new FinishPoint();
     Sprite* pFinishDoor = nullptr;
 

@@ -76,6 +76,7 @@ GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent)
 
     // Instancier et initialiser les sprite ici :
     Sprite* pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
+    pPersonnage->setScale(1.3);
     m_pScene->addSpriteToScene(pPersonnage);
     m_pPersonnage = pPersonnage;
 
@@ -129,6 +130,11 @@ void GameCore::keyReleased(int key) {
         m_personnageDirection = 0;
     } else if (key == Qt::Key_Space) {
         resetLevel();
+    } else if (key == Qt::Key_R) {
+        if (levelActuel != 1) {
+            levelActuel--;
+        }
+        resetLevel();
     }
 }
 
@@ -177,7 +183,6 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         playAnimation(m_pPersonnage, m_animIdle);
         m_lastDirection = 0;
     }
-
 
     // ------------------------
     //  COLISION AVEC TOUTES LES SURFACES
@@ -237,6 +242,14 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
     }
 
+    if (m_etatPersonnage == RUNNING) {
+        QRectF playerRect = m_pPersonnage->sceneBoundingRect();
+        QList<Trigger*> triggers = pLevel->getTriggers();
+
+        for (Trigger* trigger : triggers) {
+            trigger->checkTrigger(playerRect);
+        }
+    }
 
     // ------------------------
     //  SOL DE LA SCÈNE
@@ -308,6 +321,7 @@ void GameCore::resetLevel() {
     }
 
     m_pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
+    m_pPersonnage->setScale(1.3);
     m_pScene->addSpriteToScene(m_pPersonnage);
 
     // Recharger le niveau

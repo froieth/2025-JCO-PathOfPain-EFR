@@ -36,14 +36,31 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
 
             for (int i = 0; i < 3; i++) {
                 Sprite* pPique = pObstacle->getPique();
-                pPique->setPos(600+44*i, 600-24);
+                pPique->setPos(600+31*i, 600-10.5);
                 scene->addSpriteToScene(pPique);
                 m_piques.append(pPique);
             }
 
+
+
+            for (int i = 0; i < 2; i++) {
+                m_triggers.append(new Trigger(
+                    QRectF(1130 + i*100, 600 + i*-50, 50, 50),
+                    SPAWN_ENEMIES,
+                    [this, scene, i]() {
+                        Sprite* pPique = pObstacle->getPique();
+                        pPique->setPos(1160 + i*85, 600-10.5);
+                        scene->addSpriteToScene(pPique);
+                        m_piques.append(pPique);
+                    },
+                    true
+                ));
+            }
+
+
             // RECRÉER la porte à chaque load
             pFinishDoor = pFinishPoint->getFinishPoint();
-            pFinishDoor->setPos(1200, 600-14.5);
+            pFinishDoor->setPos(1200, 600-23);
             scene->addSpriteToScene(pFinishDoor);
             break;
 
@@ -52,14 +69,14 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
 
             for (int i = 0; i < 3; i++) {
                 Sprite* pPique = pObstacle->getPique();
-                pPique->setPos(600+44*i, 600-24);
+                pPique->setPos(600+31*i, 600-10.5);
                 scene->addSpriteToScene(pPique);
                 m_piques.append(pPique);
             }
 
             // RECRÉER la porte à chaque load
             pFinishDoor = pFinishPoint->getFinishPoint();
-            pFinishDoor->setPos(900, 600-14.5);
+            pFinishDoor->setPos(900, 600-23);
             scene->addSpriteToScene(pFinishDoor);
             break;
     }
@@ -79,6 +96,9 @@ void level::clear(GameScene* scene) {
         }
     }
     m_piques.clear();
+
+    // Nettoyer les anciens triggers
+    m_triggers.clear();
 
     // Supprimer la porte de fin
     if (pFinishDoor) {
@@ -114,4 +134,12 @@ void level::clear(GameScene* scene) {
         delete m_pMurGauche;
         m_pMurGauche = nullptr;
     }
+}
+
+QList<Sprite*> level::getPiques() {
+    return m_piques;
+}
+
+QList<Trigger*> level::getTriggers() {
+    return m_triggers;
 }
