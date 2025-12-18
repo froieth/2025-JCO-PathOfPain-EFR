@@ -15,7 +15,7 @@ Sprite* obstacle::getPique() {
     pPique->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/pique/pique_6.png");
     pPique->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/pique/pique_7.png");
     pPique->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/pique/pique_8.png");
-    pPique->setScale(0.7);
+    pPique->setScale(1);
     pPique->startAnimation(100);
     return pPique;
 }

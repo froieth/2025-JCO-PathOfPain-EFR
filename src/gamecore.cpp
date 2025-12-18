@@ -11,12 +11,13 @@
 #include <QSettings>
 #include "gamescene.h"
 #include "gamecanvas.h"
+#include "gameview.h"
 #include "resources.h"
 #include "utilities.h"
 #include "level.h"
 
-const int SCENE_WIDTH = 1400;// De base c'ets 1280
-const int SCENE_HEIGHT = 720;
+const int SCENE_WIDTH = 1400;// De base c'est 1280
+const int SCENE_HEIGHT = 800;// De base c'est 720
 const int PERSONNAGE_SPEED = 400;
 
 //! Initialise le contrôleur de jeu.
@@ -144,6 +145,27 @@ void GameCore::keyReleased(int key) {
 //! Cadence.
 //! \param elapsedTimeInMilliseconds  Temps écoulé depuis le dernier appel.
 void GameCore::tick(long long elapsedTimeInMilliseconds) {
+
+    if (m_screenShake) {
+        int intensity = 6;
+
+        int dx = (rand() % (intensity * 2)) - intensity;
+        int dy = (rand() % (intensity * 2)) - intensity;
+
+        m_pGameCanvas->gameView()->move(
+            m_windowOrigin.x() + dx,
+            m_windowOrigin.y() + dy
+        );
+
+        m_shakeTime -= elapsedTimeInMilliseconds;
+        if (m_shakeTime <= 0) {
+            m_screenShake = false;
+            m_pGameCanvas->gameView()->move(m_windowOrigin);
+        }
+    }
+
+
+
     // Si le personnage est mort, on ne traite RIEN (pas de mouvement, pas de gravité)
     if (m_etatPersonnage == DEAD) {
         return;  // ← Sortir immédiatement de tick()
@@ -211,11 +233,22 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
 
         // --- Détection du finish point ---
-        if (item == pLevel->getFinishDoor()) {
+        // Après avoir chargé le niveau
+        Sprite* pFinishDoor = pLevel->getFinishDoor();
+        if(pFinishDoor) {
+            pFinishDoor->setEmitSignalEndOfAnimationEnabled(true);
+            connect(pFinishDoor, &Sprite::animationFinished,
+                    this, &GameCore::onEndAnimationFinished,
+                    Qt::UniqueConnection);
+        }
+
+        if (item == pFinishDoor && m_etatPersonnage != WIN) {
+            startScreenShake(200);
             m_pPersonnage->hide();
             pLevel->animationEnd(m_pScene);
             m_etatPersonnage = WIN;
         }
+
 
         if(deadThisTick) {
             m_etatPersonnage = DEAD;
@@ -273,9 +306,6 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         createExplosion(centerPersonnage);
         m_pPersonnage->removeTickHandler();
         //resetLevel();
-    } else if (m_etatPersonnage == WIN) {
-        levelActuel++;
-        resetLevel();
     }
 }
 
@@ -342,7 +372,7 @@ void GameCore::createExplosion(QPointF pos) {
         pExplosion->addAnimationFrame(GameFramework::imagesPath() +
         QString("pathOfPain/mort/mort_%1.png").arg(imageNumber));
     }
-    pExplosion->setAnimationSpeed(25);
+    pExplosion->setAnimationSpeed(50);
     pExplosion->setOffset(-pExplosion->width()/2, -pExplosion->height()/2);
     pExplosion->setPos(pos);
     // Faire en sorte qu'à la fin de l'animation, le sprite est automatiquement détruit.
@@ -368,8 +398,7 @@ void GameCore::displayInformation(const QString& rMessage) {
     boldFont.setBold(true);
     pText->setFont(boldFont);
     // Centrage du texte
-    pText->setPos((m_pScene->width() - pText->boundingRect().width()) / 2,
-    m_pScene->height()/5);
+    pText->setPos((m_pScene->width() - pText->boundingRect().width()) / 2,75);
     m_pDisplayedInformation = pText;
 }
 
@@ -380,3 +409,19 @@ void GameCore::clearInformation() {
         m_pDisplayedInformation = nullptr;
     }
 }
+
+//! Fais trembler l'écran
+//! @param durationMs La durée du tremblement
+void GameCore::startScreenShake(int durationMs) {
+    m_screenShake = true;
+    m_shakeTime = durationMs;
+    m_windowOrigin = m_pGameCanvas->gameView()->pos();;
+}
+
+//! Change de level
+void GameCore::onEndAnimationFinished() {
+    levelActuel++;
+    // Appelle resetLevel après 50ms pour laisser le signal se terminer proprement
+    QTimer::singleShot(1, this, &GameCore::resetLevel);
+}
+

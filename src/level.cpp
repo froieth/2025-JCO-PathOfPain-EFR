@@ -11,6 +11,7 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
     // ------------------------------
     // MONDE DE BASE
     // ------------------------------
+    /*
     QPixmap pixmapSol(scene->width(), EPAISSEUR_SOL);
     QPixmap pixmapMur(EPAISSEUR_MUR, scene->height());
     pixmapSol.fill(COULEUR_MUR);
@@ -31,11 +32,40 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
     m_pMurGauche = new Sprite(pixmapMur);
     scene->addSpriteToScene(m_pMurGauche);
     m_pMurGauche->setPos(0, 0);
+*/
+
+    for (int i = 0; i < 15; i++) {
+        Sprite* sol = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/mur/sol.png");
+        sol->setScale(3.0);
+        sol->setPos(96*i, scene->height() - 310);
+        scene->addSpriteToScene(sol);
+        m_murs.append(sol);
+
+        Sprite* plafond = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/mur/plafond.png");
+        plafond->setScale(3.0);
+        plafond->setPos(96*i,0);
+        scene->addSpriteToScene(plafond);
+        m_murs.append(plafond);
+    }
+
+    for (int i = 0; i < 1; i++) {
+        Sprite* murDroit = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/mur/mur.png");
+        murDroit->setScale(4.1);
+        murDroit->setPos(0, 295);
+        scene->addSpriteToScene(murDroit);
+        m_murs.append(murDroit);
+
+        Sprite* murGauche = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/mur/mur.png");
+        murGauche->setScale(4.1);
+        murGauche->setPos(scene->width() - 193, 295);
+        scene->addSpriteToScene(murGauche);
+        m_murs.append(murGauche);
+    }
 
     m_pLevelNumber = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Autre.png");
     m_pLevelNumberAcutal = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Actuel.png");
     for (int i = 0; i < nombreLevel; i++) {
-        QPointF level_number_pos(scene->width() / 2 + (i - (nombreLevel - 1) / 2.0) * 50, 280);
+        QPointF level_number_pos(scene->width() / 2 + (i - (nombreLevel - 1) / 2.0) * 50, 200);
         if (levelNum == i + 1) {
             scene->addSpriteToScene(m_pLevelNumberAcutal);
             m_pLevelNumberAcutal->setPos(level_number_pos);
@@ -49,23 +79,29 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
     switch(levelNum) {
         case 1:
 
-            pPersonnage->setPos(150, HAUTEUR_LVL_1);
+            pPersonnage->setPos(250, HAUTEUR_LVL_1);
 
             for (int i = 0; i < 3; i++) {
                 Sprite* pPique = pObstacle->getPique();
-                pPique->setPos(600+31*i, HAUTEUR_LVL_1);
+                pPique->setPos(600+35*i, HAUTEUR_LVL_1 + 2);
                 scene->addSpriteToScene(pPique);
                 m_piques.append(pPique);
             }
 
+            // RECRÉER la porte à chaque load
+            pFinishDoor = pFinishPoint->getFinishPoint();
+            pFinishDoor->setPos(1120, HAUTEUR_LVL_1 - 13);
+            scene->addSpriteToScene(pFinishDoor);
+
+
             // Déclencheur
             for (int i = 0; i < 2; i++) {
                 m_triggers.append(new Trigger(
-                    QRectF(1130 + i*100, HAUTEUR_LVL_1 + i*-50, 50, 50),
+                    QRectF( pFinishDoor->left() - 70 + i*100, HAUTEUR_LVL_1 + i*-50, 50, 50),
                     SPAWN_ENEMIES,
                     [this, scene, i]() {
                         Sprite* pPique = pObstacle->getPique();
-                        pPique->setPos(1160 + i*85, HAUTEUR_LVL_1);
+                        pPique->setPos(pFinishDoor->left() - 40 + i*85, HAUTEUR_LVL_1 + 2);
                         scene->addSpriteToScene(pPique);
                         m_piques.append(pPique);
                     },
@@ -74,25 +110,22 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
             }
 
 
-            // RECRÉER la porte à chaque load
-            pFinishDoor = pFinishPoint->getFinishPoint();
-            pFinishDoor->setPos(1200, HAUTEUR_LVL_1 - 13);
-            scene->addSpriteToScene(pFinishDoor);
+
             break;
 
         case 2:
-            pPersonnage->setPos(150, HAUTEUR_LVL_1);
+            pPersonnage->setPos(250, HAUTEUR_LVL_1);
 
             for (int i = 0; i < 3; i++) {
                 Sprite* pPique = pObstacle->getPique();
-                pPique->setPos(600+31*i, HAUTEUR_LVL_1);
+                pPique->setPos(600+35*i, HAUTEUR_LVL_1 + 2);
                 scene->addSpriteToScene(pPique);
                 m_piques.append(pPique);
             }
 
             // RECRÉER la porte à chaque load
             pFinishDoor = pFinishPoint->getFinishPoint();
-            pFinishDoor->setPos(1200, HAUTEUR_LVL_1 - 13);
+            pFinishDoor->setPos(1100, HAUTEUR_LVL_1 - 13);
             scene->addSpriteToScene(pFinishDoor);
             break;
         case 3:
@@ -116,6 +149,14 @@ void level::clear(GameScene* scene) {
     }
     m_piques.clear();
 
+    for (Sprite* mur : m_murs) {
+        if (mur) {
+            scene->removeSpriteFromScene(mur);
+            delete mur;
+        }
+    }
+    m_murs.clear();
+
     // Nettoyer les anciens triggers
     m_triggers.clear();
 
@@ -124,34 +165,6 @@ void level::clear(GameScene* scene) {
         scene->removeSpriteFromScene(pFinishDoor);
         delete pFinishDoor;
         pFinishDoor = nullptr;  // Important: remettre à nullptr
-    }
-
-    // Supprimer le sol
-    if (m_pSol) {
-        scene->removeSpriteFromScene(m_pSol);
-        delete m_pSol;
-        m_pSol = nullptr;
-    }
-
-    // Supprimer le plafond
-    if (m_pPlafond) {
-        scene->removeSpriteFromScene(m_pPlafond);
-        delete m_pPlafond;
-        m_pPlafond = nullptr;
-    }
-
-    // Supprimer le mur droit
-    if (m_pMurDroite) {
-        scene->removeSpriteFromScene(m_pMurDroite);
-        delete m_pMurDroite;
-        m_pMurDroite = nullptr;
-    }
-
-    // Supprimer le mur gauche
-    if (m_pMurGauche) {
-        scene->removeSpriteFromScene(m_pMurGauche);
-        delete m_pMurGauche;
-        m_pMurGauche = nullptr;
     }
 }
 

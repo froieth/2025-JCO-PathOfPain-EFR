@@ -39,6 +39,7 @@ public:
     void createExplosion(QPointF pos);
     void displayInformation(const QString& rMessage);
     void clearInformation();
+    void startScreenShake(int durationMs);
 
     void tick(long long elapsedTimeInMilliseconds);
 
@@ -77,8 +78,15 @@ private:
     QStringList m_animRight;
     QStringList m_animLeft;
     int m_lastDirection = 0; // -1 gauche, 1 droite, 0 idle
-private slots:
 
+    // Pour faire trembler l'écran
+    bool m_screenShake = false;
+    int m_shakeTime = 0;
+    QPoint m_windowOrigin;
+
+
+private slots:
+    void onEndAnimationFinished();
 };
 
 

@@ -28,13 +28,9 @@ private:
     obstacle* pObstacle = new obstacle();
     QList<Sprite*> m_piques;
     QList<Trigger*> m_triggers;
+    QList<Sprite*> m_murs;
     FinishPoint *pFinishPoint = new FinishPoint();
     Sprite* pFinishDoor = nullptr;
-
-    Sprite* m_pSol = nullptr;
-    Sprite* m_pPlafond = nullptr;
-    Sprite* m_pMurDroite = nullptr;
-    Sprite* m_pMurGauche = nullptr;
     Sprite* m_pLevelNumber = nullptr;
     Sprite* m_pLevelNumberAcutal = nullptr;
 };
