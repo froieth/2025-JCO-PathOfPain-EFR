@@ -11,13 +11,14 @@
 #include <QSettings>
 #include "gamescene.h"
 #include "gamecanvas.h"
+#include "gameview.h"
 #include "resources.h"
 #include "utilities.h"
 #include "level.h"
 
-const int SCENE_WIDTH = 1400;// De base c'ets 1280
-const int SCENE_HEIGHT = 720;
-const int PERSONNAGE_SPEED = 500;
+const int SCENE_WIDTH = 1400;// De base c'est 1280
+const int SCENE_HEIGHT = 800;// De base c'est 720
+const int PERSONNAGE_SPEED = 400;
 
 //! Initialise le contrôleur de jeu.
 //! \param pGameCanvas  GameCanvas pour lequel cet objet travaille.
@@ -76,6 +77,7 @@ GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent)
 
     // Instancier et initialiser les sprite ici :
     Sprite* pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
+    pPersonnage->setScale(1.3);
     m_pScene->addSpriteToScene(pPersonnage);
     m_pPersonnage = pPersonnage;
 
@@ -127,14 +129,43 @@ void GameCore::keyReleased(int key) {
         m_personnageDirection = 0;
     } else if (key == Qt::Key_Right && m_personnageDirection == 1 || key == Qt::Key_D && m_personnageDirection == 1) {
         m_personnageDirection = 0;
-    } else if (key == Qt::Key_Space) {
-        resetLevel();
+    } else {
+        switch (key) {
+            case Qt::Key_R:
+                if (levelActuel != 1) {
+                    levelActuel--;
+                }
+            case Qt::Key_Space:
+                resetLevel();
+                break;
+        }
     }
 }
 
 //! Cadence.
 //! \param elapsedTimeInMilliseconds  Temps écoulé depuis le dernier appel.
 void GameCore::tick(long long elapsedTimeInMilliseconds) {
+
+    if (m_screenShake) {
+        int intensity = 6;
+
+        int dx = (rand() % (intensity * 2)) - intensity;
+        int dy = (rand() % (intensity * 2)) - intensity;
+
+        m_pGameCanvas->gameView()->move(
+            m_windowOrigin.x() + dx,
+            m_windowOrigin.y() + dy
+        );
+
+        m_shakeTime -= elapsedTimeInMilliseconds;
+        if (m_shakeTime <= 0) {
+            m_screenShake = false;
+            m_pGameCanvas->gameView()->move(m_windowOrigin);
+        }
+    }
+
+
+
     // Si le personnage est mort, on ne traite RIEN (pas de mouvement, pas de gravité)
     if (m_etatPersonnage == DEAD) {
         return;  // ← Sortir immédiatement de tick()
@@ -178,7 +209,6 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         m_lastDirection = 0;
     }
 
-
     // ------------------------
     //  COLISION AVEC TOUTES LES SURFACES
     // ------------------------
@@ -203,11 +233,22 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
 
         // --- Détection du finish point ---
-        if (item == pLevel->getFinishDoor()) {
+        // Après avoir chargé le niveau
+        Sprite* pFinishDoor = pLevel->getFinishDoor();
+        if(pFinishDoor) {
+            pFinishDoor->setEmitSignalEndOfAnimationEnabled(true);
+            connect(pFinishDoor, &Sprite::animationFinished,
+                    this, &GameCore::onEndAnimationFinished,
+                    Qt::UniqueConnection);
+        }
+
+        if (item == pFinishDoor && m_etatPersonnage != WIN) {
+            startScreenShake(200);
             m_pPersonnage->hide();
             pLevel->animationEnd(m_pScene);
             m_etatPersonnage = WIN;
         }
+
 
         if(deadThisTick) {
             m_etatPersonnage = DEAD;
@@ -237,6 +278,14 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
     }
 
+    if (m_etatPersonnage == RUNNING) {
+        QRectF playerRect = m_pPersonnage->sceneBoundingRect();
+        QList<Trigger*> triggers = pLevel->getTriggers();
+
+        for (Trigger* trigger : triggers) {
+            trigger->checkTrigger(playerRect);
+        }
+    }
 
     // ------------------------
     //  SOL DE LA SCÈNE
@@ -257,9 +306,6 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         createExplosion(centerPersonnage);
         m_pPersonnage->removeTickHandler();
         //resetLevel();
-    } else if (m_etatPersonnage == WIN) {
-        levelActuel++;
-        resetLevel();
     }
 }
 
@@ -283,8 +329,8 @@ void GameCore::mouseButtonReleased(QPointF mousePosition, Qt::MouseButtons butto
 
 void GameCore::playAnimation(Sprite* s, const QStringList& frames) {
     s->clearAnimationFrames();
-    for (const QString& f : frames)
-        s->addAnimationFrame(GameFramework::imagesPath() + f);
+    for (const QString& frame : frames)
+        s->addAnimationFrame(GameFramework::imagesPath() + frame);
     s->startAnimation(100);
 }
 
@@ -308,6 +354,7 @@ void GameCore::resetLevel() {
     }
 
     m_pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
+    m_pPersonnage->setScale(1.3);
     m_pScene->addSpriteToScene(m_pPersonnage);
 
     // Recharger le niveau
@@ -325,7 +372,7 @@ void GameCore::createExplosion(QPointF pos) {
         pExplosion->addAnimationFrame(GameFramework::imagesPath() +
         QString("pathOfPain/mort/mort_%1.png").arg(imageNumber));
     }
-    pExplosion->setAnimationSpeed(25);
+    pExplosion->setAnimationSpeed(50);
     pExplosion->setOffset(-pExplosion->width()/2, -pExplosion->height()/2);
     pExplosion->setPos(pos);
     // Faire en sorte qu'à la fin de l'animation, le sprite est automatiquement détruit.
@@ -346,13 +393,12 @@ void GameCore::displayInformation(const QString& rMessage) {
     QGraphicsSimpleTextItem* pText = m_pScene->createText(QPointF(0,0),
     rMessage,
    50,
-   Qt::white);
+   Qt::black);
     QFont boldFont = pText->font();
     boldFont.setBold(true);
     pText->setFont(boldFont);
     // Centrage du texte
-    pText->setPos((m_pScene->width() - pText->boundingRect().width()) / 2,
-    m_pScene->height()/2 - 30);
+    pText->setPos((m_pScene->width() - pText->boundingRect().width()) / 2,75);
     m_pDisplayedInformation = pText;
 }
 
@@ -363,3 +409,19 @@ void GameCore::clearInformation() {
         m_pDisplayedInformation = nullptr;
     }
 }
+
+//! Fais trembler l'écran
+//! @param durationMs La durée du tremblement
+void GameCore::startScreenShake(int durationMs) {
+    m_screenShake = true;
+    m_shakeTime = durationMs;
+    m_windowOrigin = m_pGameCanvas->gameView()->pos();;
+}
+
+//! Change de level
+void GameCore::onEndAnimationFinished() {
+    levelActuel++;
+    // Appelle resetLevel après 50ms pour laisser le signal se terminer proprement
+    QTimer::singleShot(1, this, &GameCore::resetLevel);
+}
+

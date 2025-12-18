@@ -39,6 +39,7 @@ public:
     void createExplosion(QPointF pos);
     void displayInformation(const QString& rMessage);
     void clearInformation();
+    void startScreenShake(int durationMs);
 
     void tick(long long elapsedTimeInMilliseconds);
 
@@ -65,8 +66,8 @@ private:
     Sprite * m_pPersonnage = nullptr;
     int m_personnageDirection = 0;
     double m_velocityY = 0;// Vitesse verticale
-    const double GRAVITY = 1800.0;// Acceleration vers le bas
-    const double JUMP_FORCE = 700.0;// Vitesse initiale du saut
+    const double GRAVITY = 2000.0;// Acceleration vers le bas
+    const double JUMP_FORCE = 600.0;// Vitesse initiale du saut
     bool m_isJumping = false;// Indique si le personnage est entrain de sauter
     EtatPersonnage m_etatPersonnage = RUNNING;
     level* pLevel = nullptr;
@@ -77,8 +78,15 @@ private:
     QStringList m_animRight;
     QStringList m_animLeft;
     int m_lastDirection = 0; // -1 gauche, 1 droite, 0 idle
-private slots:
 
+    // Pour faire trembler l'écran
+    bool m_screenShake = false;
+    int m_shakeTime = 0;
+    QPoint m_windowOrigin;
+
+
+private slots:
+    void onEndAnimationFinished();
 };
 
 
