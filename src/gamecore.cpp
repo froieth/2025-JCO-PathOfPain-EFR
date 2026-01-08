@@ -25,12 +25,15 @@ const int PERSONNAGE_SPEED = 400;
 //! \param pParent      Pointeur sur le parent (afin d'obtenir une destruction automatique de cet objet).
 GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent) {
     // Animation static
-    m_animIdle = {
+    m_animIdleRight = {
         "pathOfPain/static/static_1.png",
         "pathOfPain/static/static_2.png",
         "pathOfPain/static/static_3.png",
         "pathOfPain/static/static_2.png",
         "pathOfPain/static/static_1.png",
+    };
+
+    m_animIdleLeft = {
         "pathOfPain/static/static_left_1.png",
         "pathOfPain/static/static_left_2.png",
         "pathOfPain/static/static_left_3.png",
@@ -181,17 +184,26 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
 
     // Changement d'animation du personnage
     if (m_personnageDirection == 1 && m_lastDirection != 1) {
-        playAnimation(m_pPersonnage, m_animRight);
+        // Marche à droite
+        playAnimation(m_pPersonnage, m_animRight, 100);
         m_lastDirection = 1;
     }
     else if (m_personnageDirection == -1 && m_lastDirection != -1) {
-        playAnimation(m_pPersonnage, m_animLeft);
+        // Marche à gauche
+        playAnimation(m_pPersonnage, m_animLeft, 100);
         m_lastDirection = -1;
     }
-    else if (m_personnageDirection == 0 && m_lastDirection != 0) {
-        playAnimation(m_pPersonnage, m_animIdle);
+    else if (m_personnageDirection == 0 && m_lastDirection == 1) {
+        // Statique à droite
+        playAnimation(m_pPersonnage, m_animIdleRight, 150);
         m_lastDirection = 0;
     }
+    else if (m_personnageDirection == 0 && m_lastDirection == -1) {
+        // Statique à gauche
+        playAnimation(m_pPersonnage, m_animIdleLeft, 150);
+        m_lastDirection = 0;
+    }
+
 
     // Collision avec les surface
     QList<QGraphicsItem*> collisions = m_pPersonnage->collidingItems();
@@ -308,11 +320,11 @@ void GameCore::mouseButtonReleased(QPointF mousePosition, Qt::MouseButtons butto
 //! Permet de changer l'animation d'un sprite choisi
 //! @param s Le sprite auquel on veut affecter l'animation
 //! @param frames La liste des frames de l'animation
-void GameCore::playAnimation(Sprite* s, const QStringList& frames) {
+void GameCore::playAnimation(Sprite* s, const QStringList& frames, int frameDuration) {
     s->clearAnimationFrames();
     for (const QString& frame : frames)
         s->addAnimationFrame(GameFramework::imagesPath() + frame);
-    s->startAnimation(100);
+    s->startAnimation(frameDuration);
 }
 
 //! Permet de réinitialisé le level actif

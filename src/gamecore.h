@@ -30,7 +30,7 @@ public:
     void mouseButtonPressed(QPointF mousePosition, Qt::MouseButtons buttons);
     void mouseButtonReleased(QPointF mousePosition, Qt::MouseButtons buttons);
     void loadLevel();
-    void playAnimation(Sprite* s, const QStringList& frames);
+    void playAnimation(Sprite* s, const QStringList& frames, int frameDuration);
     void resetLevel();
     void createExplosion(QPointF pos);
     void displayInformation(const QString& rMessage);
@@ -71,7 +71,8 @@ private:
 
     QGraphicsItem* m_pDisplayedInformation = nullptr;
 
-    QStringList m_animIdle;
+    QStringList m_animIdleRight;
+    QStringList m_animIdleLeft;
     QStringList m_animRight;
     QStringList m_animLeft;
     int m_lastDirection = 0; // -1 gauche, 1 droite, 0 statique

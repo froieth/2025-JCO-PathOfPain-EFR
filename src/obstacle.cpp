@@ -7,6 +7,7 @@
 #include "obstacle.h"
 #include "sprite.h"
 #include "GameScene.h"
+#include "resources.h"
 
 //! @return un pique animé
 Sprite* obstacle::getPique() {

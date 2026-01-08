@@ -1,5 +1,5 @@
 /**
-  Déclaration de la classe level.
+  Déclaration de la classe sprite.
   @author   Ethan Froidevaux
   @date     Décemebre 2025
  */

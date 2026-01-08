@@ -6,6 +6,8 @@
 
 #include "level.h"
 #include "gamecore.h"
+#include "resources.h"
+
 
 
 const int EPAISSEUR_MUR = 100;
@@ -97,6 +99,12 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
             for (int i = 0; i < 3; i++) {
                 Sprite* pPique = pObstacle->getPique();
                 pPique->setPos(600+35*i, HAUTEUR_LVL_1 + 2);
+                if (i == 1) {
+                    QTransform t;
+                    t.scale(-1.f, 1.f); // flip horizontal
+                    pPique->setTransform(t); // Retourne horizontalement
+                    pPique->setPos(600+35*(i+1)+1, HAUTEUR_LVL_1 + 2);
+                }
                 scene->addSpriteToScene(pPique);
                 m_piques.append(pPique);
             }
@@ -132,6 +140,12 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
             for (int i = 0; i < 3; i++) {
                 Sprite* pPique = pObstacle->getPique();
                 pPique->setPos(600+35*i, HAUTEUR_LVL_1 + 2);
+                if (i == 1) {
+                    QTransform t;
+                    t.scale(-1.f, 1.f); // flip horizontal
+                    pPique->setTransform(t); // Retourne horizontalement
+                    pPique->setPos(600+35*(i+1)+1, HAUTEUR_LVL_1 + 2);
+                }
                 scene->addSpriteToScene(pPique);
                 m_piques.append(pPique);
             }
