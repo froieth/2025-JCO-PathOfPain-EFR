@@ -1,6 +1,8 @@
-//
-// Created by froieth on 04.12.2025.
-//
+/**
+  Déclaration de la classe sprite.
+  @author   Ethan Froidevaux
+  @date     Décemebre 2025
+ */
 
 
 #ifndef PATHOFPAIN_LEVEL_H
@@ -17,6 +19,7 @@ public:
     void load(GameScene* scene, Sprite* pPersonnage, int level);
     void animationEnd(GameScene* scene);
     void clear(GameScene* scene);
+    void deletePique(GameScene* scene);
     QList<Sprite*> getPiques();
     QList<Trigger*> getTriggers();
     Sprite* getFinishDoor() {

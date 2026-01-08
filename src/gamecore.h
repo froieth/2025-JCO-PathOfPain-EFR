@@ -1,9 +1,8 @@
 /**
-\file
-  \brief    Déclaration de la classe GameCore.
-  \author   JCO
-  \date     septembre 2018
-*/
+  Déclaration de la classe gamecore.
+  @author   Ethan Froidevaux
+  @date     Décemebre 2025
+ */
 #ifndef GAMECORE_H
 #define GAMECORE_H
 
@@ -17,9 +16,6 @@ class GameCanvas;
 class GameScene;
 
 //! \brief Classe qui gère la logique du jeu.
-//!
-//! Dans son état actuel, cette classe crée une scène vide, délimite
-//! sa surface avec une ligne blanche puis démarre la cadence du jeu.
 class GameCore : public QObject
 {
     Q_OBJECT
@@ -34,7 +30,7 @@ public:
     void mouseButtonPressed(QPointF mousePosition, Qt::MouseButtons buttons);
     void mouseButtonReleased(QPointF mousePosition, Qt::MouseButtons buttons);
     void loadLevel();
-    void playAnimation(Sprite* s, const QStringList& frames);
+    void playAnimation(Sprite* s, const QStringList& frames, int frameDuration);
     void resetLevel();
     void createExplosion(QPointF pos);
     void displayInformation(const QString& rMessage);
@@ -57,7 +53,8 @@ private:
     enum EtatPersonnage {
         RUNNING,
         DEAD,
-        WIN
+        WIN,
+        END
     };
 
     GameCanvas* m_pGameCanvas = nullptr;
@@ -65,19 +62,20 @@ private:
 
     Sprite * m_pPersonnage = nullptr;
     int m_personnageDirection = 0;
-    double m_velocityY = 0;// Vitesse verticale
+    double m_velocityY = 0;// Vitesse axe y
     const double GRAVITY = 2000.0;// Acceleration vers le bas
-    const double JUMP_FORCE = 600.0;// Vitesse initiale du saut
+    const double JUMP_FORCE = 600.0;// Vitesse de base du saut
     bool m_isJumping = false;// Indique si le personnage est entrain de sauter
     EtatPersonnage m_etatPersonnage = RUNNING;
     level* pLevel = nullptr;
 
     QGraphicsItem* m_pDisplayedInformation = nullptr;
 
-    QStringList m_animIdle;
+    QStringList m_animIdleRight;
+    QStringList m_animIdleLeft;
     QStringList m_animRight;
     QStringList m_animLeft;
-    int m_lastDirection = 0; // -1 gauche, 1 droite, 0 idle
+    int m_lastDirection = 0; // -1 gauche, 1 droite, 0 statique
 
     // Pour faire trembler l'écran
     bool m_screenShake = false;
