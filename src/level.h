@@ -1,6 +1,8 @@
-//
-// Created by froieth on 04.12.2025.
-//
+/**
+  Déclaration de la classe level.
+  @author   Ethan Froidevaux
+  @date     Décemebre 2025
+ */
 
 
 #ifndef PATHOFPAIN_LEVEL_H

@@ -1,6 +1,8 @@
-//
-// Created by froieth on 11.12.2025.
-//
+/**
+  Définition de la classe finishpoint.
+  @author   Ethan Froidevaux
+  @date     Décemebre 2025
+ */
 
 #include "FinishPoint.h"
 #include "resources.h"
@@ -21,12 +23,6 @@ void FinishPoint::changeAnimation(Sprite* s) {
     s->setScale(1.3);
     s->startAnimationOnce(100);
     s->setEmitSignalEndOfAnimationEnabled(true);
-    {
-        // TODO : faire pour que quand l'animation est fini ce soit la dernière frame qui soit affiché
-        //s->clearAnimationFrames();
-        //s->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/finishPoint/DoorAnimation_Finish_4.png");
-        //s->startAnimationOnce(100);
-    }
 }
 
 

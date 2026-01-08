@@ -1,6 +1,8 @@
-//
-// Created by froieth on 11.12.2025.
-//
+/**
+  Déclaration de la classe finishpoint.
+  @author   Ethan Froidevaux
+  @date     Décemebre 2025
+ */
 
 #ifndef PATHOFPAIN_FINISHPOINT_H
 #define PATHOFPAIN_FINISHPOINT_H

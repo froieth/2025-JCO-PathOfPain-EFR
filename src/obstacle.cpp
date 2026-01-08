@@ -1,12 +1,16 @@
-//
-// Created by froieth on 04.12.2025.
-//
+/**
+  Dénfinition de la classe obstacle.
+  @author   Ethan Froidevaux
+  @date     Décemebre 2025
+ */
 
 #include "obstacle.h"
 #include "sprite.h"
 #include "GameScene.h"
 
+//! @return un pique animé
 Sprite* obstacle::getPique() {
+    // Initialisation d'un pique
     Sprite* pPique = new Sprite(GameFramework::imagesPath() + "pathOfPain/pique/pique_1.png");
     pPique->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/pique/pique_2.png");
     pPique->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/pique/pique_3.png");

@@ -1,3 +1,9 @@
+/**
+  Définition de la classe level.
+  @author   Ethan Froidevaux
+  @date     Décemebre 2025
+ */
+
 #include "level.h"
 #include "gamecore.h"
 
@@ -35,12 +41,14 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
 */
 
     for (int i = 0; i < 15; i++) {
+        // Ajout du sol
         Sprite* sol = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/mur/sol.png");
         sol->setScale(3.0);
         sol->setPos(96*i, scene->height() - 310);
         scene->addSpriteToScene(sol);
         m_murs.append(sol);
 
+        // Ajout du plafond
         Sprite* plafond = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/mur/plafond.png");
         plafond->setScale(3.0);
         plafond->setPos(96*i,0);
@@ -49,12 +57,14 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
     }
 
     for (int i = 0; i < 1; i++) {
+        // Ajout du mur de gauche
         Sprite* murDroit = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/mur/mur.png");
         murDroit->setScale(4.1);
         murDroit->setPos(0, 295);
         scene->addSpriteToScene(murDroit);
         m_murs.append(murDroit);
 
+        // Ajout du mur de droite
         Sprite* murGauche = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/mur/mur.png");
         murGauche->setScale(4.1);
         murGauche->setPos(scene->width() - 193, 295);
@@ -62,8 +72,10 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
         m_murs.append(murGauche);
     }
 
+    // Affichage du level actuel
     m_pLevelNumber = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Autre.png");
     m_pLevelNumberAcutal = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Actuel.png");
+    // Calcule où l'affichage du level doit être affiché
     for (int i = 0; i < nombreLevel; i++) {
         QPointF level_number_pos(scene->width() / 2 + (i - (nombreLevel - 1) / 2.0) * 50, 200);
         if (levelNum == i + 1) {
@@ -76,6 +88,7 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
         }
     }
 
+    // Charge le level actuel
     switch(levelNum) {
         case 1:
 
@@ -134,11 +147,14 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
     }
 }
 
+//! Change l'animation de la porte
+//! @param scene La scene principale
 void level::animationEnd(GameScene* scene) {
     pFinishPoint->changeAnimation(pFinishDoor);
 }
 
-
+//! Supprime tout les éléments du level
+//! @param scene La scene principale
 void level::clear(GameScene* scene) {
     // Supprimer tous les piques
     for (Sprite* pique : m_piques) {
@@ -164,14 +180,18 @@ void level::clear(GameScene* scene) {
     if (pFinishDoor) {
         scene->removeSpriteFromScene(pFinishDoor);
         delete pFinishDoor;
-        pFinishDoor = nullptr;  // Important: remettre à nullptr
+        pFinishDoor = nullptr;
     }
 }
 
+//! Cette fonction permet de détecter les piques dans gamecore
+//! @return la liste des piques ajouter au level
 QList<Sprite*> level::getPiques() {
     return m_piques;
 }
 
+//! Cette fonction permet de détecter les trigger dans gamecore
+//! @return la liste des trigger ajouter au level
 QList<Trigger*> level::getTriggers() {
     return m_triggers;
 }

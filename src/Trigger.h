@@ -1,6 +1,8 @@
-//
-// Created by froieth on 18.12.2025.
-//
+/**
+  Déclaration de la classe trigger.
+  @author   Ethan Froidevaux
+  @date     Décemebre 2025
+ */
 
 #ifndef PATHOFPAIN_TRIGGER_H
 #define PATHOFPAIN_TRIGGER_H

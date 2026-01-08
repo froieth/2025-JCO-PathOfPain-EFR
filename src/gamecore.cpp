@@ -62,20 +62,14 @@ GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent)
         "pathOfPain/running/Perso_running_left_8.png"
     };
 
-    // Mémorise l'accès au canvas (qui gère le tick et l'affichage d'une scène)
+    // Accès au canvas
     m_pGameCanvas = pGameCanvas;
 
-    // Créé la scène de base et indique au canvas qu'il faut l'afficher.
+    // Créé la scène de base
     m_pScene = pGameCanvas->createScene(0, 0, SCENE_WIDTH, SCENE_HEIGHT);
-    // Si on veut une scène dont les dimensions sont proportionnelles à celles de l'écran : createScene(0, 0, SCENE_WIDTH, SCENE_WIDTH / GameFramework::screenRatio());
-    // Si on veut une scène dont les dimensions correspondent à celle de la fenêtre : createScene(0, 0, pGameCanvas->gameView()->size().width(), pGameCanvas->gameView()->size().height());
     pGameCanvas->setCurrentScene(m_pScene);
-    // Remettre à la fin pour le fond
-    //m_pScene->setBackgroundColor(Qt::white);
-    //m_pScene->setBackgroundImage(QImage(GameFramework::imagesPath()+"pathOfPain/background/background_1.jpg"));
 
-
-    // Instancier et initialiser les sprite ici :
+    // Sprite du personnage
     Sprite* pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
     pPersonnage->setScale(1.3);
     m_pScene->addSpriteToScene(pPersonnage);
@@ -85,9 +79,6 @@ GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent)
     pLevel->load(m_pScene, m_pPersonnage, levelActuel);
 
     // Démarre le tick pour que les animations qui en dépendent fonctionnent correctement.
-    // Attention : il est important que l'enclenchement du tick soit fait vers la fin de cette fonction,
-    // sinon le temps passé jusqu'au premier tick (ElapsedTime) peut être élevé et provoquer de gros
-    // déplacements, surtout si le déboggueur est démarré.
     m_pGameCanvas->startTick();
 }
 
@@ -99,7 +90,6 @@ GameCore::~GameCore() {
 
 //! Traite la pression d'une touche.
 //! \param key Numéro de la touche (voir les constantes Qt)
-//!
 void GameCore::keyPressed(int key) {
     emit notifyKeyPressed(key);
     switch (key) {
@@ -166,16 +156,14 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
 
 
 
-    // Si le personnage est mort, on ne traite RIEN (pas de mouvement, pas de gravité)
+    // Si le personnage est mort on sort directement du tick()
     if (m_etatPersonnage == DEAD) {
-        return;  // ← Sortir immédiatement de tick()
+        return;
     }
 
     double dt = elapsedTimeInMilliseconds / 1000.0;
 
-    // ------------------------
-    //  MOUVEMENT HORIZONTAL
-    // ------------------------
+    //  mouvement horizontale
     double personnageMovement =
         m_personnageDirection * PERSONNAGE_SPEED * dt;
         m_pPersonnage->setX(m_pPersonnage->x() + personnageMovement);
@@ -186,16 +174,12 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         m_pPersonnage->setX(0);
 
 
-    // ------------------------
-    //  GRAVITÉ + SAUT
-    // ------------------------
+    // Gravité et saut
     m_velocityY += GRAVITY * dt;
     m_pPersonnage->setY(m_pPersonnage->y() + m_velocityY * dt);
 
 
-    //---------------------
-    // CHANGEMENT D'ANIMATION
-    //---------------------
+    // Changement d'animation du personnage
     if (m_personnageDirection == 1 && m_lastDirection != 1) {
         playAnimation(m_pPersonnage, m_animRight);
         m_lastDirection = 1;
@@ -209,9 +193,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         m_lastDirection = 0;
     }
 
-    // ------------------------
-    //  COLISION AVEC TOUTES LES SURFACES
-    // ------------------------
+    // Collision avec les surface
     QList<QGraphicsItem*> collisions = m_pPersonnage->collidingItems();
 
     bool onSurface = false;
@@ -223,7 +205,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         QRectF perso = m_pPersonnage->sceneBoundingRect();
         QRectF obj = item->sceneBoundingRect();
 
-        // --- Détection piques ---
+        // Détection des piques
         QList<Sprite*> m_piques = pLevel->getPiques();
         for(Sprite* pPique : m_piques) {
             if(item == pPique) {
@@ -232,8 +214,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
             }
         }
 
-        // --- Détection du finish point ---
-        // Après avoir chargé le niveau
+        // Détection du finish point
         Sprite* pFinishDoor = pLevel->getFinishDoor();
         if(pFinishDoor) {
             pFinishDoor->setEmitSignalEndOfAnimationEnabled(true);
@@ -255,7 +236,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
             break;
         }
 
-        // --- Collisions normales (sol, plafond, murs) ---
+        // Collisions
         // Dessus
         if(perso.bottom() >= obj.top() && perso.bottom() <= obj.top() + 20 && m_velocityY > 0){
             m_pPersonnage->setY(obj.top() - perso.height());
@@ -278,6 +259,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
     }
 
+    // Détection des triggers
     if (m_etatPersonnage == RUNNING) {
         QRectF playerRect = m_pPersonnage->sceneBoundingRect();
         QList<Trigger*> triggers = pLevel->getTriggers();
@@ -287,17 +269,15 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
     }
 
-    // ------------------------
-    //  SOL DE LA SCÈNE
-    // ------------------------
+    // sol de la scene
     double groundY = m_pScene->height() - m_pPersonnage->height();
-
     if (!onSurface && m_pPersonnage->y() > groundY) {
         m_pPersonnage->setY(groundY);
         m_velocityY = 0;
         m_isJumping = false;
     }
 
+    // état du jeu à la mort du personnage
     if (m_etatPersonnage == DEAD) {
         displayInformation("Appuyez sur espace pour recommencer");
         m_pPersonnage->hide();
@@ -311,8 +291,6 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
 
 
 //! La souris a été déplacée.
-//! Pour que cet événement soit pris en compte, la propriété MouseTracking de GameView
-//! doit être enclenchée avec GameCanvas::startMouseTracking().
 void GameCore::mouseMoved(QPointF newMousePosition) {
     emit notifyMouseMoved(newMousePosition);
 }
@@ -327,6 +305,9 @@ void GameCore::mouseButtonReleased(QPointF mousePosition, Qt::MouseButtons butto
     emit notifyMouseButtonReleased(mousePosition, buttons);
 }
 
+//! Permet de changer l'animation d'un sprite choisi
+//! @param s Le sprite auquel on veut affecter l'animation
+//! @param frames La liste des frames de l'animation
 void GameCore::playAnimation(Sprite* s, const QStringList& frames) {
     s->clearAnimationFrames();
     for (const QString& frame : frames)
@@ -334,7 +315,7 @@ void GameCore::playAnimation(Sprite* s, const QStringList& frames) {
     s->startAnimation(100);
 }
 
-
+//! Permet de réinitialisé le level actif
 void GameCore::resetLevel() {
     // Nettoyer le niveau actuel
     pLevel->clear(m_pScene);
@@ -363,8 +344,6 @@ void GameCore::resetLevel() {
 
 
 //! Affiche une explosion à la position donnée.
-//! Cette méthode démontre comment créer un sprite qui affiche une animation et
-//! qui se détruit automatiquement dès que l'animation est terminée.
 //! \param pos Position de l'explosion.
 void GameCore::createExplosion(QPointF pos) {
     Sprite* pExplosion = new Sprite();
@@ -418,10 +397,10 @@ void GameCore::startScreenShake(int durationMs) {
     m_windowOrigin = m_pGameCanvas->gameView()->pos();;
 }
 
-//! Change de level
+//! À la fin de l'animtaion de fin -> change de level
 void GameCore::onEndAnimationFinished() {
     levelActuel++;
-    // Appelle resetLevel après 50ms pour laisser le signal se terminer proprement
+    // Appelle resetLevel pour laisser le signal se terminer proprement
     QTimer::singleShot(1, this, &GameCore::resetLevel);
 }
 
