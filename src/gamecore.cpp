@@ -271,6 +271,11 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
     }
 
+    // Détection sol de la scène
+    if (m_pPersonnage->bottom() > SCENE_HEIGHT) {
+        m_etatPersonnage = DEAD;
+    }
+
     // Détection des triggers
     if (m_etatPersonnage == RUNNING) {
         QRectF playerRect = m_pPersonnage->sceneBoundingRect();

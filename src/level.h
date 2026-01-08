@@ -19,6 +19,7 @@ public:
     void load(GameScene* scene, Sprite* pPersonnage, int level);
     void animationEnd(GameScene* scene);
     void clear(GameScene* scene);
+    void deletePique(GameScene* scene);
     QList<Sprite*> getPiques();
     QList<Trigger*> getTriggers();
     Sprite* getFinishDoor() {

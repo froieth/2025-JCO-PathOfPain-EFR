@@ -35,6 +35,8 @@ set(PROJECT_SOURCES
 		FinishPoint.h
 		Trigger.cpp
 		Trigger.h
+		levelloader.cpp
+		levelloader.h
 )
 
 

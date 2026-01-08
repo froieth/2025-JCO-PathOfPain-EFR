@@ -1,0 +1,3 @@
+# Level 3 Configuration
+PLAYER_START_X=250
+PLAYER_START_Y=459

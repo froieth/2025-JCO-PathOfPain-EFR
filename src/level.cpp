@@ -7,7 +7,7 @@
 #include "level.h"
 #include "gamecore.h"
 #include "resources.h"
-
+#include "levelloader.h"
 
 
 const int EPAISSEUR_MUR = 100;
@@ -90,8 +90,93 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
         }
     }
 
+    // Charge le level actuel depuis son fichier texte
+    LevelData levelData = LevelLoader::loadLevel(levelNum);
+
+    // Position du joueur
+    {pPersonnage->setPos(levelData.playerStart);}
+
+    // Créer la porte de fin
+    pFinishDoor = pFinishPoint->getFinishPoint();
+    pFinishDoor->setPos(levelData.finishDoor);
+    if (pFinishDoor->top() == 0 && pFinishDoor->left() == 0) {
+        pFinishDoor->destroyed();
+    } else {
+    scene->addSpriteToScene(pFinishDoor);
+    }
+
+    // Créer les triggers
+    for (const LevelData::TriggerData& triggerData : levelData.triggers) {
+        if (triggerData.type == "SPAWN_SPIKE") {
+            m_triggers.append(new Trigger(
+                triggerData.zone,
+                SPAWN_ENEMIES,
+                [this, scene, triggerData]() {
+                    Sprite* pPique = pObstacle->getPique();
+                    pPique->setPos(triggerData.spikeSpawnPos);
+                    scene->addSpriteToScene(pPique);
+                    m_piques.append(pPique);
+                },
+                true
+            ));
+        }
+        else if (triggerData.type == "MOVE_DOOR") {
+            m_triggers.append(new Trigger(
+                triggerData.zone,
+                SPAWN_ENEMIES,
+                [this, scene, triggerData]() {
+                    // Faire disparaître la porte actuelle
+                    if (pFinishDoor) {
+                        scene->removeSpriteFromScene(pFinishDoor);
+
+                        // Déplacer la porte
+                        pFinishDoor->setPos(triggerData.newDoorPos);
+                        pFinishDoor->show();
+                        scene->addSpriteToScene(pFinishDoor);
+
+                        qDebug() << "Porte déplacée à:" << triggerData.newDoorPos;
+                    }
+                },
+                true  // Usage unique
+            ));
+        }
+    }
+
+    // Créer les piques
+    for (const QPointF& spikePos : levelData.spikes) {
+        Sprite* pPique = pObstacle->getPique();
+        pPique->setPos(spikePos);
+        scene->addSpriteToScene(pPique);
+        m_piques.append(pPique);
+    }
+
+    switch (levelNum) {
+        case 1:
+            break;
+        case 2:
+            deletePique(scene);
+            int i = 0;
+            // Créer les piques
+            for (const QPointF& spikePos : levelData.spikes) {
+                Sprite* pPique = pObstacle->getPique();
+                if (i == 1) {
+                    QTransform t;
+                    t.scale(-1.f, 1.f); // flip horizontal
+                    pPique->setTransform(t); // Retourne horizontalement
+                }
+                pPique->setPos(spikePos);
+                scene->addSpriteToScene(pPique);
+                m_piques.append(pPique);
+                i++;
+            }
+            break;
+        // case 3:
+
+    }
+
+
     // Charge le level actuel
-    switch(levelNum) {
+    /*switch(levelNum) {
         case 1:
 
             pPersonnage->setPos(250, HAUTEUR_LVL_1);
@@ -158,7 +243,7 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
         case 3:
             pPersonnage->setPos(scene->width() / 2, HAUTEUR_LVL_1);
             break;
-    }
+    }*/
 }
 
 //! Change l'animation de la porte
@@ -171,13 +256,7 @@ void level::animationEnd(GameScene* scene) {
 //! @param scene La scene principale
 void level::clear(GameScene* scene) {
     // Supprimer tous les piques
-    for (Sprite* pique : m_piques) {
-        if (pique) {
-            scene->removeSpriteFromScene(pique);
-            delete pique;
-        }
-    }
-    m_piques.clear();
+    deletePique(scene);
 
     for (Sprite* mur : m_murs) {
         if (mur) {
@@ -196,6 +275,17 @@ void level::clear(GameScene* scene) {
         delete pFinishDoor;
         pFinishDoor = nullptr;
     }
+}
+
+void level::deletePique(GameScene* scene) {
+    // Supprimer tous les piques
+    for (Sprite* pique : m_piques) {
+        if (pique) {
+            scene->removeSpriteFromScene(pique);
+            delete pique;
+        }
+    }
+    m_piques.clear();
 }
 
 //! Cette fonction permet de détecter les piques dans gamecore
