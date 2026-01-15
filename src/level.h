@@ -30,6 +30,7 @@ public:
 private:
     obstacle* pObstacle = new obstacle();
     QList<Sprite*> m_traps;
+    QList<Sprite*> m_flammes;
     QList<Trigger*> m_triggers;
     QList<Sprite*> m_platforms;
     QList<Sprite*> m_murs;

@@ -22,12 +22,21 @@ struct LevelData {
     QList<QPointF> fire;
     QPointF finishDoor;
     QList<QPointF> platforms;
+    QList<QPointF> laser;
+    QList<QPointF> laserNonStop;
 
     struct TriggerData {
         QString type;
         QRectF zone;
         QPointF spikeSpawnPos;
         QPointF newDoorPos;
+        QPointF laserSpawnPos;
+        int nonStop;
+
+        QRectF triggerZone;        // Zone du nouveau trigger
+        QPointF triggerLaserPos;   // Position du laser à spawner
+        int triggerLaserNonStop;   // Type de laser (0 = normal, 1 = non-stop)
+
     };
 
     QList<TriggerData> triggers;

@@ -11,9 +11,9 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
 
     // Essayer plusieurs chemins possibles
     QStringList possiblePaths = {
-        QString(":/levels/level_%1.txt").arg(levelNumber),  // Ressources Qt
-        QString("levels/level_%1.txt").arg(levelNumber),     // Relatif
-        QString("../levels/level_%1.txt").arg(levelNumber),  // Un dossier au-dessus
+        QString(":/levels/level_%1.txt").arg(levelNumber), // Ressources Qt
+        QString("levels/level_%1.txt").arg(levelNumber), // Relatif
+        QString("../levels/level_%1.txt").arg(levelNumber), // Un dossier au-dessus
         QString("src/levels/level_%1.txt").arg(levelNumber), // Depuis src
         QCoreApplication::applicationDirPath() + QString("/levels/level_%1.txt").arg(levelNumber)
     };
@@ -21,7 +21,7 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
     QFile file;
     QString foundPath;
 
-    for (const QString& path : possiblePaths) {
+    for (const QString &path: possiblePaths) {
         file.setFileName(path);
         if (file.exists()) {
             foundPath = path;
@@ -33,7 +33,7 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
     if (foundPath.isEmpty()) {
         qDebug() << "Erreur : fichier level_" << levelNumber << ".txt introuvable";
         qDebug() << "Chemins testés:";
-        for (const QString& path : possiblePaths) {
+        for (const QString &path: possiblePaths) {
             qDebug() << " -" << path;
         }
         qDebug() << "Répertoire de travail actuel:" << QDir::currentPath();
@@ -82,6 +82,22 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
                     coords[1].toDouble()
                 ));
             }
+        } else if (key == "LASER") {
+            QStringList coords = value.split(",");
+            if (coords.size() == 2) {
+                data.laser.append(QPointF(
+                    coords[0].toDouble(),
+                    coords[1].toDouble()
+                ));
+            }
+        } else if (key == "LASER_NON_STOP") {
+            QStringList coords = value.split(",");
+            if (coords.size() == 2) {
+                data.laserNonStop.append(QPointF(
+                    coords[0].toDouble(),
+                    coords[1].toDouble()
+                ));
+            }
         } else if (key == "FINISH_DOOR") {
             QStringList coords = value.split(",");
             if (coords.size() == 2) {
@@ -114,12 +130,32 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
                         params[5].toDouble(),
                         params[6].toDouble()
                     );
-                    // TODO : Faire pour que la nouvelle porte se positionne au bon endroit
                 } else if (trigger.type == "MOVE_DOOR") {
                     trigger.newDoorPos = QPointF(
                         params[5].toDouble(),
                         params[6].toDouble()
                     );
+                } else if (trigger.type == "SPAWN_LASER") {
+                    trigger.laserSpawnPos = QPointF(
+                        params[5].toDouble(),
+                        params[6].toDouble()
+                    );
+                    trigger.nonStop = params[7].toDouble();
+                } else if (trigger.type == "SPAWN_TRIGGER_LASER" && params.size() >= 12) {
+                    // Zone du nouveau trigger à créer
+                    trigger.triggerZone = QRectF(
+                        params[5].toDouble(),  // x
+                        params[6].toDouble(),  // y
+                        params[7].toDouble(),  // width
+                        params[8].toDouble()   // height
+                    );
+                    // Position du laser que le nouveau trigger va spawner
+                    trigger.triggerLaserPos = QPointF(
+                        params[9].toDouble(),
+                        params[10].toDouble()
+                    );
+                    // Type de laser (0 = normal, 1 = non-stop)
+                    trigger.triggerLaserNonStop = params[11].toInt();
                 }
                 data.triggers.append(trigger);
             }
@@ -130,4 +166,3 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
     qDebug() << "Niveau" << levelNumber << "chargé avec succès";
     return data;
 }
-
