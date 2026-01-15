@@ -133,8 +133,6 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
                         pFinishDoor->setPos(triggerData.newDoorPos);
                         pFinishDoor->show();
                         scene->addSpriteToScene(pFinishDoor);
-
-                        qDebug() << "Porte déplacée à:" << triggerData.newDoorPos;
                     }
                 },
                 true  // Usage unique

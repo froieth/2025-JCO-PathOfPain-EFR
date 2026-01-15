@@ -124,6 +124,10 @@ void GameCore::keyReleased(int key) {
         m_personnageDirection = 0;
     } else {
         switch (key) {
+            case Qt::Key_P:
+                levelActuel++;
+                resetLevel();
+                break;
             case Qt::Key_R:
                 if (levelActuel != 1) {
                     levelActuel--;

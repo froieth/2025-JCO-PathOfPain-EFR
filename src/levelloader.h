@@ -126,7 +126,7 @@ public:
                             params[6].toDouble()
                         );
                         // TODO : Faire pour que la nouvelle porte se positionne au bon endroit
-                    } else if (trigger.type == "FINISH_DOOR") {
+                    } else if (trigger.type == "MOVE_DOOR") {
                         trigger.newDoorPos = QPointF(
                             params[5].toDouble(),
                             params[6].toDouble()
