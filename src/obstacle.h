@@ -13,6 +13,9 @@ class obstacle {
 public:
 
     Sprite* getPique();
+    Sprite* getFlamme();
+    Sprite* getLaser();
+    Sprite* getLaserNonStop();
 private:
 
 };

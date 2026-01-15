@@ -19,8 +19,8 @@ public:
     void load(GameScene* scene, Sprite* pPersonnage, int level);
     void animationEnd(GameScene* scene);
     void clear(GameScene* scene);
-    void deletePique(GameScene* scene);
-    QList<Sprite*> getPiques();
+    void deleteTraps(GameScene* scene);
+    QList<Sprite*> getTraps();
     QList<Trigger*> getTriggers();
     Sprite* getFinishDoor() {
         return pFinishDoor;
@@ -29,8 +29,10 @@ public:
 
 private:
     obstacle* pObstacle = new obstacle();
-    QList<Sprite*> m_piques;
+    QList<Sprite*> m_traps;
+    QList<Sprite*> m_flammes;
     QList<Trigger*> m_triggers;
+    QList<Sprite*> m_platforms;
     QList<Sprite*> m_murs;
     FinishPoint *pFinishPoint = new FinishPoint();
     Sprite* pFinishDoor = nullptr;
