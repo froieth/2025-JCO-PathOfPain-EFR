@@ -1,3 +1,15 @@
 # Level 3 Configuration
-PLAYER_START_X=250
+PLAYER_START_X=1100
 PLAYER_START_Y=459
+
+# Porte de fin
+FINISH_DOOR=250,446
+
+# Flamme (type, x, y)
+FIRE=400,294
+
+# Plateforme (type, x, y)
+PLATFORM=390,410
+
+# Triggers (type, x, y, width, height, action, params)
+TRIGGER=SPAWN_SPIKE,1140,450,50,50,1150,461

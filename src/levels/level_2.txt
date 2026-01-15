@@ -12,6 +12,5 @@ SPIKE=670,461
 FINISH_DOOR=1125,446
 
 # Triggers (type, x, y, width, height, action, params)
-# TRIGGER=SPAWN_SPIKE,1000,459,50,100,1080,461
-# TODO : Changer les positions des trigger pour qu'ils soient tout autour de la porte
-TRIGGER=MOVE_DOOR,1100,459,50,100,250,446
+TRIGGER=SPAWN_SPIKE,1115,435,64,50,1123,461
+TRIGGER=MOVE_DOOR,1115,435,64,50,250,446

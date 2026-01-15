@@ -13,6 +13,7 @@ class obstacle {
 public:
 
     Sprite* getPique();
+    Sprite* getFlamme();
 private:
 
 };

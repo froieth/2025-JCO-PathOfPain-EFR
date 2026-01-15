@@ -222,9 +222,9 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         QRectF obj = item->sceneBoundingRect();
 
         // Détection des piques
-        QList<Sprite*> m_piques = pLevel->getPiques();
-        for(Sprite* pPique : m_piques) {
-            if(item == pPique) {
+        QList<Sprite*> m_traps = pLevel->getTraps();
+        for(Sprite* pTrap : m_traps) {
+            if(item == pTrap) {
                 deadThisTick = true;
                 break;
             }

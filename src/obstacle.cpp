@@ -12,15 +12,25 @@
 //! @return un pique animé
 Sprite* obstacle::getPique() {
     // Initialisation d'un pique
-    Sprite* pPique = new Sprite(GameFramework::imagesPath() + "pathOfPain/pique/pique_1.png");
-    pPique->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/pique/pique_2.png");
-    pPique->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/pique/pique_3.png");
-    pPique->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/pique/pique_4.png");
-    pPique->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/pique/pique_5.png");
-    pPique->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/pique/pique_6.png");
-    pPique->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/pique/pique_7.png");
-    pPique->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/pique/pique_8.png");
+    Sprite* pPique = new Sprite(GameFramework::imagesPath() + "pathOfPain/trap/pique/pique_1.png");
+    for (int imageNumber = 2; imageNumber <= 8; imageNumber++) {
+        pPique->addAnimationFrame(GameFramework::imagesPath() +
+        QString("pathOfPain/trap/pique/pique_%1.png").arg(imageNumber));
+    }
     pPique->setScale(1);
     pPique->startAnimation(100);
     return pPique;
+}
+
+//! @return une flamme
+Sprite* obstacle::getFlamme() {
+    // Animation d'une flamme
+    Sprite* pFlamme = new Sprite(GameFramework::imagesPath() + "pathOfPain/trap/flamme/flamme_1.png");
+    for (int imageNumber = 2; imageNumber <= 9; imageNumber++) {
+        pFlamme->addAnimationFrame(GameFramework::imagesPath() +
+        QString("pathOfPain/trap/flamme/flamme_%1.png").arg(imageNumber));
+    }
+    pFlamme->setScale(2);
+    pFlamme->startAnimation(100);
+    return pFlamme;
 }

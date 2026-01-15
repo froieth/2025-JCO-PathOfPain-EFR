@@ -115,7 +115,7 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
                     Sprite* pPique = pObstacle->getPique();
                     pPique->setPos(triggerData.spikeSpawnPos);
                     scene->addSpriteToScene(pPique);
-                    m_piques.append(pPique);
+                    m_traps.append(pPique);
                 },
                 true
             ));
@@ -140,19 +140,38 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
         }
     }
 
+    // TODO : Supprimer les plateforme dans le clear et les mettre dans une liste
+    // Créer les plateforme
+    for (const QPointF& platformPos : levelData.platforms) {
+        Sprite* pPlateforme = new Sprite(GameFramework::imagesPath() + "pathOfPain/plateforme/plateforme.png");
+        pPlateforme->setScale(3);
+        pPlateforme->setPos(platformPos);
+        scene->addSpriteToScene(pPlateforme);
+        m_platforms.append(pPlateforme);
+    }
+
+
     // Créer les piques
     for (const QPointF& spikePos : levelData.spikes) {
         Sprite* pPique = pObstacle->getPique();
         pPique->setPos(spikePos);
         scene->addSpriteToScene(pPique);
-        m_piques.append(pPique);
+        m_traps.append(pPique);
+    }
+
+    // Créer les flammes
+    for (const QPointF& firePos : levelData.fire) {
+        Sprite* pFlamme = pObstacle->getFlamme();
+        pFlamme->setPos(firePos);
+        scene->addSpriteToScene(pFlamme);
+        m_traps.append(pFlamme);
     }
 
     switch (levelNum) {
         case 1:
             break;
         case 2:
-            deletePique(scene);
+            deleteTraps(scene);
             int i = 0;
             // Créer les piques
             for (const QPointF& spikePos : levelData.spikes) {
@@ -164,7 +183,7 @@ void level::load(GameScene* scene, Sprite* pPersonnage, int levelNum) {
                 }
                 pPique->setPos(spikePos);
                 scene->addSpriteToScene(pPique);
-                m_piques.append(pPique);
+                m_traps.append(pPique);
                 i++;
             }
             break;
@@ -254,8 +273,9 @@ void level::animationEnd(GameScene* scene) {
 //! @param scene La scene principale
 void level::clear(GameScene* scene) {
     // Supprimer tous les piques
-    deletePique(scene);
+    deleteTraps(scene);
 
+    // Supprime les murs
     for (Sprite* mur : m_murs) {
         if (mur) {
             scene->removeSpriteFromScene(mur);
@@ -263,6 +283,15 @@ void level::clear(GameScene* scene) {
         }
     }
     m_murs.clear();
+
+    // Supprime les plateformes
+    for (Sprite* platform : m_platforms) {
+        if (platform) {
+            scene->removeSpriteFromScene(platform);
+            delete platform;
+        }
+    }
+    m_platforms.clear();
 
     // Nettoyer les anciens triggers
     m_triggers.clear();
@@ -275,21 +304,21 @@ void level::clear(GameScene* scene) {
     }
 }
 
-void level::deletePique(GameScene* scene) {
+void level::deleteTraps(GameScene* scene) {
     // Supprimer tous les piques
-    for (Sprite* pique : m_piques) {
-        if (pique) {
-            scene->removeSpriteFromScene(pique);
-            delete pique;
+    for (Sprite* trap : m_traps) {
+        if (trap) {
+            scene->removeSpriteFromScene(trap);
+            delete trap;
         }
     }
-    m_piques.clear();
+    m_traps.clear();
 }
 
 //! Cette fonction permet de détecter les piques dans gamecore
 //! @return la liste des piques ajouter au level
-QList<Sprite*> level::getPiques() {
-    return m_piques;
+QList<Sprite*> level::getTraps() {
+    return m_traps;
 }
 
 //! Cette fonction permet de détecter les trigger dans gamecore
