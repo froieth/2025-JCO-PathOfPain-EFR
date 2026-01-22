@@ -20,6 +20,8 @@ const int SCENE_WIDTH = 1400;// De base c'est 1280
 const int SCENE_HEIGHT = 800;// De base c'est 720
 const int PERSONNAGE_SPEED = 400;
 
+// TODO : Faire que quand il est dans les aires il ne peut pas sauter
+
 //! Initialise le contrôleur de jeu.
 //! \param pGameCanvas  GameCanvas pour lequel cet objet travaille.
 //! \param pParent      Pointeur sur le parent (afin d'obtenir une destruction automatique de cet objet).
@@ -106,7 +108,8 @@ void GameCore::keyPressed(int key) {
             break;
         case Qt::Key_W:
         case Qt::Key_Up:
-            if (!m_isJumping) {
+            // Si bug quand on saute → augmenté m_velocityY ici
+            if (!m_isJumping && m_velocityY < 100) {
                 m_velocityY = - JUMP_FORCE;
                 m_isJumping = true;
             }
