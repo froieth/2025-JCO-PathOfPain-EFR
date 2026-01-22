@@ -35,6 +35,7 @@ public:
     };
     QList<MovingFloor> m_movingFloors;
     void updateMovingFloors();
+    bool inversed = false;
 
 private:
     obstacle* pObstacle = new obstacle();

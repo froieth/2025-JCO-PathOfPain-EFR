@@ -1,0 +1,25 @@
+# Level 3 Configuration
+PLAYER_START_X=1160
+PLAYER_START_Y=459
+
+# Porte de fin
+FINISH_DOOR=230,445
+
+# Format: TRIGGER = MOVE_FLOOR, x, y, width, height, index, targetX, targetY, speed
+# x, y, width, height = zone du trigger
+# index = index du m_murs
+# targetX, targetY = position cible
+# speed = vitesse de déplacement
+TRIGGER = MOVE_FLOOR, 1056, 300, 96, 200, 20, 960, 810, 5
+TRIGGER = MOVE_FLOOR, 864, 300, 96, 200, 16, 768, 810, 5
+TRIGGER = MOVE_FLOOR, 672, 300, 96, 200, 12, 576, 810, 5
+TRIGGER = MOVE_FLOOR, 480, 300, 96, 200, 8, 384, 810, 5
+TRIGGER = MOVE_FLOOR, 288, 450, 130, 40, 6, 384, 490, 15
+TRIGGER = MOVE_FLOOR, 192, 300, 130, 200, 4, 192, 300, 20
+
+# Format: TRIGGER = INVERSEX, x, y, width, height
+TRIGGER = INVERSED, 672, 400, 96, 100
+TRIGGER = INVERSED, 480, 400, 96, 100
+
+# Triggers (type, x, y, width, height, action, params)
+TRIGGER=MOVE_DOOR, 192, 300, 130, 200, 1160, 445

@@ -116,7 +116,7 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
             }
         } else if (key == "TRIGGER") {
             QStringList params = value.split(",");
-            if (params.size() >= 7) {
+            if (params.size() >= 5) {
                 LevelData::TriggerData trigger;
                 trigger.type = params[0].trimmed();
                 trigger.zone = QRectF(
@@ -167,7 +167,6 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
                     // Vitesse de déplacement
                     trigger.floorSpeed = params[8].toDouble();
                 }
-
 
                 data.triggers.append(trigger);
             }

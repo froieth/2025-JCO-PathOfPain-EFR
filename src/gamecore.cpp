@@ -15,6 +15,7 @@
 #include "resources.h"
 #include "utilities.h"
 #include "level.h"
+#include "levelloader.h"
 
 const int SCENE_WIDTH = 1400; // De base c'est 1280
 const int SCENE_HEIGHT = 800; // De base c'est 720
@@ -98,11 +99,19 @@ void GameCore::keyPressed(int key) {
     switch (key) {
         case Qt::Key_A:
         case Qt::Key_Left:
-            m_personnageDirection = -1;
+            if (!pLevel->inversed) {
+                m_personnageDirection = -1;
+            } else {
+                m_personnageDirection = 1;
+            }
             break;
         case Qt::Key_D:
         case Qt::Key_Right:
-            m_personnageDirection = 1;
+            if (!pLevel->inversed) {
+                m_personnageDirection = 1;
+            } else {
+                m_personnageDirection = -1;
+            }
             break;
         case Qt::Key_W:
         case Qt::Key_Up:

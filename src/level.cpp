@@ -184,13 +184,16 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum) {
                         movingFloor.isMoving = true;
 
                         m_movingFloors.append(movingFloor);
-
-                        qDebug() << "Mur index" << triggerData.floorIndex
-                                 << "commence à bouger vers" << triggerData.floorTargetPos;
-                    } else {
-                        qDebug() << "ERREUR: Index de mur invalide:" << triggerData.floorIndex
-                                 << "(total:" << m_murs.size() << ")";
                     }
+                },
+                true // Usage unique
+            ));
+        }else if (triggerData.type == "INVERSED") {
+            m_triggers.append(new Trigger(
+                triggerData.zone,
+                SPAWN_ENEMIES,
+                [this]() {
+                    inversed = !inversed;
                 },
                 true // Usage unique
             ));
@@ -272,6 +275,9 @@ void level::animationEnd(GameScene *scene) {
 //! Supprime tout les éléments du level
 //! @param scene La scene principale
 void level::clear(GameScene *scene) {
+    // Remet les mouvement dans le bon sens
+    inversed = false;
+
     // Supprimer tous les piques
     deleteTraps(scene);
 
