@@ -35,6 +35,9 @@ struct LevelData {
         QRectF triggerZone;
         QPointF triggerLaserPos;
         int triggerLaserNonStop;
+        int floorIndex;              // Index du morceau de sol à déplacer (0-14)
+        QPointF floorTargetPos;      // Position cible
+        double floorSpeed;           // Vitesse de déplacement
     };
 
     QList<TriggerData> triggers;

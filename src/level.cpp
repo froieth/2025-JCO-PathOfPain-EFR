@@ -8,6 +8,7 @@
 #include "gamecore.h"
 #include "resources.h"
 #include "levelloader.h"
+#include "spritetickhandler.h"
 
 
 const int EPAISSEUR_MUR = 100;
@@ -19,29 +20,6 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum) {
     // ------------------------------
     // MONDE DE BASE
     // ------------------------------
-    /*
-    QPixmap pixmapSol(scene->width(), EPAISSEUR_SOL);
-    QPixmap pixmapMur(EPAISSEUR_MUR, scene->height());
-    pixmapSol.fill(COULEUR_MUR);
-    pixmapMur.fill(COULEUR_MUR);
-
-    m_pSol = new Sprite(pixmapSol);
-    scene->addSpriteToScene(m_pSol);
-    m_pSol->setPos(0, scene->height() - 230);
-
-    m_pPlafond = new Sprite(pixmapSol);
-    scene->addSpriteToScene(m_pPlafond);
-    m_pPlafond->setPos(0, 0);
-
-    m_pMurDroite = new Sprite(pixmapMur);
-    scene->addSpriteToScene(m_pMurDroite);
-    m_pMurDroite->setPos(scene->width() - EPAISSEUR_MUR, 0);
-
-    m_pMurGauche = new Sprite(pixmapMur);
-    scene->addSpriteToScene(m_pMurGauche);
-    m_pMurGauche->setPos(0, 0);
-*/
-
     for (int i = 0; i < 15; i++) {
         // Ajout du sol
         Sprite *sol = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/mur/sol.png");
@@ -73,6 +51,17 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum) {
         scene->addSpriteToScene(murGauche);
         m_murs.append(murGauche);
     }
+
+    // Calcule le nombre de level
+    QDir dir("../levels");
+    if (!dir.exists()) {
+        qDebug() << "Dossier levels introuvable:" << dir.absolutePath();
+    }
+    // Filtre : fichiers level_XX.txt
+    QStringList filters;
+    filters << "level_*.txt";
+    QFileInfoList list = dir.entryInfoList(filters, QDir::Files);
+    nombreLevel = list.size();
 
     // Affichage du level actuel
     m_pLevelNumber = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Autre.png");
@@ -181,6 +170,33 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum) {
                 },
                 true // Usage unique
             ));
+        } else if (triggerData.type == "MOVE_FLOOR") {
+            m_triggers.append(new Trigger(
+                triggerData.zone,
+                SPAWN_ENEMIES,
+                [this, triggerData]() {
+                    // Vérifier que l'index est valide
+                    if (triggerData.floorIndex >= 0 && triggerData.floorIndex < m_murs.size()) {
+                        MovingFloor movingFloor;
+                        movingFloor.floor = m_murs[triggerData.floorIndex];
+                        movingFloor.targetPos = triggerData.floorTargetPos;
+                        movingFloor.speed = triggerData.floorSpeed;
+                        movingFloor.isMoving = true;
+
+                        m_movingFloors.append(movingFloor);
+                    }
+                },
+                true // Usage unique
+            ));
+        }else if (triggerData.type == "INVERSED") {
+            m_triggers.append(new Trigger(
+                triggerData.zone,
+                SPAWN_ENEMIES,
+                [this]() {
+                    inversed = !inversed;
+                },
+                true // Usage unique
+            ));
         }
     }
 
@@ -226,7 +242,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum) {
     }
 
     switch (levelNum) {
-        case 2:
+        case 2: {
             deleteTraps(scene);
             int i = 0;
             // Créer les piques
@@ -243,6 +259,10 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum) {
                 i++;
             }
             break;
+        }
+        case 4: {
+            break;
+        }
     }
 }
 
@@ -255,6 +275,9 @@ void level::animationEnd(GameScene *scene) {
 //! Supprime tout les éléments du level
 //! @param scene La scene principale
 void level::clear(GameScene *scene) {
+    // Remet les mouvement dans le bon sens
+    inversed = false;
+
     // Supprimer tous les piques
     deleteTraps(scene);
 
@@ -278,6 +301,9 @@ void level::clear(GameScene *scene) {
 
     // Nettoyer les anciens triggers
     m_triggers.clear();
+
+    // Nettoyer les sols qui bouge
+    m_movingFloors.clear();
 
     // Supprimer la porte de fin
     if (pFinishDoor) {
@@ -308,4 +334,36 @@ QList<Sprite *> level::getTraps() {
 //! @return la liste des trigger ajouter au level
 QList<Trigger *> level::getTriggers() {
     return m_triggers;
+}
+
+//! Met à jour le sol en mouvement
+void level::updateMovingFloors() {
+    for (int i = 0; i < m_movingFloors.size(); i++) {
+        MovingFloor &mf = m_movingFloors[i];
+
+        if (!mf.isMoving || !mf.floor) {
+            continue;
+        }
+
+        QPointF currentPos = mf.floor->pos();
+        QPointF direction = mf.targetPos - currentPos;
+        double distance = qSqrt(direction.x() * direction.x() + direction.y() * direction.y());
+
+        if (distance < mf.speed) {
+            mf.floor->setPos(mf.targetPos);
+            mf.isMoving = false;
+            qDebug() << "Sol/Plafond arrivé à destination:" << mf.targetPos;
+        } else {
+            direction.setX(direction.x() / distance * mf.speed);
+            direction.setY(direction.y() / distance * mf.speed);
+            mf.floor->setPos(currentPos + direction);
+        }
+    }
+
+    // Supprime les sols qui ont fini de bouger
+    for (int i = m_movingFloors.size() - 1; i >= 0; i--) {
+        if (!m_movingFloors[i].isMoving) {
+            m_movingFloors.removeAt(i);
+        }
+    }
 }

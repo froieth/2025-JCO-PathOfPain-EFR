@@ -9,7 +9,7 @@ SPIKE=671,461
 SPIKE=670,461
 
 # Porte de fin
-FINISH_DOOR=1125,446
+FINISH_DOOR=1125,445
 
 # Triggers (type, x, y, width, height, action, params)
 TRIGGER=SPAWN_SPIKE,1115,435,64,50,1123,461

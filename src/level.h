@@ -25,7 +25,17 @@ public:
     Sprite* getFinishDoor() {
         return pFinishDoor;
     }
-    int nombreLevel = 3;
+    int nombreLevel = 0;
+
+    struct MovingFloor {
+        Sprite* floor;
+        QPointF targetPos;
+        double speed;
+        bool isMoving;
+    };
+    QList<MovingFloor> m_movingFloors;
+    void updateMovingFloors();
+    bool inversed = false;
 
 private:
     obstacle* pObstacle = new obstacle();
