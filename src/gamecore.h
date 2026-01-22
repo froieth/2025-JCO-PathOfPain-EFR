@@ -51,6 +51,7 @@ private:
     int levelActuel = 1;
 
     enum EtatPersonnage {
+        START,
         RUNNING,
         DEAD,
         WIN,
@@ -66,7 +67,7 @@ private:
     const double GRAVITY = 2000.0;// Acceleration vers le bas
     const double JUMP_FORCE = 600.0;// Vitesse de base du saut
     bool m_isJumping = false;// Indique si le personnage est entrain de sauter
-    EtatPersonnage m_etatPersonnage = RUNNING;
+    EtatPersonnage m_etatPersonnage = START;
     level* pLevel = nullptr;
 
     QGraphicsItem* m_pDisplayedInformation = nullptr;

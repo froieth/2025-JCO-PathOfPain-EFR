@@ -16,16 +16,14 @@
 #include "utilities.h"
 #include "level.h"
 
-const int SCENE_WIDTH = 1400;// De base c'est 1280
-const int SCENE_HEIGHT = 800;// De base c'est 720
+const int SCENE_WIDTH = 1400; // De base c'est 1280
+const int SCENE_HEIGHT = 800; // De base c'est 720
 const int PERSONNAGE_SPEED = 400;
-
-// TODO : Faire que quand il est dans les aires il ne peut pas sauter
 
 //! Initialise le contrôleur de jeu.
 //! \param pGameCanvas  GameCanvas pour lequel cet objet travaille.
 //! \param pParent      Pointeur sur le parent (afin d'obtenir une destruction automatique de cet objet).
-GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent) {
+GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent) {
     // Animation static
     m_animIdleRight = {
         "pathOfPain/static/static_1.png",
@@ -75,7 +73,7 @@ GameCore::GameCore(GameCanvas* pGameCanvas, QObject* pParent) : QObject(pParent)
     pGameCanvas->setCurrentScene(m_pScene);
 
     // Sprite du personnage
-    Sprite* pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
+    Sprite *pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
     pPersonnage->setScale(1.3);
     m_pScene->addSpriteToScene(pPersonnage);
     m_pPersonnage = pPersonnage;
@@ -110,7 +108,7 @@ void GameCore::keyPressed(int key) {
         case Qt::Key_Up:
             // Si bug quand on saute → augmenté m_velocityY ici
             if (!m_isJumping && m_velocityY < 100) {
-                m_velocityY = - JUMP_FORCE;
+                m_velocityY = -JUMP_FORCE;
                 m_isJumping = true;
             }
             break;
@@ -145,7 +143,6 @@ void GameCore::keyReleased(int key) {
 //! Cadence.
 //! \param elapsedTimeInMilliseconds  Temps écoulé depuis le dernier appel.
 void GameCore::tick(long long elapsedTimeInMilliseconds) {
-
     if (m_screenShake) {
         int intensity = 6;
 
@@ -165,7 +162,6 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
     }
 
 
-
     // Si le personnage est mort on sort directement du tick()
     if (m_etatPersonnage == DEAD) {
         return;
@@ -175,8 +171,8 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
 
     //  mouvement horizontale
     double personnageMovement =
-        m_personnageDirection * PERSONNAGE_SPEED * dt;
-        m_pPersonnage->setX(m_pPersonnage->x() + personnageMovement);
+            m_personnageDirection * PERSONNAGE_SPEED * dt;
+    m_pPersonnage->setX(m_pPersonnage->x() + personnageMovement);
 
     if (m_pPersonnage->right() > m_pScene->width())
         m_pPersonnage->setX(m_pScene->width() - m_pPersonnage->width());
@@ -194,18 +190,15 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         // Marche à droite
         playAnimation(m_pPersonnage, m_animRight, 100);
         m_lastDirection = 1;
-    }
-    else if (m_personnageDirection == -1 && m_lastDirection != -1) {
+    } else if (m_personnageDirection == -1 && m_lastDirection != -1) {
         // Marche à gauche
         playAnimation(m_pPersonnage, m_animLeft, 100);
         m_lastDirection = -1;
-    }
-    else if (m_personnageDirection == 0 && m_lastDirection == 1) {
+    } else if (m_personnageDirection == 0 && m_lastDirection == 1) {
         // Statique à droite
         playAnimation(m_pPersonnage, m_animIdleRight, 150);
         m_lastDirection = 0;
-    }
-    else if (m_personnageDirection == 0 && m_lastDirection == -1) {
+    } else if (m_personnageDirection == 0 && m_lastDirection == -1) {
         // Statique à gauche
         playAnimation(m_pPersonnage, m_animIdleLeft, 150);
         m_lastDirection = 0;
@@ -213,29 +206,29 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
 
 
     // Collision avec les surface
-    QList<QGraphicsItem*> collisions = m_pPersonnage->collidingItems();
+    QList<QGraphicsItem *> collisions = m_pPersonnage->collidingItems();
 
     bool onSurface = false;
     bool deadThisTick = false;
 
-    for(QGraphicsItem* item : collisions) {
-        if(!item) continue;
+    for (QGraphicsItem *item: collisions) {
+        if (!item) continue;
 
         QRectF perso = m_pPersonnage->sceneBoundingRect();
         QRectF obj = item->sceneBoundingRect();
 
         // Détection des piques
-        QList<Sprite*> m_traps = pLevel->getTraps();
-        for(Sprite* pTrap : m_traps) {
-            if(item == pTrap) {
+        QList<Sprite *> m_traps = pLevel->getTraps();
+        for (Sprite *pTrap: m_traps) {
+            if (item == pTrap) {
                 deadThisTick = true;
                 break;
             }
         }
 
         // Détection du finish point
-        Sprite* pFinishDoor = pLevel->getFinishDoor();
-        if(pFinishDoor) {
+        Sprite *pFinishDoor = pLevel->getFinishDoor();
+        if (pFinishDoor) {
             pFinishDoor->setEmitSignalEndOfAnimationEnabled(true);
             connect(pFinishDoor, &Sprite::animationFinished,
                     this, &GameCore::onEndAnimationFinished,
@@ -250,30 +243,32 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
 
 
-        if(deadThisTick) {
+        if (deadThisTick) {
             m_etatPersonnage = DEAD;
             break;
         }
 
         // Collisions
         // Dessus
-        if(perso.bottom() >= obj.top() && perso.bottom() <= obj.top() + 20 && m_velocityY > 0){
+        if (perso.bottom() >= obj.top() && perso.bottom() <= obj.top() + 20 && m_velocityY > 0) {
             m_pPersonnage->setY(obj.top() - perso.height());
             m_velocityY = 0;
             m_isJumping = false;
             onSurface = true;
         }
         // Dessous
-        else if(perso.top() <= obj.bottom() && perso.top() >= obj.bottom() - 20 && m_velocityY < 0){
+        else if (perso.top() <= obj.bottom() && perso.top() >= obj.bottom() - 20 && m_velocityY < 0) {
             m_pPersonnage->setY(obj.bottom());
             m_velocityY = 0;
         }
         // Gauche
-        if(perso.left() <= obj.right() && perso.right() > obj.right() && perso.bottom() > obj.top()+2 && perso.top() < obj.bottom()-2){
+        if (perso.left() <= obj.right() && perso.right() > obj.right() && perso.bottom() > obj.top() + 2 && perso.
+            top() < obj.bottom() - 2) {
             m_pPersonnage->setX(obj.right());
         }
         // Droite
-        else if(perso.right() >= obj.left() && perso.left() < obj.left() && perso.bottom() > obj.top()+2 && perso.top() < obj.bottom()-2){
+        else if (perso.right() >= obj.left() && perso.left() < obj.left() && perso.bottom() > obj.top() + 2 && perso
+                 .top() < obj.bottom() - 2) {
             m_pPersonnage->setX(obj.left() - perso.width());
         }
     }
@@ -286,9 +281,9 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
     // Détection des triggers
     if (m_etatPersonnage == RUNNING) {
         QRectF playerRect = m_pPersonnage->sceneBoundingRect();
-        QList<Trigger*> triggers = pLevel->getTriggers();
+        QList<Trigger *> triggers = pLevel->getTriggers();
 
-        for (Trigger* trigger : triggers) {
+        for (Trigger *trigger: triggers) {
             trigger->checkTrigger(playerRect);
         }
     }
@@ -305,8 +300,8 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
     if (m_etatPersonnage == DEAD) {
         displayInformation("Appuyez sur espace pour recommencer");
         m_pPersonnage->hide();
-        QPointF centerPersonnage(m_pPersonnage->x() + m_pPersonnage->width()/2,
-                   m_pPersonnage->y() + m_pPersonnage->height()/2);
+        QPointF centerPersonnage(m_pPersonnage->x() + m_pPersonnage->width() / 2,
+                                 m_pPersonnage->y() + m_pPersonnage->height() / 2);
         createExplosion(centerPersonnage);
         m_pPersonnage->removeTickHandler();
         //resetLevel();
@@ -332,9 +327,9 @@ void GameCore::mouseButtonReleased(QPointF mousePosition, Qt::MouseButtons butto
 //! Permet de changer l'animation d'un sprite choisi
 //! @param s Le sprite auquel on veut affecter l'animation
 //! @param frames La liste des frames de l'animation
-void GameCore::playAnimation(Sprite* s, const QStringList& frames, int frameDuration) {
+void GameCore::playAnimation(Sprite *s, const QStringList &frames, int frameDuration) {
     s->clearAnimationFrames();
-    for (const QString& frame : frames)
+    for (const QString &frame: frames)
         s->addAnimationFrame(GameFramework::imagesPath() + frame);
     s->startAnimation(frameDuration);
 }
@@ -370,13 +365,13 @@ void GameCore::resetLevel() {
 //! Affiche une explosion à la position donnée.
 //! \param pos Position de l'explosion.
 void GameCore::createExplosion(QPointF pos) {
-    Sprite* pExplosion = new Sprite();
+    Sprite *pExplosion = new Sprite();
     for (int imageNumber = 1; imageNumber <= 7; imageNumber++) {
         pExplosion->addAnimationFrame(GameFramework::imagesPath() +
-        QString("pathOfPain/mort/mort_%1.png").arg(imageNumber));
+                                      QString("pathOfPain/mort/mort_%1.png").arg(imageNumber));
     }
     pExplosion->setAnimationSpeed(50);
-    pExplosion->setOffset(-pExplosion->width()/2, -pExplosion->height()/2);
+    pExplosion->setOffset(-pExplosion->width() / 2, -pExplosion->height() / 2);
     pExplosion->setPos(pos);
     // Faire en sorte qu'à la fin de l'animation, le sprite est automatiquement détruit.
     pExplosion->setEmitSignalEndOfAnimationEnabled(true);
@@ -390,18 +385,18 @@ void GameCore::createExplosion(QPointF pos) {
 //! Affiche le message d'information donné au centre de l'espace de jeu.
 //! Si un message est déjà affiché, il est remplacé par ce nouveau message.
 //! \param rMessage Message à afficher.
-void GameCore::displayInformation(const QString& rMessage) {
+void GameCore::displayInformation(const QString &rMessage) {
     clearInformation();
     // Affichage du message en gras
-    QGraphicsSimpleTextItem* pText = m_pScene->createText(QPointF(0,0),
-    rMessage,
-   50,
-   Qt::black);
+    QGraphicsSimpleTextItem *pText = m_pScene->createText(QPointF(0, 0),
+                                                          rMessage,
+                                                          50,
+                                                          Qt::black);
     QFont boldFont = pText->font();
     boldFont.setBold(true);
     pText->setFont(boldFont);
     // Centrage du texte
-    pText->setPos((m_pScene->width() - pText->boundingRect().width()) / 2,75);
+    pText->setPos((m_pScene->width() - pText->boundingRect().width()) / 2, 75);
     m_pDisplayedInformation = pText;
 }
 
@@ -427,4 +422,3 @@ void GameCore::onEndAnimationFinished() {
     // Appelle resetLevel pour laisser le signal se terminer proprement
     QTimer::singleShot(1, this, &GameCore::resetLevel);
 }
-

@@ -184,7 +184,6 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum) {
         }
     }
 
-    // TODO : Supprimer les plateforme dans le clear et les mettre dans une liste
     // Créer les plateforme
     for (const QPointF &platformPos: levelData.platforms) {
         Sprite *pPlateforme = new Sprite(GameFramework::imagesPath() + "pathOfPain/plateforme/plateforme.png");
