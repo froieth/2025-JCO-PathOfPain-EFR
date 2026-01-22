@@ -156,7 +156,19 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
                     );
                     // Type de laser (0 = normal, 1 = non-stop)
                     trigger.triggerLaserNonStop = params[11].toInt();
+                } else if (trigger.type == "MOVE_FLOOR" && params.size() >= 9) {
+                    // Index direct dans la liste m_murs
+                    trigger.floorIndex = params[5].toInt();
+                    // Position cible
+                    trigger.floorTargetPos = QPointF(
+                        params[6].toDouble(),
+                        params[7].toDouble()
+                    );
+                    // Vitesse de déplacement
+                    trigger.floorSpeed = params[8].toDouble();
                 }
+
+
                 data.triggers.append(trigger);
             }
         }

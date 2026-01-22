@@ -204,6 +204,8 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         m_lastDirection = 0;
     }
 
+    // mouvement des sols qui bouges
+    pLevel->updateMovingFloors();
 
     // Collision avec les surface
     QList<QGraphicsItem *> collisions = m_pPersonnage->collidingItems();
