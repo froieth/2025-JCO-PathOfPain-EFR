@@ -39,6 +39,8 @@ set(PROJECT_SOURCES
 		levelloader.h
 		Animation.cpp
 		Animation.h
+		gamemenu.cpp
+		gamemenu.h
 )
 
 

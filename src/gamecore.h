@@ -9,6 +9,8 @@
 #include <QFontDatabase>
 #include <QObject>
 #include <QPointF>
+
+#include "gamemenu.h"
 #include "level.h"
 #include "resources.h"
 #include "sprite.h"
@@ -39,6 +41,7 @@ public:
     void displayInformationAnimation(const QString &fullText);
     void clearInformation();
     void startScreenShake(int durationMs);
+    int getNbreLevel();
 
     void tick(long long elapsedTimeInMilliseconds);
 
@@ -54,7 +57,7 @@ private:
     QString m_currentAnimatedText;
     QString m_fullAnimatedText;
 
-
+    GameMenu* m_pGameMenu;
 
     int nbreMort = 0;
     int levelActuel = 1;
@@ -64,7 +67,8 @@ private:
         RUNNING,
         DEAD,
         WIN,
-        END
+        END,
+        PAUSE
     };
 
     GameCanvas* m_pGameCanvas = nullptr;
@@ -100,6 +104,10 @@ private:
 
 private slots:
     void onEndAnimationFinished();
+    void onResumeGame();
+    void onRestartLevel();
+    void onQuitGame();
+    void onChangeLevel();
 };
 
 

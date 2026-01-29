@@ -16,7 +16,7 @@
 
 class level {
 public:
-    void load(GameScene* scene, Sprite* pPersonnage, int level);
+    void load(GameScene* scene, Sprite* pPersonnage, int level, int nbreLevel);
     void animationEnd(GameScene* scene);
     void clear(GameScene* scene);
     void deleteTraps(GameScene* scene);
@@ -25,7 +25,6 @@ public:
     Sprite* getFinishDoor() {
         return pFinishDoor;
     }
-    int nombreLevel = 0;
 
     struct MovingFloor {
         Sprite* floor;
