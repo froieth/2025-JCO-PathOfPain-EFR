@@ -17,6 +17,13 @@ const int HAUTEUR_LVL_1 = 459;
 const Qt::GlobalColor COULEUR_MUR = Qt::white;
 
 void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLevel) {
+    // son de saut
+    m_soundBrick = new QSoundEffect();
+    m_soundBrick->setSource(QUrl::fromLocalFile(
+        GameFramework::soundsPath() + "pathOfPain/brick.wav"
+    ));
+    m_soundBrick->setVolume(10);
+
     // ------------------------------
     // MONDE DE BASE
     // ------------------------------
@@ -330,6 +337,12 @@ QList<Trigger *> level::getTriggers() {
 void level::updateMovingFloors() {
     for (int i = 0; i < m_movingFloors.size(); i++) {
         MovingFloor &mf = m_movingFloors[i];
+
+        // TODO : faire pour que le son de la brique fonctionne avec tous les sols
+        if (!soundBrickPlayed) {
+            m_soundBrick->play();
+            soundBrickPlayed = true;
+        }
 
         if (!mf.isMoving || !mf.floor) {
             continue;

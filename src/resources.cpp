@@ -73,6 +73,12 @@ plus élévé dans la hiérarchie :
         return resourcesLocation;
     }
 
+    //! Indique le chemin d'accès aux ressources sons.
+    //! @return une chaîne de caractères contenant le chemin absolu du répertoire des sons.
+    QString soundsPath() {
+        return resourcesPath() + QString("sounds") + QDir::separator();
+    }
+
     //! Indique le chemin d'accès aux ressources polices.
     //! @return une chaîne de caractères contenant le chemin absolu du répertoire des polices.
     QString fontsPath() {

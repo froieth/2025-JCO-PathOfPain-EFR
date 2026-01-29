@@ -9,6 +9,8 @@
 #include <QFontDatabase>
 #include <QObject>
 #include <QPointF>
+#include <QSoundEffect>
+#include <QMediaPlayer>
 
 #include "gamemenu.h"
 #include "level.h"
@@ -96,10 +98,16 @@ private:
     int m_shakeTime = 0;
     QPoint m_windowOrigin;
 
-
     // Police personnalisé
     int id = QFontDatabase::addApplicationFont(GameFramework::fontsPath() + "PixelArmy.ttf");
     QString PixelArmy = QFontDatabase::applicationFontFamilies(id).at(0);
+
+    // Sons
+    QMediaPlayer* m_musicBackground = nullptr;
+    QSoundEffect* m_soundDeath = nullptr;
+    QSoundEffect* m_soundJump = nullptr;
+    QSoundEffect* m_soundWin = nullptr;
+    bool m_deathSoundPlayed = false;
 
 
 private slots:

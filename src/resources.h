@@ -15,6 +15,7 @@
 //!
 namespace GameFramework {
     QString resourcesPath();
+    QString soundsPath();
     QString fontsPath();
     QString imagesPath();
 }

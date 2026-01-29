@@ -8,6 +8,8 @@
 #ifndef PATHOFPAIN_LEVEL_H
 #define PATHOFPAIN_LEVEL_H
 
+#include <QSoundEffect>
+
 #include "gamescene.h"
 #include "obstacle.h"
 #include "sprite.h"
@@ -37,6 +39,8 @@ public:
     bool inversed = false;
 
 private:
+    QSoundEffect* m_soundBrick = nullptr;
+    bool soundBrickPlayed = false;
     obstacle* pObstacle = new obstacle();
     QList<Sprite*> m_traps;
     QList<Sprite*> m_flammes;
