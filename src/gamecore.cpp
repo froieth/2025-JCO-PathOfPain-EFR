@@ -10,6 +10,9 @@
 #include <QApplication>
 #include <QDebug>
 #include <QSettings>
+#include <QSoundEffect>
+#include <QMediaPlayer>
+#include <QAudioOutput>
 #include "gamescene.h"
 #include "gamecanvas.h"
 #include "gameview.h"
@@ -17,7 +20,6 @@
 #include "utilities.h"
 #include "level.h"
 #include "levelloader.h"
-#include <QFontDatabase>
 
 const int SCENE_WIDTH = 1400; // De base c'est 1280
 const int SCENE_HEIGHT = 860; // De base c'est 720
@@ -27,6 +29,50 @@ const int PERSONNAGE_SPEED = 400;
 //! \param pGameCanvas  GameCanvas pour lequel cet objet travaille.
 //! \param pParent      Pointeur sur le parent (afin d'obtenir une destruction automatique de cet objet).
 GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent) {
+    // musique de fond en boucle
+    m_musicBackground = new QMediaPlayer(this);
+    QAudioOutput* audioOutput = new QAudioOutput(this);
+    m_musicBackground->setAudioOutput(audioOutput);
+    audioOutput->setVolume(0.4);
+
+    m_musicBackground->setSource(QUrl::fromLocalFile(
+        GameFramework::soundsPath() + "pathOfPain/background.mp3"
+    ));
+
+    connect(m_musicBackground, &QMediaPlayer::mediaStatusChanged,
+            this, [=](QMediaPlayer::MediaStatus status) {
+        if (status == QMediaPlayer::EndOfMedia) {
+            m_musicBackground->setPosition(0);
+            m_musicBackground->play();
+        }
+    });
+
+    m_musicBackground->play();
+
+
+
+    // son de mort
+    m_soundDeath = new QSoundEffect(this);
+    m_soundDeath->setSource(QUrl::fromLocalFile(
+        GameFramework::soundsPath() + "pathOfPain/death.wav"
+    ));
+    m_soundDeath->setVolume(0.8f);
+
+    // son de saut
+    m_soundJump = new QSoundEffect(this);
+    m_soundJump->setSource(QUrl::fromLocalFile(
+        GameFramework::soundsPath() + "pathOfPain/jump.wav"
+    ));
+    m_soundJump->setVolume(0.8f);
+
+    // son quand on arrive au finishpoint
+    m_soundWin = new QSoundEffect(this);
+    m_soundWin->setSource(QUrl::fromLocalFile(
+        GameFramework::soundsPath() + "pathOfPain/win.wav"
+    ));
+    m_soundWin->setVolume(3);
+
+
     // Animation static
     m_animIdleRight = {
         "pathOfPain/static/static_1.png",
@@ -146,6 +192,7 @@ void GameCore::keyPressed(int key) {
         case Qt::Key_Up:
             // Si bug quand on saute → augmenté m_velocityY ici
             if (!m_isJumping && m_velocityY < 100) {
+                m_soundJump->play();
                 m_velocityY = -JUMP_FORCE;
                 m_isJumping = true;
             }
@@ -284,6 +331,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
 
         if (item == pFinishDoor && m_etatPersonnage != WIN) {
+            m_soundWin->play();
             startScreenShake(200);
             m_pPersonnage->hide();
             pLevel->animationEnd(m_pScene);
@@ -346,6 +394,12 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
 
     // état du jeu à la mort du personnage
     if (m_etatPersonnage == DEAD) {
+
+        if (!m_deathSoundPlayed) {
+            m_soundDeath->play();
+            m_deathSoundPlayed = true;
+        }
+
         displayInformationAnimation("Appuyez sur \"espace\" pour recommencer");
         m_pPersonnage->hide();
         QPointF centerPersonnage(m_pPersonnage->x() + m_pPersonnage->width() / 2,
@@ -391,6 +445,8 @@ void GameCore::resetLevel() {
     // Nettoyer le niveau actuel
     pLevel->clear(m_pScene);
     clearInformation();
+    m_deathSoundPlayed = false;
+
 
     // Réinitialiser les variables physiques
     m_velocityY = 0;
