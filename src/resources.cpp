@@ -73,6 +73,12 @@ plus élévé dans la hiérarchie :
         return resourcesLocation;
     }
 
+    //! Indique le chemin d'accès aux ressources polices.
+    //! @return une chaîne de caractères contenant le chemin absolu du répertoire des polices.
+    QString fontsPath() {
+        return resourcesPath() + QString("fonts") + QDir::separator();
+    }
+
     //! Indique le chemin d'accès aux resources images.
     //! \return une chaîne de caractères contenant le chemin absolu du répertoire des images.
     QString imagesPath() {

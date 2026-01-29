@@ -5,8 +5,9 @@
   @date     Décemebre 2025
  */
 #include "gamecore.h"
-
+#include <QFontDatabase>
 #include <cmath>
+#include <QApplication>
 #include <QDebug>
 #include <QSettings>
 #include "gamescene.h"
@@ -16,9 +17,10 @@
 #include "utilities.h"
 #include "level.h"
 #include "levelloader.h"
+#include <QFontDatabase>
 
 const int SCENE_WIDTH = 1400; // De base c'est 1280
-const int SCENE_HEIGHT = 800; // De base c'est 720
+const int SCENE_HEIGHT = 860; // De base c'est 720
 const int PERSONNAGE_SPEED = 400;
 
 //! Initialise le contrôleur de jeu.
@@ -79,11 +81,21 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     m_pScene->addSpriteToScene(pPersonnage);
     m_pPersonnage = pPersonnage;
 
+    // Créer le menu
+    m_pGameMenu = new GameMenu(m_pScene, getNbreLevel(), this );
+
+    // Connecter les signaux du menu
+    connect(m_pGameMenu, &GameMenu::resumeGame, this, &GameCore::onResumeGame);
+    connect(m_pGameMenu, &GameMenu::restartLevel, this, &GameCore::onRestartLevel);
+    connect(m_pGameMenu, &GameMenu::quitGame, this, &GameCore::onQuitGame);
+    connect(m_pGameMenu, &GameMenu::changeLevel, this, &GameCore::onChangeLevel);
+
     pLevel = new level();
-    pLevel->load(m_pScene, m_pPersonnage, levelActuel);
+    pLevel->load(m_pScene, m_pPersonnage, levelActuel, getNbreLevel());
 
     // Démarre le tick pour que les animations qui en dépendent fonctionnent correctement.
     m_pGameCanvas->startTick();
+    resetLevel(); // Corrige le bug des trigger qui ne fonctionne pas dès qu'on lance
 }
 
 //! Destructeur de GameCore : efface les scènes
@@ -96,6 +108,23 @@ GameCore::~GameCore() {
 //! \param key Numéro de la touche (voir les constantes Qt)
 void GameCore::keyPressed(int key) {
     emit notifyKeyPressed(key);
+    // Gérer le menu de pause
+    if (key == Qt::Key_Escape) {
+        if (m_etatPersonnage == PAUSE) {
+            onResumeGame();
+        } else {
+            m_etatPersonnage = PAUSE;
+            m_pGameMenu->show();
+        }
+        return;
+    }
+
+    // Si le jeu est en pause, transmettre les touches au menu
+    if (m_etatPersonnage == PAUSE) {
+        m_pGameMenu->handleKeyPress(key);
+        return;
+    }
+
     switch (key) {
         case Qt::Key_A:
         case Qt::Key_Left:
@@ -141,9 +170,13 @@ void GameCore::keyReleased(int key) {
             case Qt::Key_R:
                 if (levelActuel != 1) {
                     levelActuel--;
+                    resetLevel();
                 }
+                break;
             case Qt::Key_Space:
-                resetLevel();
+                if (m_etatPersonnage == DEAD) {
+                    resetLevel();
+                }
                 break;
         }
     }
@@ -170,8 +203,12 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
     }
 
+    // Si le jeu est en pause on sort directement du tick
+    if (m_etatPersonnage == PAUSE) {
+        return;
+    }
 
-    // Si le personnage est mort on sort directement du tick()
+    // Si le personnage est mort on sort directement du tick
     if (m_etatPersonnage == DEAD) {
         return;
     }
@@ -309,13 +346,12 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
 
     // état du jeu à la mort du personnage
     if (m_etatPersonnage == DEAD) {
-        displayInformation("Appuyez sur espace pour recommencer");
+        displayInformationAnimation("Appuyez sur \"espace\" pour recommencer");
         m_pPersonnage->hide();
         QPointF centerPersonnage(m_pPersonnage->x() + m_pPersonnage->width() / 2,
                                  m_pPersonnage->y() + m_pPersonnage->height() / 2);
         createExplosion(centerPersonnage);
         m_pPersonnage->removeTickHandler();
-        //resetLevel();
     }
 }
 
@@ -328,6 +364,11 @@ void GameCore::mouseMoved(QPointF newMousePosition) {
 //! Traite l'appui sur un bouton de la souris.
 void GameCore::mouseButtonPressed(QPointF mousePosition, Qt::MouseButtons buttons) {
     emit notifyMouseButtonPressed(mousePosition, buttons);
+
+    // Si en pause, gérer les clics du menu
+    if (m_etatPersonnage == PAUSE) {
+        m_pGameMenu->handleClick(mousePosition);
+    }
 }
 
 //! Traite le relâchement d'un bouton de la souris.
@@ -369,7 +410,7 @@ void GameCore::resetLevel() {
     m_pScene->addSpriteToScene(m_pPersonnage);
 
     // Recharger le niveau
-    pLevel->load(m_pScene, m_pPersonnage, levelActuel);
+    pLevel->load(m_pScene, m_pPersonnage, levelActuel, getNbreLevel());
 }
 
 
@@ -398,17 +439,67 @@ void GameCore::createExplosion(QPointF pos) {
 //! \param rMessage Message à afficher.
 void GameCore::displayInformation(const QString &rMessage) {
     clearInformation();
+
+
+
     // Affichage du message en gras
     QGraphicsSimpleTextItem *pText = m_pScene->createText(QPointF(0, 0),
                                                           rMessage,
-                                                          50,
+                                                          0,
                                                           Qt::black);
-    QFont boldFont = pText->font();
-    boldFont.setBold(true);
-    pText->setFont(boldFont);
+    // Applique la police personnalisé
+    QFont font(PixelArmy, 40);
+    pText->setFont(font);
+
     // Centrage du texte
     pText->setPos((m_pScene->width() - pText->boundingRect().width()) / 2, 75);
     m_pDisplayedInformation = pText;
+}
+
+void GameCore::displayInformationAnimation(const QString &fullText) {
+    clearInformation();
+
+    m_currentAnimatedText.clear();
+    m_fullAnimatedText = fullText;
+    m_pDisplayedInformation = m_pScene->createText(QPointF(0, 0), "", 50, Qt::black);
+
+    // Cast vers QGraphicsSimpleTextItem
+    auto *pText = qgraphicsitem_cast<QGraphicsSimpleTextItem*>(m_pDisplayedInformation);
+    if (!pText) {
+        qWarning() << "Erreur : createText() n'a pas retourné un QGraphicsSimpleTextItem !";
+        return;
+    }
+
+    // Charger la police si besoin
+    QFont font(PixelArmy, 40);
+    pText->setFont(font);
+
+
+    // Timer pour écrire progressivement
+    QTimer *timer = new QTimer(this);
+    connect(timer, &QTimer::timeout, this, [=]() {
+
+        auto *pText = qgraphicsitem_cast<QGraphicsSimpleTextItem*>(m_pDisplayedInformation);
+        if (!pText) return;
+
+        if (m_currentAnimatedText.length() < m_fullAnimatedText.length()) {
+
+            m_currentAnimatedText += m_fullAnimatedText[m_currentAnimatedText.length()];
+            pText->setText(m_currentAnimatedText);
+
+            // Recentrage dynamique
+            pText->setPos(
+                (m_pScene->width() - pText->boundingRect().width()) / 2,
+                75
+            );
+
+        } else {
+            timer->stop();
+            timer->deleteLater();
+        }
+    });
+
+    timer->start(40); // vitesse d’écriture (ms)
 }
 
 //! Efface le message d'information.
@@ -427,9 +518,52 @@ void GameCore::startScreenShake(int durationMs) {
     m_windowOrigin = m_pGameCanvas->gameView()->pos();;
 }
 
+//! Calcule le nombre de level à partir des fichiers compris dans le dossier levels
+//! @return le nombre de level
+int GameCore::getNbreLevel() {
+    // Calcule le nombre de level
+    QDir dir("../levels");
+    if (!dir.exists()) {
+        qDebug() << "Dossier levels introuvable:" << dir.absolutePath();
+    }
+    // Prend uniquement en compte les fichiers nommé level_XX.txt
+    QStringList filters;
+    filters << "level_*.txt";
+    QFileInfoList list = dir.entryInfoList(filters, QDir::Files);
+    return list.size();
+}
+
 //! À la fin de l'animtaion de fin -> change de level
 void GameCore::onEndAnimationFinished() {
     levelActuel++;
     // Appelle resetLevel pour laisser le signal se terminer proprement
     QTimer::singleShot(1, this, &GameCore::resetLevel);
+}
+
+//! Reprend le jeu
+void GameCore::onResumeGame() {
+    m_etatPersonnage = RUNNING;
+    m_pGameMenu->hide();
+}
+
+//! Recommence le niveau
+void GameCore::onRestartLevel() {
+    m_pGameMenu->hide();
+    resetLevel();
+}
+
+//! Quitte le jeu
+void GameCore::onQuitGame() {
+    QApplication::quit();
+}
+
+//! Change le niveau
+void GameCore::onChangeLevel() {
+    QString newLevelText = m_pGameMenu->getNewLevel();
+    // Convertit le QString en int
+    int newLevel = std::stoi(newLevelText.toStdString());
+
+    m_pGameMenu->hide();
+    levelActuel = newLevel;
+    resetLevel();
 }

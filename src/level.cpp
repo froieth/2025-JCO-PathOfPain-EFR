@@ -16,7 +16,7 @@ const int EPAISSEUR_SOL = 320;
 const int HAUTEUR_LVL_1 = 459;
 const Qt::GlobalColor COULEUR_MUR = Qt::white;
 
-void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum) {
+void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLevel) {
     // ------------------------------
     // MONDE DE BASE
     // ------------------------------
@@ -24,7 +24,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum) {
         // Ajout du sol
         Sprite *sol = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/mur/sol.png");
         sol->setScale(3.0);
-        sol->setPos(96 * i, scene->height() - 310);
+        sol->setPos(96 * i, scene->height() - 370);
         scene->addSpriteToScene(sol);
         m_murs.append(sol);
 
@@ -52,23 +52,13 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum) {
         m_murs.append(murGauche);
     }
 
-    // Calcule le nombre de level
-    QDir dir("../levels");
-    if (!dir.exists()) {
-        qDebug() << "Dossier levels introuvable:" << dir.absolutePath();
-    }
-    // Filtre : fichiers level_XX.txt
-    QStringList filters;
-    filters << "level_*.txt";
-    QFileInfoList list = dir.entryInfoList(filters, QDir::Files);
-    nombreLevel = list.size();
 
     // Affichage du level actuel
     m_pLevelNumber = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Autre.png");
     m_pLevelNumberAcutal = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Actuel.png");
     // Calcule où l'affichage du level doit être affiché
-    for (int i = 0; i < nombreLevel; i++) {
-        QPointF level_number_pos(scene->width() / 2 + (i - (nombreLevel - 1) / 2.0) * 50, 200);
+    for (int i = 0; i < nbreLevel; i++) {
+        QPointF level_number_pos(scene->width() / 2 + (i - (nbreLevel - 1) / 2.0) * 50, 200);
         if (levelNum == i + 1) {
             scene->addSpriteToScene(m_pLevelNumberAcutal);
             m_pLevelNumberAcutal->setPos(level_number_pos);
