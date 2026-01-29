@@ -5,7 +5,7 @@
   @date     Décemebre 2025
  */
 #include "gamecore.h"
-
+#include <QFontDatabase>
 #include <cmath>
 #include <QDebug>
 #include <QSettings>
@@ -16,6 +16,7 @@
 #include "utilities.h"
 #include "level.h"
 #include "levelloader.h"
+#include <QFontDatabase>
 
 const int SCENE_WIDTH = 1400; // De base c'est 1280
 const int SCENE_HEIGHT = 800; // De base c'est 720
@@ -309,7 +310,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
 
     // état du jeu à la mort du personnage
     if (m_etatPersonnage == DEAD) {
-        displayInformation("Appuyez sur espace pour recommencer");
+        displayInformationAnimation("Appuyez sur espace pour recommencer");
         m_pPersonnage->hide();
         QPointF centerPersonnage(m_pPersonnage->x() + m_pPersonnage->width() / 2,
                                  m_pPersonnage->y() + m_pPersonnage->height() / 2);
@@ -398,17 +399,67 @@ void GameCore::createExplosion(QPointF pos) {
 //! \param rMessage Message à afficher.
 void GameCore::displayInformation(const QString &rMessage) {
     clearInformation();
+
+
+
     // Affichage du message en gras
     QGraphicsSimpleTextItem *pText = m_pScene->createText(QPointF(0, 0),
                                                           rMessage,
-                                                          50,
+                                                          0,
                                                           Qt::black);
-    QFont boldFont = pText->font();
-    boldFont.setBold(true);
-    pText->setFont(boldFont);
+    // Applique la police personnalisé
+    QFont font(PixelArmy, 40);
+    pText->setFont(font);
+
     // Centrage du texte
     pText->setPos((m_pScene->width() - pText->boundingRect().width()) / 2, 75);
     m_pDisplayedInformation = pText;
+}
+
+void GameCore::displayInformationAnimation(const QString &fullText) {
+    clearInformation();
+
+    m_currentAnimatedText.clear();
+    m_fullAnimatedText = fullText;
+    m_pDisplayedInformation = m_pScene->createText(QPointF(0, 0), "", 50, Qt::black);
+
+    // Cast vers QGraphicsSimpleTextItem
+    auto *pText = qgraphicsitem_cast<QGraphicsSimpleTextItem*>(m_pDisplayedInformation);
+    if (!pText) {
+        qWarning() << "Erreur : createText() n'a pas retourné un QGraphicsSimpleTextItem !";
+        return;
+    }
+
+    // Charger la police si besoin
+    QFont font(PixelArmy, 40);
+    pText->setFont(font);
+
+
+    // Timer pour écrire progressivement
+    QTimer *timer = new QTimer(this);
+    connect(timer, &QTimer::timeout, this, [=]() {
+
+        auto *pText = qgraphicsitem_cast<QGraphicsSimpleTextItem*>(m_pDisplayedInformation);
+        if (!pText) return;
+
+        if (m_currentAnimatedText.length() < m_fullAnimatedText.length()) {
+
+            m_currentAnimatedText += m_fullAnimatedText[m_currentAnimatedText.length()];
+            pText->setText(m_currentAnimatedText);
+
+            // Recentrage dynamique
+            pText->setPos(
+                (m_pScene->width() - pText->boundingRect().width()) / 2,
+                75
+            );
+
+        } else {
+            timer->stop();
+            timer->deleteLater();
+        }
+    });
+
+    timer->start(40); // vitesse d’écriture (ms)
 }
 
 //! Efface le message d'information.

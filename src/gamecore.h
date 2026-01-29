@@ -6,9 +6,11 @@
 #ifndef GAMECORE_H
 #define GAMECORE_H
 
+#include <QFontDatabase>
 #include <QObject>
 #include <QPointF>
 #include "level.h"
+#include "resources.h"
 #include "sprite.h"
 
 
@@ -34,6 +36,7 @@ public:
     void resetLevel();
     void createExplosion(QPointF pos);
     void displayInformation(const QString& rMessage);
+    void displayInformationAnimation(const QString &fullText);
     void clearInformation();
     void startScreenShake(int durationMs);
 
@@ -48,6 +51,12 @@ public:
 
 
 private:
+    QString m_currentAnimatedText;
+    QString m_fullAnimatedText;
+
+
+
+    int nbreMort = 0;
     int levelActuel = 1;
 
     enum EtatPersonnage {
@@ -82,6 +91,11 @@ private:
     bool m_screenShake = false;
     int m_shakeTime = 0;
     QPoint m_windowOrigin;
+
+
+    // Police personnalisé
+    int id = QFontDatabase::addApplicationFont(GameFramework::fontsPath() + "PixelArmy.ttf");
+    QString PixelArmy = QFontDatabase::applicationFontFamilies(id).at(0);
 
 
 private slots:
