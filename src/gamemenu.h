@@ -8,18 +8,22 @@
 #include <QObject>
 #include "gamescene.h"
 #include "resources.h"
+#include "statistiques.h"
 
 class GameMenu : public QObject {
     Q_OBJECT
 
 public:
-    explicit GameMenu(GameScene* scene, int nbreLevel, QObject* parent = nullptr);
+    explicit GameMenu(GameScene* scene, int nbreLevel, statistiques* m_stats, QObject* parent = nullptr);
     ~GameMenu();
 
     void show();
     void hide();
     bool isVisible() const { return m_isVisible; }
     QString getNewLevel();
+
+
+    void updateStats(statistiques* newStats);
 
     // Gérer les clics sur les boutons
     void handleClick(QPointF mousePos);
@@ -37,11 +41,13 @@ private:
     void updateButtonSelection(int direction);
     void activateSelectedButton();
 
+
     GameScene* m_pScene;
     bool m_isVisible;
     int m_selectedButtonIndex;
     int nbreLVL;
     bool buttonChangeLevel = false;
+    statistiques* m_stats;
 
     // Éléments visuels
     QGraphicsRectItem* m_pBackground;
@@ -56,6 +62,7 @@ private:
         QRectF hitbox;
         QString action;
         bool isLevelButton;
+        bool isEnabled;
     };
 
     QList<MenuButton> m_buttons;
@@ -66,6 +73,8 @@ private:
     const int BUTTON_SPACING = 15;
     const QColor BUTTON_BACKGROUND_COLOR = QColor(Qt::black);
     const QColor BUTTON_TEXT_COLOR = QColor(Qt::white);
+    const QColor BUTTON_BACKGROUND_COLOR_DISABLED = QColor(Qt::gray);
+    const QColor BUTTON_TEXT_COLOR_DISABLED = QColor(Qt::lightGray);
 
     // Police personnalisée
     int id = QFontDatabase::addApplicationFont(GameFramework::fontsPath() + "PixelArmy.ttf");

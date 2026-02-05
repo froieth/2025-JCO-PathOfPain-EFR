@@ -4,10 +4,13 @@
 #include <QFont>
 #include <QGraphicsColorizeEffect>
 
-GameMenu::GameMenu(GameScene *scene, int nbreLevel, QObject *parent)
+#include "statistiques.h"
+
+GameMenu::GameMenu(GameScene *scene, int nbreLevel, statistiques* m_stats, QObject *parent)
     : QObject(parent)
       , m_pScene(scene)
       , nbreLVL(nbreLevel)
+      , m_stats(m_stats)
       , m_isVisible(false)
       , m_selectedButtonIndex(0)
       , m_pBackground(nullptr)
@@ -62,7 +65,7 @@ void GameMenu::createMenuElements() {
     for (int i = 0; i < actionTypes.size(); i++) {
         MenuButton button;
         button.action = actionTypes[i];
-        button.isLevelButton = false;
+        button.isEnabled = true;
 
         qreal buttonY = actionStartY + i * (ACTION_BUTTON_SIZE + BUTTON_SPACING);
 
@@ -118,6 +121,11 @@ void GameMenu::createMenuElements() {
         MenuButton button;
         button.action = QString::number(i + 1);
         button.isLevelButton = true;
+        if (m_stats->LVLatteint[i]) {
+            button.isEnabled = true;
+        } else {
+            button.isEnabled = false;
+        }
 
         int row = i / LEVELS_PER_ROW;
         int col = i % LEVELS_PER_ROW;
@@ -132,8 +140,10 @@ void GameMenu::createMenuElements() {
             LEVEL_BUTTON_SIZE,
             LEVEL_BUTTON_SIZE
         );
+
         button.background->setBrush(QBrush(BUTTON_BACKGROUND_COLOR));
         button.background->setPen(QPen(BUTTON_TEXT_COLOR, 3));
+
         button.background->setZValue(1003);
         m_pScene->addItem(button.background);
 
@@ -166,12 +176,28 @@ void GameMenu::show() {
     if (m_pBackground) m_pBackground->show();
     if (m_pTitle) m_pTitle->show();
 
+    // Vérifie si des niveaux ont été completés
+    for (int i = 0; i < m_stats->LVLatteint.size(); i++) {
+        if (m_stats->LVLatteint[i]) {
+            m_buttons[i + 3].isEnabled = true;
+        }
+    }
+
     for (MenuButton &button: m_buttons) {
-        button.background->setBrush(QBrush(BUTTON_BACKGROUND_COLOR));
+        if (!button.isEnabled) {
+            button.background->setBrush(QBrush(BUTTON_BACKGROUND_COLOR_DISABLED));
+        } else {
+            button.background->setBrush(QBrush(BUTTON_BACKGROUND_COLOR));
+        }
+
         button.background->show();
 
         if (button.text) {
-            button.text->setBrush(QBrush(BUTTON_TEXT_COLOR));
+            if (!button.isEnabled) {
+                button.text->setBrush(QBrush(BUTTON_TEXT_COLOR_DISABLED));
+            } else {
+                button.text->setBrush(QBrush(BUTTON_TEXT_COLOR));
+            }
             button.text->show();
         }
 
@@ -200,10 +226,18 @@ void GameMenu::hide() {
 void GameMenu::updateButtonSelection(int direction) {
     // Désélectionner l'ancien bouton
     if (m_selectedButtonIndex >= 0 && m_selectedButtonIndex < m_buttons.size()) {
-        m_buttons[m_selectedButtonIndex].background->setBrush(QBrush(BUTTON_BACKGROUND_COLOR));
+        if (m_buttons[m_selectedButtonIndex].isEnabled) {
+            m_buttons[m_selectedButtonIndex].background->setBrush(QBrush(BUTTON_BACKGROUND_COLOR));
+        } else {
+            m_buttons[m_selectedButtonIndex].background->setBrush(QBrush(BUTTON_BACKGROUND_COLOR_DISABLED));
+        }
 
         if (m_buttons[m_selectedButtonIndex].text) {
-            m_buttons[m_selectedButtonIndex].text->setBrush(QBrush(BUTTON_TEXT_COLOR));
+            if (m_buttons[m_selectedButtonIndex].isEnabled) {
+                m_buttons[m_selectedButtonIndex].text->setBrush(QBrush(BUTTON_TEXT_COLOR));
+            } else {
+                m_buttons[m_selectedButtonIndex].text->setBrush(QBrush(BUTTON_TEXT_COLOR_DISABLED));
+            }
         }
 
         // Remettre l'icône en blanc
@@ -218,10 +252,17 @@ void GameMenu::updateButtonSelection(int direction) {
     if (m_selectedButtonIndex >= m_buttons.size()) m_selectedButtonIndex = 0;
 
     // Sélectionner le nouveau bouton
-    m_buttons[m_selectedButtonIndex].background->setBrush(QBrush(BUTTON_TEXT_COLOR));
-
+    if (m_buttons[m_selectedButtonIndex].isEnabled) {
+        m_buttons[m_selectedButtonIndex].background->setBrush(QBrush(BUTTON_TEXT_COLOR));
+    } else {
+        m_buttons[m_selectedButtonIndex].background->setBrush(QBrush(BUTTON_TEXT_COLOR_DISABLED));
+    }
     if (m_buttons[m_selectedButtonIndex].text) {
-        m_buttons[m_selectedButtonIndex].text->setBrush(QBrush(BUTTON_BACKGROUND_COLOR));
+        if (m_buttons[m_selectedButtonIndex].isEnabled) {
+            m_buttons[m_selectedButtonIndex].text->setBrush(QBrush(BUTTON_BACKGROUND_COLOR));
+        } else {
+            m_buttons[m_selectedButtonIndex].text->setBrush(QBrush(BUTTON_BACKGROUND_COLOR_DISABLED));
+        }
     }
 
     // Mettre l'icône en noir
@@ -243,7 +284,7 @@ void GameMenu::activateSelectedButton() {
         emit restartLevel();
     } else if (action == "quit") {
         emit quitGame();
-    } else {
+    } else if (m_buttons[m_selectedButtonIndex].isEnabled) {
         buttonChangeLevel = true;
         emit changeLevel();
     }
@@ -256,6 +297,7 @@ QString GameMenu::getNewLevel() {
     }
     return "";
 }
+
 
 void GameMenu::handleClick(QPointF mousePos) {
     if (!m_isVisible) return;

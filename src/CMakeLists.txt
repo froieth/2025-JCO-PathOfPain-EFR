@@ -41,6 +41,8 @@ set(PROJECT_SOURCES
 		Animation.h
 		gamemenu.cpp
 		gamemenu.h
+		statistiques.cpp
+		statistiques.h
 )
 
 

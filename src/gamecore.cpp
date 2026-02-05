@@ -20,6 +20,7 @@
 #include "utilities.h"
 #include "level.h"
 #include "levelloader.h"
+#include "statistiques.h"
 
 const int SCENE_WIDTH = 1400; // De base c'est 1280
 const int SCENE_HEIGHT = 860; // De base c'est 720
@@ -127,7 +128,7 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     m_pPersonnage = pPersonnage;
 
     // Créer le menu
-    m_pGameMenu = new GameMenu(m_pScene, getNbreLevel(), this);
+    m_pGameMenu = new GameMenu(m_pScene, getNbreLevel(), m_stats, this);
 
     // Connecter les signaux du menu
     connect(m_pGameMenu, &GameMenu::resumeGame, this, &GameCore::onResumeGame);
@@ -141,6 +142,7 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     // Démarre le tick pour que les animations qui en dépendent fonctionnent correctement.
     m_pGameCanvas->startTick();
     resetLevel(); // Corrige le bug des trigger qui ne fonctionne pas dès qu'on lance
+    m_stats->startTimer();
 }
 
 //! Destructeur de GameCore : efface les scènes
@@ -210,6 +212,7 @@ void GameCore::keyReleased(int key) {
     } else {
         switch (key) {
             case Qt::Key_P:
+                m_stats->levelComplete(levelActuel);
                 levelActuel++;
                 resetLevel();
                 break;
@@ -221,7 +224,7 @@ void GameCore::keyReleased(int key) {
                 break;
             case Qt::Key_Space:
                 if (m_etatPersonnage == DEAD) {
-                    nbreMort++;
+                    m_stats->nbreMort++;
                     resetLevel();
                 }
                 break;
@@ -232,6 +235,11 @@ void GameCore::keyReleased(int key) {
 //! Cadence.
 //! \param elapsedTimeInMilliseconds  Temps écoulé depuis le dernier appel.
 void GameCore::tick(long long elapsedTimeInMilliseconds) {
+    if (levelActuel == getNbreLevel() + 1) {
+        m_etatPersonnage = END;
+        return;
+    }
+
     if (m_screenShake) {
         int intensity = 6;
 
@@ -371,7 +379,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
 
     // Détection sol de la scène
     if (m_pPersonnage->bottom() > SCENE_HEIGHT) {
-        if (nbreMort == 0) {
+        if (m_stats->nbreMort == 0) {
             resetLevel();
         } else {
             m_etatPersonnage = DEAD;
@@ -590,6 +598,7 @@ int GameCore::getNbreLevel() {
 
 //! À la fin de l'animtaion de fin -> change de level
 void GameCore::onEndAnimationFinished() {
+    m_stats->levelComplete(levelActuel);
     levelActuel++;
     // Appelle resetLevel pour laisser le signal se terminer proprement
     QTimer::singleShot(1, this, &GameCore::resetLevel);
@@ -614,15 +623,11 @@ void GameCore::onQuitGame() {
 
 //! Change le niveau
 void GameCore::onChangeLevel() {
-    QString newLevelText = m_pGameMenu->getNewLevel();
+    QString newLevel = m_pGameMenu->getNewLevel();
 
-    if (newLevelText != "" || !newLevelText.isEmpty()) {
-        // Convertit le QString en int
-        // newLevelText.toInt()
-        int newLevel = std::stoi(newLevelText.toStdString());
-
+    if (newLevel != "" || !newLevel.isEmpty()) {
         m_pGameMenu->hide();
-        levelActuel = newLevel;
+        levelActuel = newLevel.toInt();
         resetLevel();
     }
 }
