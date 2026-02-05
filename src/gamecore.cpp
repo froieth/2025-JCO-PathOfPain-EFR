@@ -601,6 +601,7 @@ void GameCore::fadeToNextLevel() {
 
     // Changer de niveau au milieu du fade
     QTimer::singleShot(500, this, [this]() {
+        m_stats->levelComplete(levelActuel);
         levelActuel++;
         resetLevel();
     });
