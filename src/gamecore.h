@@ -7,10 +7,12 @@
 #define GAMECORE_H
 
 #include <QFontDatabase>
+#include <qgraphicseffect.h>
 #include <QObject>
 #include <QPointF>
 #include <QSoundEffect>
 #include <QMediaPlayer>
+#include <QPropertyAnimation>
 
 #include "gamemenu.h"
 #include "level.h"
@@ -44,6 +46,7 @@ public:
     void displayInformationAnimation(const QString &fullText);
     void clearInformation();
     void startScreenShake(int durationMs);
+    void fadeToNextLevel();
     int getNbreLevel();
 
     void tick(long long elapsedTimeInMilliseconds);
@@ -93,10 +96,13 @@ private:
     QStringList m_animLeft;
     int m_lastDirection = 0; // -1 gauche, 1 droite, 0 statique
 
-    // Pour faire trembler l'écran
+    // Animation
     bool m_screenShake = false;
     int m_shakeTime = 0;
     QPoint m_windowOrigin;
+    QGraphicsRectItem* m_pFadeRect = nullptr;
+    QGraphicsOpacityEffect* m_pFadeEffect = nullptr;
+    QPropertyAnimation* m_pFadeAnimation = nullptr;
 
     // Police personnalisé
     int id = QFontDatabase::addApplicationFont(GameFramework::fontsPath() + "PixelArmy.ttf");
@@ -113,7 +119,6 @@ private:
     statistiques* m_stats = new statistiques(this->getNbreLevel());
 
 private slots:
-    void onEndAnimationFinished();
     void onResumeGame();
     void onRestartLevel();
     void onQuitGame();
