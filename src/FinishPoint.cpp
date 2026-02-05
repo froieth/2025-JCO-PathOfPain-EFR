@@ -16,10 +16,13 @@ Sprite* FinishPoint::getFinishPoint() {
 
 void FinishPoint::changeAnimation(Sprite* s) {
     s->clearAnimationFrames();
+    s->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/finishPoint/Door.png");
     s->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/finishPoint/DoorAnimation_Finish_1.png");
     s->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/finishPoint/DoorAnimation_Finish_2.png");
     s->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/finishPoint/DoorAnimation_Finish_3.png");
     s->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/finishPoint/DoorAnimation_Finish_4.png");
+    s->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/finishPoint/DoorAnimation_Finish_5.png");
+    s->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/finishPoint/DoorAnimation_Finish_6.png");
     s->setScale(1.3);
     s->startAnimationOnce(100);
     s->setEmitSignalEndOfAnimationEnabled(true);

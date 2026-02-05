@@ -6,6 +6,7 @@
  */
 #include "gamecore.h"
 #include <QFontDatabase>
+#include <QPropertyAnimation>
 #include <cmath>
 #include <QApplication>
 #include <QDebug>
@@ -72,7 +73,6 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     ));
     m_soundWin->setVolume(3);
 
-
     // Animation static
     m_animIdleRight = {
         "pathOfPain/static/static_1.png",
@@ -129,6 +129,13 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
 
     // Créer le menu
     m_pGameMenu = new GameMenu(m_pScene, getNbreLevel(), m_stats, this);
+
+    // Rectangle de fade (invisible au début)
+    m_pFadeRect = m_pScene->addRect(0, 0, SCENE_WIDTH, SCENE_HEIGHT, QPen(Qt::NoPen), QBrush(Qt::black));
+    m_pFadeEffect = new QGraphicsOpacityEffect(this);
+    m_pFadeRect->setGraphicsEffect(m_pFadeEffect);
+    m_pFadeEffect->setOpacity(0);
+    m_pFadeRect->setZValue(1000);
 
     // Connecter les signaux du menu
     connect(m_pGameMenu, &GameMenu::resumeGame, this, &GameCore::onResumeGame);
@@ -211,7 +218,7 @@ void GameCore::keyReleased(int key) {
         m_personnageDirection = 0;
     } else {
         switch (key) {
-            case Qt::Key_P:
+            case Qt::Key_O:
                 m_stats->levelComplete(levelActuel);
                 levelActuel++;
                 resetLevel();
@@ -236,6 +243,7 @@ void GameCore::keyReleased(int key) {
 //! \param elapsedTimeInMilliseconds  Temps écoulé depuis le dernier appel.
 void GameCore::tick(long long elapsedTimeInMilliseconds) {
     if (levelActuel == getNbreLevel() + 1) {
+        m_stats->stopTimer();
         m_etatPersonnage = END;
         return;
     }
@@ -336,7 +344,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         if (pFinishDoor) {
             pFinishDoor->setEmitSignalEndOfAnimationEnabled(true);
             connect(pFinishDoor, &Sprite::animationFinished,
-                    this, &GameCore::onEndAnimationFinished,
+                    this, &GameCore::fadeToNextLevel,
                     Qt::UniqueConnection);
         }
 
@@ -581,27 +589,23 @@ void GameCore::startScreenShake(int durationMs) {
     m_windowOrigin = m_pGameCanvas->gameView()->pos();;
 }
 
-//! Calcule le nombre de level à partir des fichiers compris dans le dossier levels
-//! @return le nombre de level
-int GameCore::getNbreLevel() {
-    // Calcule le nombre de level
-    QDir dir("../levels");
-    if (!dir.exists()) {
-        qDebug() << "Dossier levels introuvable:" << dir.absolutePath();
+void GameCore::fadeToNextLevel() {
+    if (!m_pFadeAnimation) {
+        m_pFadeAnimation = new QPropertyAnimation(m_pFadeEffect, "opacity", this);
     }
-    // Prend uniquement en compte les fichiers nommé level_XX.txt
-    QStringList filters;
-    filters << "level_*.txt";
-    QFileInfoList list = dir.entryInfoList(filters, QDir::Files);
-    return list.size();
-}
 
-//! À la fin de l'animtaion de fin -> change de level
-void GameCore::onEndAnimationFinished() {
-    m_stats->levelComplete(levelActuel);
-    levelActuel++;
-    // Appelle resetLevel pour laisser le signal se terminer proprement
-    QTimer::singleShot(1, this, &GameCore::resetLevel);
+    m_pFadeAnimation->setDuration(800);
+    m_pFadeAnimation->setStartValue(0.0);
+    m_pFadeAnimation->setKeyValueAt(0.5, 1.0);
+    m_pFadeAnimation->setEndValue(0.0);
+
+    // Changer de niveau au milieu du fade
+    QTimer::singleShot(500, this, [this]() {
+        levelActuel++;
+        resetLevel();
+    });
+
+    m_pFadeAnimation->start();
 }
 
 //! Reprend le jeu
@@ -630,4 +634,20 @@ void GameCore::onChangeLevel() {
         levelActuel = newLevel.toInt();
         resetLevel();
     }
+}
+
+
+//! Calcule le nombre de level à partir des fichiers compris dans le dossier levels
+//! @return le nombre de level
+int GameCore::getNbreLevel() {
+    // Calcule le nombre de level
+    QDir dir("../levels");
+    if (!dir.exists()) {
+        qDebug() << "Dossier levels introuvable:" << dir.absolutePath();
+    }
+    // Prend uniquement en compte les fichiers nommé level_XX.txt
+    QStringList filters;
+    filters << "level_*.txt";
+    QFileInfoList list = dir.entryInfoList(filters, QDir::Files);
+    return list.size();
 }
