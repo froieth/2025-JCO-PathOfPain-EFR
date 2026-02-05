@@ -16,6 +16,7 @@
 #include "level.h"
 #include "resources.h"
 #include "sprite.h"
+#include "statistiques.h"
 
 
 class GameCanvas;
@@ -61,7 +62,6 @@ private:
 
     GameMenu* m_pGameMenu;
 
-    int nbreMort = 0;
     int levelActuel = 1;
 
     enum EtatPersonnage {
@@ -109,6 +109,8 @@ private:
     QSoundEffect* m_soundWin = nullptr;
     bool m_deathSoundPlayed = false;
 
+    // Statistiques
+    statistiques* m_stats = new statistiques(this->getNbreLevel());
 
 private slots:
     void onEndAnimationFinished();

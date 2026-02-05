@@ -1,6 +1,6 @@
 # Level 1 Configuration
 PLAYER_START_X=250
-PLAYER_START_Y=459
+PLAYER_START_Y=455
 
 # Porte de fin
 FINISH_DOOR=1125,445

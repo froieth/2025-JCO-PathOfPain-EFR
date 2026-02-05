@@ -1,6 +1,6 @@
 # Level 2 Configuration
 PLAYER_START_X=250
-PLAYER_START_Y=459
+PLAYER_START_Y=455
 
 # Piques (type, x, y)
 SPIKE=600,461

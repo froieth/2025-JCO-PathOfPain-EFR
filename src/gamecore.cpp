@@ -20,6 +20,7 @@
 #include "utilities.h"
 #include "level.h"
 #include "levelloader.h"
+#include "statistiques.h"
 
 const int SCENE_WIDTH = 1400; // De base c'est 1280
 const int SCENE_HEIGHT = 860; // De base c'est 720
@@ -31,7 +32,7 @@ const int PERSONNAGE_SPEED = 400;
 GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent) {
     // musique de fond en boucle
     m_musicBackground = new QMediaPlayer(this);
-    QAudioOutput* audioOutput = new QAudioOutput(this);
+    QAudioOutput *audioOutput = new QAudioOutput(this);
     m_musicBackground->setAudioOutput(audioOutput);
     audioOutput->setVolume(0.4);
 
@@ -41,14 +42,13 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
 
     connect(m_musicBackground, &QMediaPlayer::mediaStatusChanged,
             this, [=](QMediaPlayer::MediaStatus status) {
-        if (status == QMediaPlayer::EndOfMedia) {
-            m_musicBackground->setPosition(0);
-            m_musicBackground->play();
-        }
-    });
+                if (status == QMediaPlayer::EndOfMedia) {
+                    m_musicBackground->setPosition(0);
+                    m_musicBackground->play();
+                }
+            });
 
     m_musicBackground->play();
-
 
 
     // son de mort
@@ -128,7 +128,7 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     m_pPersonnage = pPersonnage;
 
     // Créer le menu
-    m_pGameMenu = new GameMenu(m_pScene, getNbreLevel(), this );
+    m_pGameMenu = new GameMenu(m_pScene, getNbreLevel(), m_stats, this);
 
     // Connecter les signaux du menu
     connect(m_pGameMenu, &GameMenu::resumeGame, this, &GameCore::onResumeGame);
@@ -142,6 +142,7 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     // Démarre le tick pour que les animations qui en dépendent fonctionnent correctement.
     m_pGameCanvas->startTick();
     resetLevel(); // Corrige le bug des trigger qui ne fonctionne pas dès qu'on lance
+    m_stats->startTimer();
 }
 
 //! Destructeur de GameCore : efface les scènes
@@ -211,6 +212,7 @@ void GameCore::keyReleased(int key) {
     } else {
         switch (key) {
             case Qt::Key_P:
+                m_stats->levelComplete(levelActuel);
                 levelActuel++;
                 resetLevel();
                 break;
@@ -222,6 +224,7 @@ void GameCore::keyReleased(int key) {
                 break;
             case Qt::Key_Space:
                 if (m_etatPersonnage == DEAD) {
+                    m_stats->nbreMort++;
                     resetLevel();
                 }
                 break;
@@ -232,6 +235,11 @@ void GameCore::keyReleased(int key) {
 //! Cadence.
 //! \param elapsedTimeInMilliseconds  Temps écoulé depuis le dernier appel.
 void GameCore::tick(long long elapsedTimeInMilliseconds) {
+    if (levelActuel == getNbreLevel() + 1) {
+        m_etatPersonnage = END;
+        return;
+    }
+
     if (m_screenShake) {
         int intensity = 6;
 
@@ -306,6 +314,8 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
     bool onSurface = false;
     bool deadThisTick = false;
 
+
+    double oldY = m_pPersonnage->y();
     for (QGraphicsItem *item: collisions) {
         if (!item) continue;
 
@@ -345,8 +355,16 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
 
         // Collisions
+        // Gauche
+        if (perso.left() <= obj.right() && perso.right() > obj.right() && perso.bottom() > obj.top() + 5 && perso.top() < obj.bottom() - 5) {
+            m_pPersonnage->setX(obj.right());
+        }
+        // Droite
+        else if (perso.right() >= obj.left() && perso.left() < obj.left() && perso.bottom() > obj.top() + 5 && perso.top() < obj.bottom() - 5) {
+            m_pPersonnage->setX(obj.left() - perso.width());
+        }
         // Dessus
-        if (perso.bottom() >= obj.top() && perso.bottom() <= obj.top() + 20 && m_velocityY > 0) {
+        if (m_velocityY > 0 && oldY + perso.height() <= obj.top() + 13 && perso.bottom() >= obj.top() && perso.left() < obj.right() - 5 && perso.right() > obj.left() + 5) {
             m_pPersonnage->setY(obj.top() - perso.height());
             m_velocityY = 0;
             m_isJumping = false;
@@ -357,21 +375,15 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
             m_pPersonnage->setY(obj.bottom());
             m_velocityY = 0;
         }
-        // Gauche
-        if (perso.left() <= obj.right() && perso.right() > obj.right() && perso.bottom() > obj.top() + 2 && perso.
-            top() < obj.bottom() - 2) {
-            m_pPersonnage->setX(obj.right());
-        }
-        // Droite
-        else if (perso.right() >= obj.left() && perso.left() < obj.left() && perso.bottom() > obj.top() + 2 && perso
-                 .top() < obj.bottom() - 2) {
-            m_pPersonnage->setX(obj.left() - perso.width());
-        }
     }
 
     // Détection sol de la scène
     if (m_pPersonnage->bottom() > SCENE_HEIGHT) {
-        m_etatPersonnage = DEAD;
+        if (m_stats->nbreMort == 0) {
+            resetLevel();
+        } else {
+            m_etatPersonnage = DEAD;
+        }
     }
 
     // Détection des triggers
@@ -394,7 +406,6 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
 
     // état du jeu à la mort du personnage
     if (m_etatPersonnage == DEAD) {
-
         if (!m_deathSoundPlayed) {
             m_soundDeath->play();
             m_deathSoundPlayed = true;
@@ -497,7 +508,6 @@ void GameCore::displayInformation(const QString &rMessage) {
     clearInformation();
 
 
-
     // Affichage du message en gras
     QGraphicsSimpleTextItem *pText = m_pScene->createText(QPointF(0, 0),
                                                           rMessage,
@@ -520,7 +530,7 @@ void GameCore::displayInformationAnimation(const QString &fullText) {
     m_pDisplayedInformation = m_pScene->createText(QPointF(0, 0), "", 50, Qt::black);
 
     // Cast vers QGraphicsSimpleTextItem
-    auto *pText = qgraphicsitem_cast<QGraphicsSimpleTextItem*>(m_pDisplayedInformation);
+    auto *pText = qgraphicsitem_cast<QGraphicsSimpleTextItem *>(m_pDisplayedInformation);
     if (!pText) {
         qWarning() << "Erreur : createText() n'a pas retourné un QGraphicsSimpleTextItem !";
         return;
@@ -534,12 +544,10 @@ void GameCore::displayInformationAnimation(const QString &fullText) {
     // Timer pour écrire progressivement
     QTimer *timer = new QTimer(this);
     connect(timer, &QTimer::timeout, this, [=]() {
-
-        auto *pText = qgraphicsitem_cast<QGraphicsSimpleTextItem*>(m_pDisplayedInformation);
+        auto *pText = qgraphicsitem_cast<QGraphicsSimpleTextItem *>(m_pDisplayedInformation);
         if (!pText) return;
 
         if (m_currentAnimatedText.length() < m_fullAnimatedText.length()) {
-
             m_currentAnimatedText += m_fullAnimatedText[m_currentAnimatedText.length()];
             pText->setText(m_currentAnimatedText);
 
@@ -548,7 +556,6 @@ void GameCore::displayInformationAnimation(const QString &fullText) {
                 (m_pScene->width() - pText->boundingRect().width()) / 2,
                 75
             );
-
         } else {
             timer->stop();
             timer->deleteLater();
@@ -591,6 +598,7 @@ int GameCore::getNbreLevel() {
 
 //! À la fin de l'animtaion de fin -> change de level
 void GameCore::onEndAnimationFinished() {
+    m_stats->levelComplete(levelActuel);
     levelActuel++;
     // Appelle resetLevel pour laisser le signal se terminer proprement
     QTimer::singleShot(1, this, &GameCore::resetLevel);
@@ -615,11 +623,11 @@ void GameCore::onQuitGame() {
 
 //! Change le niveau
 void GameCore::onChangeLevel() {
-    QString newLevelText = m_pGameMenu->getNewLevel();
-    // Convertit le QString en int
-    int newLevel = std::stoi(newLevelText.toStdString());
+    QString newLevel = m_pGameMenu->getNewLevel();
 
-    m_pGameMenu->hide();
-    levelActuel = newLevel;
-    resetLevel();
+    if (newLevel != "" || !newLevel.isEmpty()) {
+        m_pGameMenu->hide();
+        levelActuel = newLevel.toInt();
+        resetLevel();
+    }
 }

@@ -1,6 +1,6 @@
 # Level 3 Configuration
 PLAYER_START_X=1160
-PLAYER_START_Y=459
+PLAYER_START_Y=455
 
 # Porte de fin
 FINISH_DOOR=230,445
