@@ -221,6 +221,7 @@ void GameCore::keyReleased(int key) {
                 break;
             case Qt::Key_Space:
                 if (m_etatPersonnage == DEAD) {
+                    nbreMort++;
                     resetLevel();
                 }
                 break;
@@ -370,7 +371,11 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
 
     // Détection sol de la scène
     if (m_pPersonnage->bottom() > SCENE_HEIGHT) {
-        m_etatPersonnage = DEAD;
+        if (nbreMort == 0) {
+            resetLevel();
+        } else {
+            m_etatPersonnage = DEAD;
+        }
     }
 
     // Détection des triggers
