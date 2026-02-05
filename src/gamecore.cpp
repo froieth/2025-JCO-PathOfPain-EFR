@@ -615,10 +615,14 @@ void GameCore::onQuitGame() {
 //! Change le niveau
 void GameCore::onChangeLevel() {
     QString newLevelText = m_pGameMenu->getNewLevel();
-    // Convertit le QString en int
-    int newLevel = std::stoi(newLevelText.toStdString());
 
-    m_pGameMenu->hide();
-    levelActuel = newLevel;
-    resetLevel();
+    if (newLevelText != "" || !newLevelText.isEmpty()) {
+        // Convertit le QString en int
+        // newLevelText.toInt()
+        int newLevel = std::stoi(newLevelText.toStdString());
+
+        m_pGameMenu->hide();
+        levelActuel = newLevel;
+        resetLevel();
+    }
 }

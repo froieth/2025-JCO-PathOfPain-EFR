@@ -21,7 +21,7 @@ GameMenu::~GameMenu() {
 
 void GameMenu::createMenuElements() {
     // Fond semi-transparent
-    m_pBackground = new QGraphicsRectItem(0, 0, m_pScene->width() + 10, m_pScene->height());
+    m_pBackground = new QGraphicsRectItem(0, 0, m_pScene->width() + 10, m_pScene->height() + 10);
     m_pBackground->setBrush(QBrush(QColor(0, 0, 0, 180)));
     m_pBackground->setPen(Qt::NoPen);
     m_pBackground->setZValue(1000);
@@ -188,7 +188,7 @@ void GameMenu::hide() {
 
     if (m_pBackground) m_pBackground->hide();
     if (m_pTitle) m_pTitle->hide();
-    m_buttons[m_selectedButtonIndex].icon->setPixmap(m_buttons[m_selectedButtonIndex].iconWhite);
+    if (m_buttons[m_selectedButtonIndex].icon) m_buttons[m_selectedButtonIndex].icon->setPixmap(m_buttons[m_selectedButtonIndex].iconWhite);
 
     for (const MenuButton &button: m_buttons) {
         button.background->hide();
