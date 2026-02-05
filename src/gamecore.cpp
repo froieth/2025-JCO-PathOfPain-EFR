@@ -31,7 +31,7 @@ const int PERSONNAGE_SPEED = 400;
 GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent) {
     // musique de fond en boucle
     m_musicBackground = new QMediaPlayer(this);
-    QAudioOutput* audioOutput = new QAudioOutput(this);
+    QAudioOutput *audioOutput = new QAudioOutput(this);
     m_musicBackground->setAudioOutput(audioOutput);
     audioOutput->setVolume(0.4);
 
@@ -41,14 +41,13 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
 
     connect(m_musicBackground, &QMediaPlayer::mediaStatusChanged,
             this, [=](QMediaPlayer::MediaStatus status) {
-        if (status == QMediaPlayer::EndOfMedia) {
-            m_musicBackground->setPosition(0);
-            m_musicBackground->play();
-        }
-    });
+                if (status == QMediaPlayer::EndOfMedia) {
+                    m_musicBackground->setPosition(0);
+                    m_musicBackground->play();
+                }
+            });
 
     m_musicBackground->play();
-
 
 
     // son de mort
@@ -128,7 +127,7 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     m_pPersonnage = pPersonnage;
 
     // Créer le menu
-    m_pGameMenu = new GameMenu(m_pScene, getNbreLevel(), this );
+    m_pGameMenu = new GameMenu(m_pScene, getNbreLevel(), this);
 
     // Connecter les signaux du menu
     connect(m_pGameMenu, &GameMenu::resumeGame, this, &GameCore::onResumeGame);
@@ -306,6 +305,8 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
     bool onSurface = false;
     bool deadThisTick = false;
 
+
+    double oldY = m_pPersonnage->y();
     for (QGraphicsItem *item: collisions) {
         if (!item) continue;
 
@@ -345,8 +346,16 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
 
         // Collisions
+        // Gauche
+        if (perso.left() <= obj.right() && perso.right() > obj.right() && perso.bottom() > obj.top() + 5 && perso.top() < obj.bottom() - 5) {
+            m_pPersonnage->setX(obj.right());
+        }
+        // Droite
+        else if (perso.right() >= obj.left() && perso.left() < obj.left() && perso.bottom() > obj.top() + 5 && perso.top() < obj.bottom() - 5) {
+            m_pPersonnage->setX(obj.left() - perso.width());
+        }
         // Dessus
-        if (perso.bottom() >= obj.top() && perso.bottom() <= obj.top() + 20 && m_velocityY > 0) {
+        if (m_velocityY > 0 && oldY + perso.height() <= obj.top() + 13 && perso.bottom() >= obj.top() && perso.left() < obj.right() - 5 && perso.right() > obj.left() + 5) {
             m_pPersonnage->setY(obj.top() - perso.height());
             m_velocityY = 0;
             m_isJumping = false;
@@ -356,16 +365,6 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         else if (perso.top() <= obj.bottom() && perso.top() >= obj.bottom() - 20 && m_velocityY < 0) {
             m_pPersonnage->setY(obj.bottom());
             m_velocityY = 0;
-        }
-        // Gauche
-        if (perso.left() <= obj.right() && perso.right() > obj.right() && perso.bottom() > obj.top() + 2 && perso.
-            top() < obj.bottom() - 2) {
-            m_pPersonnage->setX(obj.right());
-        }
-        // Droite
-        else if (perso.right() >= obj.left() && perso.left() < obj.left() && perso.bottom() > obj.top() + 2 && perso
-                 .top() < obj.bottom() - 2) {
-            m_pPersonnage->setX(obj.left() - perso.width());
         }
     }
 
@@ -394,7 +393,6 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
 
     // état du jeu à la mort du personnage
     if (m_etatPersonnage == DEAD) {
-
         if (!m_deathSoundPlayed) {
             m_soundDeath->play();
             m_deathSoundPlayed = true;
@@ -497,7 +495,6 @@ void GameCore::displayInformation(const QString &rMessage) {
     clearInformation();
 
 
-
     // Affichage du message en gras
     QGraphicsSimpleTextItem *pText = m_pScene->createText(QPointF(0, 0),
                                                           rMessage,
@@ -520,7 +517,7 @@ void GameCore::displayInformationAnimation(const QString &fullText) {
     m_pDisplayedInformation = m_pScene->createText(QPointF(0, 0), "", 50, Qt::black);
 
     // Cast vers QGraphicsSimpleTextItem
-    auto *pText = qgraphicsitem_cast<QGraphicsSimpleTextItem*>(m_pDisplayedInformation);
+    auto *pText = qgraphicsitem_cast<QGraphicsSimpleTextItem *>(m_pDisplayedInformation);
     if (!pText) {
         qWarning() << "Erreur : createText() n'a pas retourné un QGraphicsSimpleTextItem !";
         return;
@@ -534,12 +531,10 @@ void GameCore::displayInformationAnimation(const QString &fullText) {
     // Timer pour écrire progressivement
     QTimer *timer = new QTimer(this);
     connect(timer, &QTimer::timeout, this, [=]() {
-
-        auto *pText = qgraphicsitem_cast<QGraphicsSimpleTextItem*>(m_pDisplayedInformation);
+        auto *pText = qgraphicsitem_cast<QGraphicsSimpleTextItem *>(m_pDisplayedInformation);
         if (!pText) return;
 
         if (m_currentAnimatedText.length() < m_fullAnimatedText.length()) {
-
             m_currentAnimatedText += m_fullAnimatedText[m_currentAnimatedText.length()];
             pText->setText(m_currentAnimatedText);
 
@@ -548,7 +543,6 @@ void GameCore::displayInformationAnimation(const QString &fullText) {
                 (m_pScene->width() - pText->boundingRect().width()) / 2,
                 75
             );
-
         } else {
             timer->stop();
             timer->deleteLater();
