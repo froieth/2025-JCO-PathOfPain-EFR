@@ -48,6 +48,7 @@ public:
     void startScreenShake(int durationMs);
     void fadeToNextLevel();
     int getNbreLevel();
+    void showEndCredits();
 
     void tick(long long elapsedTimeInMilliseconds);
 
@@ -60,6 +61,8 @@ public:
 
 
 private:
+    float game_version = 1.0;
+    QDate date_modif = QDate(2026, 03, 26);
     QString m_currentAnimatedText;
     QString m_fullAnimatedText;
 
@@ -116,7 +119,11 @@ private:
     bool m_deathSoundPlayed = false;
 
     // Statistiques
-    statistiques* m_stats = new statistiques(this->getNbreLevel());
+    statistiques* m_stats;
+
+    // Crédits
+    QGraphicsTextItem* m_pEndCredits = nullptr;
+    QGraphicsRectItem* m_pEndBackdrop = nullptr;
 
 private slots:
     void onResumeGame();

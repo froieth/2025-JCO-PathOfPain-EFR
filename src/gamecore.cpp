@@ -127,11 +127,14 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     m_pScene->addSpriteToScene(pPersonnage);
     m_pPersonnage = pPersonnage;
 
+    // Créer les statistiques
+    m_stats = new statistiques(this->getNbreLevel());
+
     // Créer le menu
     m_pGameMenu = new GameMenu(m_pScene, getNbreLevel(), m_stats, this);
 
     // Rectangle de fade (invisible au début)
-    m_pFadeRect = m_pScene->addRect(0, 0, SCENE_WIDTH, SCENE_HEIGHT, QPen(Qt::NoPen), QBrush(Qt::black));
+    m_pFadeRect = m_pScene->addRect(0, 0, SCENE_WIDTH + 100, SCENE_HEIGHT + 100, QPen(Qt::NoPen), QBrush(Qt::black));
     m_pFadeEffect = new QGraphicsOpacityEffect(this);
     m_pFadeRect->setGraphicsEffect(m_pFadeEffect);
     m_pFadeEffect->setOpacity(0);
@@ -162,6 +165,27 @@ GameCore::~GameCore() {
 //! \param key Numéro de la touche (voir les constantes Qt)
 void GameCore::keyPressed(int key) {
     emit notifyKeyPressed(key);
+    // Gérer les crédits
+    if (m_etatPersonnage == END) {
+        if (key == Qt::Key_Space) {
+            if (m_pEndCredits) {
+                m_pScene->removeItem(m_pEndCredits);
+                delete m_pEndCredits;
+                m_pEndCredits = nullptr;
+            }
+            if (m_pEndBackdrop) {
+                m_pScene->removeItem(m_pEndBackdrop);
+                delete m_pEndBackdrop;
+                m_pEndBackdrop = nullptr;
+            }
+
+            m_stats->reset();
+            levelActuel = 1;
+            resetLevel();
+        }
+        return;
+    }
+
     // Gérer le menu de pause
     if (key == Qt::Key_Escape) {
         if (m_etatPersonnage == PAUSE) {
@@ -242,12 +266,6 @@ void GameCore::keyReleased(int key) {
 //! Cadence.
 //! \param elapsedTimeInMilliseconds  Temps écoulé depuis le dernier appel.
 void GameCore::tick(long long elapsedTimeInMilliseconds) {
-    if (levelActuel == getNbreLevel() + 1) {
-        m_stats->stopTimer();
-        m_etatPersonnage = END;
-        return;
-    }
-
     if (m_screenShake) {
         int intensity = 6;
 
@@ -264,6 +282,15 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
             m_screenShake = false;
             m_pGameCanvas->gameView()->move(m_windowOrigin);
         }
+    }
+
+    if (levelActuel > getNbreLevel() - 1) {
+        if (m_etatPersonnage != END) {
+            m_stats->stopTimer();
+            m_etatPersonnage = END;
+            showEndCredits();
+        }
+        return;
     }
 
     // Si le jeu est en pause on sort directement du tick
@@ -651,4 +678,135 @@ int GameCore::getNbreLevel() {
     filters << "level_*.txt";
     QFileInfoList list = dir.entryInfoList(filters, QDir::Files);
     return list.size();
+}
+
+void GameCore::showEndCredits() {
+    // Fond noir
+    QGraphicsRectItem* pBackdrop = m_pScene->addRect(
+        0, 0, SCENE_WIDTH + 100, SCENE_HEIGHT + 100,
+        QPen(Qt::NoPen),
+        QBrush(Qt::black)
+    );
+    pBackdrop->setZValue(2000);
+
+    m_pEndBackdrop = pBackdrop;
+
+
+    // Conteneur pour tout le texte
+    QGraphicsTextItem* pCredits = new QGraphicsTextItem();
+    pCredits->setDefaultTextColor(Qt::white);
+
+    // TODO : changer de police
+    QFont font(PixelArmy, 30);
+    pCredits->setFont(font);
+
+    // Construire le texte avec tes stats
+    QString creditsText;
+    // creditsText += "Felicitation !\n\n";
+    // creditsText += "Vous avez termine Path of Pain\n\n\n";
+    // creditsText += "═══════════════════════\n\n";
+    // creditsText += "STATISTIQUES\n\n";
+    // QList<int> time = m_stats->getTotalTime(m_stats->getTotalSeconds());
+    // creditsText += QString("Temps total : %1 h %2 min %3 s\n\n")
+    //                 .arg(time[0])
+    //                 .arg(time[1])
+    //                 .arg(time[2]);
+    // creditsText += QString("Nombre de morts : %1\n\n").arg(m_stats->nbreMort);
+    // creditsText += QString("Niveaux completes : %1\n\n").arg(getNbreLevel());
+    // creditsText += "═══════════════════════\n\n\n";
+    // creditsText += "Merci d'avoir joué !\n\n";
+    // creditsText += "Développé par Ethan Froidevaux\n";
+    // creditsText += "Fevrier 2026\n\n\n\n";
+    // creditsText += "Appuyez sur ESPACE pour quitter";
+    creditsText += "=== STATISTIQUES DU JOUEUR ===\n\n";
+    creditsText += "Temps de jeu :\n";
+    QList<int> time = m_stats->getTotalTime(m_stats->getTotalSeconds());
+    creditsText += QString("- %1h %2min %3s\n\n")
+                    .arg(time[0])
+                    .arg(time[1])
+                    .arg(time[2]);
+
+    creditsText += "Nombre de morts :\n";
+    creditsText += QString("- %1\n\n").arg(m_stats->nbreMort);
+
+    creditsText += "=== CRÉDITS ===\n\n";
+    creditsText += "Développeur :\n";
+    creditsText += "- Froidevaux Ethan\n\n";
+
+    creditsText += "Programmation :\n";
+    creditsText += "- Froidevaux Ethan\n\n";
+
+    creditsText += "Game Design :\n";
+    creditsText += "- Froidevaux Ethan\n\n";
+
+    creditsText += "Bêta-testeurs :\n";
+    creditsText += "- Bélet Aedan\n";
+    creditsText += "- Sprunger Chris\n";
+    creditsText += "- Fahrni Yoan\n\n";
+
+    creditsText += "Graphismes :\n";
+    creditsText += "- Ressources libres de droit\n\n";
+
+    creditsText += "Musique et Effets Sonores :\n";
+    creditsText += "- Ressources libres de droit\n\n";
+
+    creditsText += "Technologies utilisées :\n - ";
+    creditsText += "- C++17\n";
+    creditsText += "- Git\n";
+    creditsText += "- Qt Framework\n";
+    creditsText += "- CLion\n\n";
+
+    creditsText += "Outils de création :\n";
+    creditsText += "- Paint\n";
+    creditsText += "- Audacity\n\n";
+
+    creditsText += "Remerciements :\n";
+    creditsText += "- Merci à toutes les personnes qui ont contribué\n";
+    creditsText += "   au bon développement du jeu\n";
+    creditsText += "- Et surtout merci à moi-même\n\n\n\n";
+
+    creditsText += "=== VERSION DU JEU ===\n\n";
+    creditsText += "- Version : ";
+    creditsText += QString("%1\n").arg(game_version);
+    creditsText += "- Date de publication : ";
+    creditsText += QString("%1\n").arg(date_modif.toString("dd-MM-yyyy"));
+    // creditsText += QString(static_cast<char>(std::chrono::steady_clock::now()));
+    creditsText += "\n\n";
+    creditsText += "\n\n";
+    creditsText += "\n\n";
+    creditsText += "\n\n";
+    creditsText += "\n\n";
+    creditsText += "\n\n";
+    creditsText += "\n\n";
+    creditsText += "\n\n";
+    creditsText += "\n\n";
+    creditsText += "\n\n";
+    creditsText += "\n\n";
+    creditsText += "\n\n";
+    creditsText += "\n\n";
+    creditsText += "\n\n";
+    creditsText += "\n\n";
+    creditsText += "\n\n";
+
+    pCredits->setPlainText(creditsText);
+    pCredits->setTextWidth(SCENE_WIDTH - 100);
+    pCredits->setZValue(2001);
+
+    // Centrer horizontalement
+    qreal textWidth = pCredits->boundingRect().width();
+    pCredits->setPos((SCENE_WIDTH - textWidth) / 2, SCENE_HEIGHT);
+
+    m_pScene->addItem(pCredits);
+
+    // Stocker pCredits comme membre
+    m_pEndCredits = pCredits;
+
+    // Animation de défilement
+    QPropertyAnimation* pScrollAnimation = new QPropertyAnimation(pCredits, "pos", this);
+    pScrollAnimation->setDuration(20000); // 20 secondes
+    pScrollAnimation->setStartValue(QPointF(pCredits->x(), SCENE_HEIGHT));
+    pScrollAnimation->setEndValue(QPointF(pCredits->x(), -pCredits->boundingRect().height() + 500)); // Changer la valeur pour s'arreter au bon endroit
+    pScrollAnimation->setEasingCurve(QEasingCurve::Linear);
+
+    pScrollAnimation->start(QAbstractAnimation::DeleteWhenStopped);
 }

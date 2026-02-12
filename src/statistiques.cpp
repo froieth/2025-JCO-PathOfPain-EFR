@@ -59,8 +59,28 @@ void statistiques::stopTimer() {
 
 //! Calcule le temps du chronomètre
 //! @return le temps du chronomètre
-long long statistiques::getTotalSeconds() const {
+int statistiques::getTotalSeconds() const {
     return std::chrono::duration_cast<std::chrono::seconds>(fin - debut).count();
+}
+
+QList<int> statistiques::getTotalTime(int seconds) {
+    QList<int> totalTime = {0, 0, seconds};
+
+    bool finished = false;
+
+    do {
+        if (totalTime[2] >= 60) {
+            totalTime[1] += 1;
+            totalTime[2] -= 60;
+        } else if (totalTime[1] >= 60) {
+            totalTime[0] += 1;
+            totalTime[1] -= 60;
+        } else {
+            finished = true;
+        }
+    } while (!finished);
+
+    return totalTime;
 }
 
 //! Change la valeur du level associé
@@ -80,4 +100,8 @@ void statistiques::levelComplete(int levelAtteint) {
     }
 
     fileOut.close();
+}
+
+void statistiques::reset() {
+    nbreMort = 0;
 }
