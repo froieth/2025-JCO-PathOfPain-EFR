@@ -174,7 +174,7 @@ void GameCore::keyPressed(int key) {
     if (m_etatPersonnage == END) {
         if (key == Qt::Key_Space) {
             m_stats->reset();
-            levelActuel = 1;
+            levelActuel = 0;
             fadeToNextLevel();
         }
 
@@ -184,10 +184,7 @@ void GameCore::keyPressed(int key) {
             fadeToNextLevel();
         }
         return;
-    }
-
-    // Gérer le menu de pause
-    if (key == Qt::Key_Escape) {
+    } else if (key == Qt::Key_Escape) {
         if (m_etatPersonnage == PAUSE) {
             onResumeGame();
         } else {
@@ -195,70 +192,74 @@ void GameCore::keyPressed(int key) {
             m_pGameMenu->show();
         }
         return;
-    }
 
-    // Si le jeu est en pause, transmettre les touches au menu
-    if (m_etatPersonnage == PAUSE) {
-        m_pGameMenu->handleKeyPress(key);
-        return;
-    }
+        // Si le jeu est en pause, transmettre les touches au menu
+        if (m_etatPersonnage == PAUSE) {
+            m_pGameMenu->handleKeyPress(key);
+            return;
+        }
 
-    switch (key) {
-        case Qt::Key_A:
-        case Qt::Key_Left:
-            if (!pLevel->inversed) {
-                m_personnageDirection = -1;
-            } else {
-                m_personnageDirection = 1;
-            }
-            break;
-        case Qt::Key_D:
-        case Qt::Key_Right:
-            if (!pLevel->inversed) {
-                m_personnageDirection = 1;
-            } else {
-                m_personnageDirection = -1;
-            }
-            break;
-        case Qt::Key_W:
-        case Qt::Key_Up:
-            // Si bug quand on saute → augmenté m_velocityY ici
-            if (!m_isJumping && m_velocityY < 100) {
-                m_soundJump->play();
-                m_velocityY = -JUMP_FORCE;
-                m_isJumping = true;
-            }
-            break;
+    } else {
+
+        switch (key) {
+            case Qt::Key_A:
+            case Qt::Key_Left:
+                if (!pLevel->inversed) {
+                    m_personnageDirection = -1;
+                } else {
+                    m_personnageDirection = 1;
+                }
+                break;
+            case Qt::Key_D:
+            case Qt::Key_Right:
+                if (!pLevel->inversed) {
+                    m_personnageDirection = 1;
+                } else {
+                    m_personnageDirection = -1;
+                }
+                break;
+            case Qt::Key_W:
+            case Qt::Key_Up:
+                // Si bug quand on saute → augmenté m_velocityY ici
+                if (!m_isJumping && m_velocityY < 100) {
+                    m_soundJump->play();
+                    m_velocityY = -JUMP_FORCE;
+                    m_isJumping = true;
+                }
+                break;
+        }
     }
 }
 
 //! Traite le relâchement d'une touche.
 //! \param key Numéro de la touche (voir les constantes Qt)
 void GameCore::keyReleased(int key) {
-    emit notifyKeyReleased(key);
-    if (key == Qt::Key_Left && m_personnageDirection == -1 || key == Qt::Key_A && m_personnageDirection == -1) {
-        m_personnageDirection = 0;
-    } else if (key == Qt::Key_Right && m_personnageDirection == 1 || key == Qt::Key_D && m_personnageDirection == 1) {
-        m_personnageDirection = 0;
-    } else {
-        switch (key) {
-            case Qt::Key_O:
-                m_stats->levelComplete(levelActuel);
-                levelActuel++;
-                resetLevel();
-                break;
-            case Qt::Key_R:
-                if (levelActuel != 1) {
-                    levelActuel--;
+    if (m_etatPersonnage != END) {
+        emit notifyKeyReleased(key);
+        if (key == Qt::Key_Left && m_personnageDirection == -1 || key == Qt::Key_A && m_personnageDirection == -1) {
+            m_personnageDirection = 0;
+        } else if (key == Qt::Key_Right && m_personnageDirection == 1 || key == Qt::Key_D && m_personnageDirection == 1) {
+            m_personnageDirection = 0;
+        } else {
+            switch (key) {
+                case Qt::Key_O:
+                    m_stats->levelComplete(levelActuel);
+                    levelActuel++;
                     resetLevel();
-                }
-                break;
-            case Qt::Key_Space:
-                if (m_etatPersonnage == DEAD) {
-                    m_stats->nbreMort++;
-                    resetLevel();
-                }
-                break;
+                    break;
+                case Qt::Key_R:
+                    if (levelActuel != 1) {
+                        levelActuel--;
+                        resetLevel();
+                    }
+                    break;
+                case Qt::Key_Space:
+                    if (m_etatPersonnage == DEAD) {
+                        m_stats->nbreMort++;
+                        resetLevel();
+                    }
+                    break;
+            }
         }
     }
 }
@@ -692,7 +693,7 @@ int GameCore::getNbreLevel() {
     QStringList filters;
     filters << "level_*.txt";
     QFileInfoList list = dir.entryInfoList(filters, QDir::Files);
-    return list.size() - 1;
+    return list.size();
 }
 
 void GameCore::showEndCredits() {
