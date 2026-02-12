@@ -10,7 +10,9 @@ public:
     void levelComplete(int levelAtteint);
     void startTimer();
     void stopTimer();
-    long long getTotalSeconds() const;
+    void reset();
+    int getTotalSeconds() const;
+    QList<int> getTotalTime(int seconds);
 
     int nbreMort = 0;
     QList<bool> LVLatteint;
