@@ -127,6 +127,7 @@ private:
     // Crédits
     QGraphicsTextItem* m_pEndCredits = nullptr;
     QGraphicsRectItem* m_pEndBackdrop = nullptr;
+    bool m_isTransitioning = false;
 
 private slots:
     void onResumeGame();

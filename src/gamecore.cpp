@@ -176,29 +176,30 @@ void GameCore::keyPressed(int key) {
             m_stats->reset();
             levelActuel = 0;
             fadeToNextLevel();
+            return;
         }
 
         // TODO : faire qu'on puisse acceder au level secret
         if (key == Qt::Key_Y) {
             levelActuel = secretLevel - 1;
             fadeToNextLevel();
-        }
-        return;
-    } else if (key == Qt::Key_Escape) {
-        if (m_etatPersonnage == PAUSE) {
-            onResumeGame();
-        } else {
-            m_etatPersonnage = PAUSE;
-            m_pGameMenu->show();
-        }
-        return;
-
-        // Si le jeu est en pause, transmettre les touches au menu
-        if (m_etatPersonnage == PAUSE) {
-            m_pGameMenu->handleKeyPress(key);
             return;
         }
 
+    } else if (key == Qt::Key_Escape) {
+        if (m_etatPersonnage == PAUSE) {
+            onResumeGame();
+            return;
+        }
+            m_etatPersonnage = PAUSE;
+            m_pGameMenu->show();
+            return;
+
+    }
+    // Si le jeu est en pause, transmettre les touches au menu
+    else if (m_etatPersonnage == PAUSE) {
+        m_pGameMenu->handleKeyPress(key);
+        return;
     } else {
 
         switch (key) {
@@ -292,6 +293,10 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
             showEndCredits();
         }
         return;
+    }
+
+    if (m_etatPersonnage == END) {
+        return;  // Ne rien faire si on est dans les crédits
     }
 
     // Si le jeu est en pause on sort directement du tick
@@ -489,6 +494,18 @@ void GameCore::playAnimation(Sprite *s, const QStringList &frames, int frameDura
 
 //! Permet de réinitialisé le level actif
 void GameCore::resetLevel() {
+    // Nettoie les crédits si ils existent
+    if (m_pEndCredits) {
+        m_pScene->removeItem(m_pEndCredits);
+        delete m_pEndCredits;
+        m_pEndCredits = nullptr;
+    }
+    if (m_pEndBackdrop) {
+        m_pScene->removeItem(m_pEndBackdrop);
+        delete m_pEndBackdrop;
+        m_pEndBackdrop = nullptr;
+    }
+
     // Nettoyer le niveau actuel
     pLevel->clear(m_pScene);
     clearInformation();
@@ -508,12 +525,11 @@ void GameCore::resetLevel() {
         delete m_pPersonnage;
     }
 
+    m_pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
+    m_pPersonnage->setScale(1.3);
+    m_pScene->addSpriteToScene(m_pPersonnage);
+
     if (levelActuel <= getNbreLevel() || levelActuel == secretLevel) {
-        m_pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
-        m_pPersonnage->setScale(1.3);
-        m_pScene->addSpriteToScene(m_pPersonnage);
-
-
         // Recharger le niveau
         pLevel->load(m_pScene, m_pPersonnage, levelActuel, getNbreLevel());
     }
@@ -633,17 +649,6 @@ void GameCore::fadeToNextLevel() {
 
     // Changer de niveau au milieu du fade
     QTimer::singleShot(duration/2, this, [this]() {
-        if (m_pEndCredits) {
-             m_pScene->removeItem(m_pEndCredits);
-             delete m_pEndCredits;
-             m_pEndCredits = nullptr;
-        }
-        if (m_pEndBackdrop) {
-             m_pScene->removeItem(m_pEndBackdrop);
-             delete m_pEndBackdrop;
-             m_pEndBackdrop = nullptr;
-        }
-
         m_stats->levelComplete(levelActuel);
         levelActuel++;
         resetLevel();
