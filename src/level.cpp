@@ -185,7 +185,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                 },
                 true // Usage unique
             ));
-        }else if (triggerData.type == "INVERSED") {
+        } else if (triggerData.type == "INVERSED") {
             m_triggers.append(new Trigger(
                 triggerData.zone,
                 SPAWN_ENEMIES,

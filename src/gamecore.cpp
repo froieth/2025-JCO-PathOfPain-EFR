@@ -23,9 +23,12 @@
 #include "levelloader.h"
 #include "statistiques.h"
 
+// TODO : faire pour qu'on puisse créer des nouveaux level sans que ça fasse crash tout le programme
+// TODO : faire pour que ça reviennet au level 1 quand on skip l'animation
 // TODO : ajouter un menu de départ et lancer le timer quand l'utilisateur press pour commencer la partie
 // TODO : ajouter une musique pour les crédits
 // TODO : faire un level secret quand on appuie sur Y
+// TODO : enlever les boutons pour skip les levels
 const int SCENE_WIDTH = 1400; // De base c'est 1280
 const int SCENE_HEIGHT = 860; // De base c'est 720
 const int PERSONNAGE_SPEED = 400;
@@ -150,7 +153,6 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     connect(m_pGameMenu, &GameMenu::changeLevel, this, &GameCore::onChangeLevel);
 
     pLevel = new level();
-    pLevel->load(m_pScene, m_pPersonnage, levelActuel, getNbreLevel());
 
     // Démarre le tick pour que les animations qui en dépendent fonctionnent correctement.
     m_pGameCanvas->startTick();
@@ -172,7 +174,13 @@ void GameCore::keyPressed(int key) {
     if (m_etatPersonnage == END) {
         if (key == Qt::Key_Space) {
             m_stats->reset();
-            levelActuel = 0;
+            levelActuel = 1;
+            fadeToNextLevel();
+        }
+
+        // TODO : faire qu'on puisse acceder au level secret
+        if (key == Qt::Key_Y) {
+            levelActuel = secretLevel - 1;
             fadeToNextLevel();
         }
         return;
@@ -276,7 +284,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
     }
 
-    if (levelActuel > getNbreLevel() - 1) {
+    if (levelActuel > getNbreLevel() && levelActuel != secretLevel) {
         if (m_etatPersonnage != END) {
             m_stats->stopTimer();
             m_etatPersonnage = END;
@@ -499,12 +507,15 @@ void GameCore::resetLevel() {
         delete m_pPersonnage;
     }
 
-    m_pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
-    m_pPersonnage->setScale(1.3);
-    m_pScene->addSpriteToScene(m_pPersonnage);
+    if (levelActuel <= getNbreLevel() || levelActuel == secretLevel) {
+        m_pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
+        m_pPersonnage->setScale(1.3);
+        m_pScene->addSpriteToScene(m_pPersonnage);
 
-    // Recharger le niveau
-    pLevel->load(m_pScene, m_pPersonnage, levelActuel, getNbreLevel());
+
+        // Recharger le niveau
+        pLevel->load(m_pScene, m_pPersonnage, levelActuel, getNbreLevel());
+    }
 }
 
 
@@ -631,6 +642,7 @@ void GameCore::fadeToNextLevel() {
              delete m_pEndBackdrop;
              m_pEndBackdrop = nullptr;
         }
+
         m_stats->levelComplete(levelActuel);
         levelActuel++;
         resetLevel();
@@ -680,7 +692,7 @@ int GameCore::getNbreLevel() {
     QStringList filters;
     filters << "level_*.txt";
     QFileInfoList list = dir.entryInfoList(filters, QDir::Files);
-    return list.size();
+    return list.size() - 1;
 }
 
 void GameCore::showEndCredits() {
@@ -691,9 +703,7 @@ void GameCore::showEndCredits() {
         QBrush(Qt::black)
     );
     pBackdrop->setZValue(2000);
-
     m_pEndBackdrop = pBackdrop;
-
 
     // Conteneur pour tout le texte
     QGraphicsTextItem* pCredits = new QGraphicsTextItem();
@@ -769,13 +779,11 @@ void GameCore::showEndCredits() {
     pCredits->setPos((SCENE_WIDTH - textWidth) / 2, SCENE_HEIGHT);
 
     m_pScene->addItem(pCredits);
-
-    // Stocker pCredits comme membre
     m_pEndCredits = pCredits;
 
     // Animation de défilement
     QPropertyAnimation* pScrollAnimation = new QPropertyAnimation(pCredits, "pos", this);
-    pScrollAnimation->setDuration(30000); // 20 secondes
+    pScrollAnimation->setDuration(30000);
     pScrollAnimation->setStartValue(QPointF(pCredits->x(), SCENE_HEIGHT));
     pScrollAnimation->setEndValue(QPointF(pCredits->x(), -pCredits->boundingRect().height() + 500)); // Changer la valeur pour s'arreter au bon endroit
     pScrollAnimation->setEasingCurve(QEasingCurve::Linear);

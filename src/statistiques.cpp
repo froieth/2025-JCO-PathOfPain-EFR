@@ -87,7 +87,7 @@ QList<int> statistiques::getTotalTime(int seconds) {
 //! @param levelAtteint Le numéro du level qui vient d'être completé
 void statistiques::levelComplete(int levelAtteint) {
 
-    if (levelAtteint <= 0 || levelAtteint > LVLatteint.size())
+    if (levelAtteint <= 0 || levelAtteint > LVLatteint.size() - 1)
         return;
 
     LVLatteint[levelAtteint] = true;
@@ -96,7 +96,7 @@ void statistiques::levelComplete(int levelAtteint) {
     std::ofstream fileOut("../levels/progressionLevel.txt", std::ios::trunc);
 
     for (bool lvl : LVLatteint) {
-        fileOut << (lvl ? 1 : 0) << "\n";
+    fileOut << (lvl ? 1 : 0) << "\n";
     }
 
     fileOut.close();

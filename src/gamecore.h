@@ -69,6 +69,7 @@ private:
     GameMenu* m_pGameMenu;
 
     int levelActuel = 1;
+    int secretLevel = 999;
 
     enum EtatPersonnage {
         START,
