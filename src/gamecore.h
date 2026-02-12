@@ -61,7 +61,7 @@ public:
 
 
 private:
-    float game_version = 1.0;
+    QString game_version = "1.0";
     QDate date_modif = QDate(2026, 03, 26);
     QString m_currentAnimatedText;
     QString m_fullAnimatedText;
@@ -110,6 +110,8 @@ private:
     // Police personnalisé
     int id = QFontDatabase::addApplicationFont(GameFramework::fontsPath() + "PixelArmy.ttf");
     QString PixelArmy = QFontDatabase::applicationFontFamilies(id).at(0);
+    int id2 = QFontDatabase::addApplicationFont(GameFramework::fontsPath() + "Pixellari.ttf");
+    QString Pixellari = QFontDatabase::applicationFontFamilies(id2).at(0);
 
     // Sons
     QMediaPlayer* m_musicBackground = nullptr;

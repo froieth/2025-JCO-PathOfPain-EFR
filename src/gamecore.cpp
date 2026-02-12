@@ -23,6 +23,9 @@
 #include "levelloader.h"
 #include "statistiques.h"
 
+// TODO : ajouter un menu de départ et lancer le timer quand l'utilisateur press pour commencer la partie
+// TODO : ajouter une musique pour les crédits
+// TODO : faire un level secret quand on appuie sur Y
 const int SCENE_WIDTH = 1400; // De base c'est 1280
 const int SCENE_HEIGHT = 860; // De base c'est 720
 const int PERSONNAGE_SPEED = 400;
@@ -138,7 +141,7 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     m_pFadeEffect = new QGraphicsOpacityEffect(this);
     m_pFadeRect->setGraphicsEffect(m_pFadeEffect);
     m_pFadeEffect->setOpacity(0);
-    m_pFadeRect->setZValue(1000);
+    m_pFadeRect->setZValue(9999);
 
     // Connecter les signaux du menu
     connect(m_pGameMenu, &GameMenu::resumeGame, this, &GameCore::onResumeGame);
@@ -168,20 +171,9 @@ void GameCore::keyPressed(int key) {
     // Gérer les crédits
     if (m_etatPersonnage == END) {
         if (key == Qt::Key_Space) {
-            if (m_pEndCredits) {
-                m_pScene->removeItem(m_pEndCredits);
-                delete m_pEndCredits;
-                m_pEndCredits = nullptr;
-            }
-            if (m_pEndBackdrop) {
-                m_pScene->removeItem(m_pEndBackdrop);
-                delete m_pEndBackdrop;
-                m_pEndBackdrop = nullptr;
-            }
-
             m_stats->reset();
-            levelActuel = 1;
-            resetLevel();
+            levelActuel = 0;
+            fadeToNextLevel();
         }
         return;
     }
@@ -621,13 +613,24 @@ void GameCore::fadeToNextLevel() {
         m_pFadeAnimation = new QPropertyAnimation(m_pFadeEffect, "opacity", this);
     }
 
-    m_pFadeAnimation->setDuration(800);
+    int duration = 800;
+    m_pFadeAnimation->setDuration(duration);
     m_pFadeAnimation->setStartValue(0.0);
     m_pFadeAnimation->setKeyValueAt(0.5, 1.0);
     m_pFadeAnimation->setEndValue(0.0);
 
     // Changer de niveau au milieu du fade
-    QTimer::singleShot(500, this, [this]() {
+    QTimer::singleShot(duration/2, this, [this]() {
+        if (m_pEndCredits) {
+             m_pScene->removeItem(m_pEndCredits);
+             delete m_pEndCredits;
+             m_pEndCredits = nullptr;
+        }
+        if (m_pEndBackdrop) {
+             m_pScene->removeItem(m_pEndBackdrop);
+             delete m_pEndBackdrop;
+             m_pEndBackdrop = nullptr;
+        }
         m_stats->levelComplete(levelActuel);
         levelActuel++;
         resetLevel();
@@ -695,98 +698,67 @@ void GameCore::showEndCredits() {
     // Conteneur pour tout le texte
     QGraphicsTextItem* pCredits = new QGraphicsTextItem();
     pCredits->setDefaultTextColor(Qt::white);
-
-    // TODO : changer de police
-    QFont font(PixelArmy, 30);
+    QFont font(Pixellari, 40);
     pCredits->setFont(font);
 
     // Construire le texte avec tes stats
     QString creditsText;
-    // creditsText += "Felicitation !\n\n";
-    // creditsText += "Vous avez termine Path of Pain\n\n\n";
-    // creditsText += "═══════════════════════\n\n";
-    // creditsText += "STATISTIQUES\n\n";
-    // QList<int> time = m_stats->getTotalTime(m_stats->getTotalSeconds());
-    // creditsText += QString("Temps total : %1 h %2 min %3 s\n\n")
-    //                 .arg(time[0])
-    //                 .arg(time[1])
-    //                 .arg(time[2]);
-    // creditsText += QString("Nombre de morts : %1\n\n").arg(m_stats->nbreMort);
-    // creditsText += QString("Niveaux completes : %1\n\n").arg(getNbreLevel());
-    // creditsText += "═══════════════════════\n\n\n";
-    // creditsText += "Merci d'avoir joué !\n\n";
-    // creditsText += "Développé par Ethan Froidevaux\n";
-    // creditsText += "Fevrier 2026\n\n\n\n";
-    // creditsText += "Appuyez sur ESPACE pour quitter";
-    creditsText += "=== STATISTIQUES DU JOUEUR ===\n\n";
-    creditsText += "Temps de jeu :\n";
+    creditsText = "\n\n\n\n\t\t\tFélicitation vous avez fini le jeu,\n\t\t\t\t\tou peut-être pas...\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n";
+    creditsText += "\t═════ STATISTIQUES DU JOUEUR ═════\n\n";
+    creditsText += "\tTemps de jeu :\n";
     QList<int> time = m_stats->getTotalTime(m_stats->getTotalSeconds());
-    creditsText += QString("- %1h %2min %3s\n\n")
+    creditsText += QString("\t - %1h %2min %3s\n\n")
                     .arg(time[0])
                     .arg(time[1])
                     .arg(time[2]);
 
-    creditsText += "Nombre de morts :\n";
-    creditsText += QString("- %1\n\n").arg(m_stats->nbreMort);
+    creditsText += "\tNombre de morts :\n";
+    creditsText += QString("\t - %1\n\n\n\n").arg(m_stats->nbreMort);
 
-    creditsText += "=== CRÉDITS ===\n\n";
-    creditsText += "Développeur :\n";
-    creditsText += "- Froidevaux Ethan\n\n";
+    creditsText += "\t═══════════ CRÉDITS ═══════════\n\n";
+    creditsText += "\tLe meilleur développeur :\n";
+    creditsText += "\t - Froidevaux Ethan\n\n";
 
-    creditsText += "Programmation :\n";
-    creditsText += "- Froidevaux Ethan\n\n";
+    creditsText += "\tProgrammation :\n";
+    creditsText += "\t - Froidevaux Ethan\n\n";
 
-    creditsText += "Game Design :\n";
-    creditsText += "- Froidevaux Ethan\n\n";
+    creditsText += "\tGame Design magnifique :\n";
+    creditsText += "\t - Froidevaux Ethan\n\n";
 
-    creditsText += "Bêta-testeurs :\n";
-    creditsText += "- Bélet Aedan\n";
-    creditsText += "- Sprunger Chris\n";
-    creditsText += "- Fahrni Yoan\n\n";
+    creditsText += "\tBêta-testeurs courageux :\n";
+    creditsText += "\t - Bélet Aedan\n";
+    creditsText += "\t - Fahrni Yoan\n";
+    creditsText += "\t - Sprunger Chris\n\n";
 
-    creditsText += "Graphismes :\n";
-    creditsText += "- Ressources libres de droit\n\n";
+    creditsText += "\tGraphismes parfait:\n";
+    creditsText += "\t - Ressources libres de droit\n\n";
 
-    creditsText += "Musique et Effets Sonores :\n";
-    creditsText += "- Ressources libres de droit\n\n";
+    creditsText += "\tMusiques et effets sonores :\n";
+    creditsText += "\t - Ressources libres de droit\n\n";
 
-    creditsText += "Technologies utilisées :\n - ";
-    creditsText += "- C++17\n";
-    creditsText += "- Git\n";
-    creditsText += "- Qt Framework\n";
-    creditsText += "- CLion\n\n";
+    creditsText += "\tTechnologies utilisées :\n";
+    creditsText += "\t - C++17\n";
+    creditsText += "\t - Git\n";
+    creditsText += "\t - Qt Framework\n";
+    creditsText += "\t - CLion\n\n";
 
-    creditsText += "Outils de création :\n";
-    creditsText += "- Paint\n";
-    creditsText += "- Audacity\n\n";
+    creditsText += "\tOutils très professionnel de création :\n";
+    creditsText += "\t - Paint\n";
+    creditsText += "\t - Audacity\n\n";
 
-    creditsText += "Remerciements :\n";
-    creditsText += "- Merci à toutes les personnes qui ont contribué\n";
-    creditsText += "   au bon développement du jeu\n";
-    creditsText += "- Et surtout merci à moi-même\n\n\n\n";
+    creditsText += "\tRemerciements :\n";
+    creditsText += "\t - Merci à toutes les personnes qui ont contribué\n";
+    creditsText += "\t\tau bon développement du jeu\n";
+    creditsText += "\t - Et surtout merci à moi-même\n\n\n\n";
 
-    creditsText += "=== VERSION DU JEU ===\n\n";
-    creditsText += "- Version : ";
+    creditsText += "\t════════ VERSION DU JEU ════════\n\n";
+    creditsText += "\t Version : ";
     creditsText += QString("%1\n").arg(game_version);
-    creditsText += "- Date de publication : ";
-    creditsText += QString("%1\n").arg(date_modif.toString("dd-MM-yyyy"));
-    // creditsText += QString(static_cast<char>(std::chrono::steady_clock::now()));
-    creditsText += "\n\n";
-    creditsText += "\n\n";
-    creditsText += "\n\n";
-    creditsText += "\n\n";
-    creditsText += "\n\n";
-    creditsText += "\n\n";
-    creditsText += "\n\n";
-    creditsText += "\n\n";
-    creditsText += "\n\n";
-    creditsText += "\n\n";
-    creditsText += "\n\n";
-    creditsText += "\n\n";
-    creditsText += "\n\n";
-    creditsText += "\n\n";
-    creditsText += "\n\n";
-    creditsText += "\n\n";
+    creditsText += "\t Niveau secret : Y\n";
+    creditsText += "\t Date de publication : ";
+    creditsText += QString("%1\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n").arg(date_modif.toString("dd-MM-yyyy"));
+    creditsText += "\t\t\t\t\t Merci d'avoir joué\n\n"
+                   "\t\t\tAppuiez sur espace pour continuer";
 
     pCredits->setPlainText(creditsText);
     pCredits->setTextWidth(SCENE_WIDTH - 100);
@@ -803,7 +775,7 @@ void GameCore::showEndCredits() {
 
     // Animation de défilement
     QPropertyAnimation* pScrollAnimation = new QPropertyAnimation(pCredits, "pos", this);
-    pScrollAnimation->setDuration(20000); // 20 secondes
+    pScrollAnimation->setDuration(30000); // 20 secondes
     pScrollAnimation->setStartValue(QPointF(pCredits->x(), SCENE_HEIGHT));
     pScrollAnimation->setEndValue(QPointF(pCredits->x(), -pCredits->boundingRect().height() + 500)); // Changer la valeur pour s'arreter au bon endroit
     pScrollAnimation->setEasingCurve(QEasingCurve::Linear);
