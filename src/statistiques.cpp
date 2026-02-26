@@ -6,40 +6,38 @@
 //! Initialise les statistiques
 //! @param nbreLVL Le nombre de level total
 statistiques::statistiques(int nbreLVL) {
-
     std::ifstream fileIn("../levels/progressionLevel.txt");
 
     if (!fileIn.good() || fileIn.peek() == std::ifstream::traits_type::eof()) {
-
+        // Fichier vide ou inexistant
         LVLatteint.clear();
-
         for (int i = 0; i < nbreLVL; i++) {
-            if (i == 0)
-                LVLatteint.append(true);
-            else
-                LVLatteint.append(false);
+            LVLatteint.append(i == 0);
         }
-
-        fileIn.close();
-
-        // écrire l'état initial dans le fichier
-        std::ofstream fileOut("../levels/progressionLevel.txt", std::ios::trunc);
-        for (bool lvl : LVLatteint) {
-            fileOut << (lvl ? 1 : 0) << "\n";
-        }
-        fileOut.close();
-    }
-    // Si le fichier contient qqc
-    else {
+    } else {
+        // Fichier existant
         LVLatteint.clear();
         int value;
-
         while (fileIn >> value) {
             LVLatteint.append(value == 1);
         }
 
-        fileIn.close();
+        // Ajuster si le nombre de niveaux a changé
+        while (LVLatteint.size() < nbreLVL) {
+            LVLatteint.append(false);  // Ajouter de nouveaux niveaux verrouillés
+        }
+        while (LVLatteint.size() > nbreLVL) {
+            LVLatteint.removeLast();  // Supprimer les niveaux en trop
+        }
     }
+    fileIn.close();
+
+    // Sauvegarder l'état mis à jour
+    std::ofstream fileOut("../levels/progressionLevel.txt", std::ios::trunc);
+    for (bool lvl : LVLatteint) {
+        fileOut << (lvl ? 1 : 0) << "\n";
+    }
+    fileOut.close();
 }
 
 
@@ -87,7 +85,7 @@ QList<int> statistiques::getTotalTime(int seconds) {
 //! @param levelAtteint Le numéro du level qui vient d'être completé
 void statistiques::levelComplete(int levelAtteint) {
 
-    if (levelAtteint <= 0 || levelAtteint > LVLatteint.size())
+    if (levelAtteint <= 0 || levelAtteint > LVLatteint.size() - 1)
         return;
 
     LVLatteint[levelAtteint] = true;
@@ -96,7 +94,7 @@ void statistiques::levelComplete(int levelAtteint) {
     std::ofstream fileOut("../levels/progressionLevel.txt", std::ios::trunc);
 
     for (bool lvl : LVLatteint) {
-        fileOut << (lvl ? 1 : 0) << "\n";
+    fileOut << (lvl ? 1 : 0) << "\n";
     }
 
     fileOut.close();

@@ -69,6 +69,8 @@ private:
     GameMenu* m_pGameMenu;
 
     int levelActuel = 1;
+    int secretLevel = 999;
+    bool enabledToPassLevel = false;
 
     enum EtatPersonnage {
         START,
@@ -126,6 +128,7 @@ private:
     // Crédits
     QGraphicsTextItem* m_pEndCredits = nullptr;
     QGraphicsRectItem* m_pEndBackdrop = nullptr;
+    bool m_isTransitioning = false;
 
 private slots:
     void onResumeGame();

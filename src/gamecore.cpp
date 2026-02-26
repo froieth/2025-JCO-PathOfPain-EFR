@@ -14,6 +14,8 @@
 #include <QSoundEffect>
 #include <QMediaPlayer>
 #include <QAudioOutput>
+#include <QKeyEvent>
+
 #include "gamescene.h"
 #include "gamecanvas.h"
 #include "gameview.h"
@@ -22,10 +24,12 @@
 #include "level.h"
 #include "levelloader.h"
 #include "statistiques.h"
+#include "QShortcut"
 
+// TODO : supprimer la progression du joueur
 // TODO : ajouter un menu de départ et lancer le timer quand l'utilisateur press pour commencer la partie
 // TODO : ajouter une musique pour les crédits
-// TODO : faire un level secret quand on appuie sur Y
+// TODO : enlever les boutons pour skip les levels
 const int SCENE_WIDTH = 1400; // De base c'est 1280
 const int SCENE_HEIGHT = 860; // De base c'est 720
 const int PERSONNAGE_SPEED = 400;
@@ -34,6 +38,22 @@ const int PERSONNAGE_SPEED = 400;
 //! \param pGameCanvas  GameCanvas pour lequel cet objet travaille.
 //! \param pParent      Pointeur sur le parent (afin d'obtenir une destruction automatique de cet objet).
 GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent) {
+    // Raccourcis secret pour passer au level suivant (Ctrl + Maj + P)
+    QShortcut* m_secretShortcut;
+    m_secretShortcut = new QShortcut(
+        QKeySequence("Ctrl+Shift+P"),
+        this
+    );
+
+    m_secretShortcut->setContext(Qt::ApplicationShortcut);
+    connect(m_secretShortcut, &QShortcut::activated, this, [this]() {
+        if (m_etatPersonnage != PAUSE && m_etatPersonnage != END) {
+            m_stats->levelComplete(levelActuel);
+            levelActuel++;
+            resetLevel();
+        }
+    });
+
     // musique de fond en boucle
     m_musicBackground = new QMediaPlayer(this);
     QAudioOutput *audioOutput = new QAudioOutput(this);
@@ -150,7 +170,6 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     connect(m_pGameMenu, &GameMenu::changeLevel, this, &GameCore::onChangeLevel);
 
     pLevel = new level();
-    pLevel->load(m_pScene, m_pPersonnage, levelActuel, getNbreLevel());
 
     // Démarre le tick pour que les animations qui en dépendent fonctionnent correctement.
     m_pGameCanvas->startTick();
@@ -174,86 +193,79 @@ void GameCore::keyPressed(int key) {
             m_stats->reset();
             levelActuel = 0;
             fadeToNextLevel();
+            return;
         }
-        return;
-    }
 
-    // Gérer le menu de pause
-    if (key == Qt::Key_Escape) {
+        if (key == Qt::Key_Y) {
+            levelActuel = secretLevel - 1;
+            fadeToNextLevel();
+            return;
+        }
+
+    } else if (key == Qt::Key_Escape) {
         if (m_etatPersonnage == PAUSE) {
             onResumeGame();
-        } else {
+            return;
+        }
             m_etatPersonnage = PAUSE;
             m_pGameMenu->show();
-        }
-        return;
-    }
+            return;
 
+    }
     // Si le jeu est en pause, transmettre les touches au menu
-    if (m_etatPersonnage == PAUSE) {
+    else if (m_etatPersonnage == PAUSE) {
         m_pGameMenu->handleKeyPress(key);
         return;
-    }
+    } else {
 
-    switch (key) {
-        case Qt::Key_A:
-        case Qt::Key_Left:
-            if (!pLevel->inversed) {
-                m_personnageDirection = -1;
-            } else {
-                m_personnageDirection = 1;
-            }
-            break;
-        case Qt::Key_D:
-        case Qt::Key_Right:
-            if (!pLevel->inversed) {
-                m_personnageDirection = 1;
-            } else {
-                m_personnageDirection = -1;
-            }
-            break;
-        case Qt::Key_W:
-        case Qt::Key_Up:
-            // Si bug quand on saute → augmenté m_velocityY ici
-            if (!m_isJumping && m_velocityY < 100) {
-                m_soundJump->play();
-                m_velocityY = -JUMP_FORCE;
-                m_isJumping = true;
-            }
-            break;
+        switch (key) {
+            case Qt::Key_A:
+            case Qt::Key_Left:
+                if (!pLevel->inversed) {
+                    m_personnageDirection = -1;
+                } else {
+                    m_personnageDirection = 1;
+                }
+                break;
+            case Qt::Key_D:
+            case Qt::Key_Right:
+                if (!pLevel->inversed) {
+                    m_personnageDirection = 1;
+                } else {
+                    m_personnageDirection = -1;
+                }
+                break;
+            case Qt::Key_W:
+            case Qt::Key_Up:
+                // Si bug quand on saute → augmenté m_velocityY ici
+                if (!m_isJumping && m_velocityY < 100) {
+                    m_soundJump->play();
+                    m_velocityY = -JUMP_FORCE;
+                    m_isJumping = true;
+                }
+                break;
+        }
     }
 }
 
 //! Traite le relâchement d'une touche.
 //! \param key Numéro de la touche (voir les constantes Qt)
 void GameCore::keyReleased(int key) {
-    emit notifyKeyReleased(key);
-    if (key == Qt::Key_Left && m_personnageDirection == -1 || key == Qt::Key_A && m_personnageDirection == -1) {
-        m_personnageDirection = 0;
-    } else if (key == Qt::Key_Right && m_personnageDirection == 1 || key == Qt::Key_D && m_personnageDirection == 1) {
-        m_personnageDirection = 0;
-    } else {
-        switch (key) {
-            case Qt::Key_O:
-                m_stats->levelComplete(levelActuel);
-                levelActuel++;
+    if (m_etatPersonnage != END) {
+        emit notifyKeyReleased(key);
+        if (key == Qt::Key_Left && m_personnageDirection == -1 || key == Qt::Key_A && m_personnageDirection == -1) {
+            m_personnageDirection = 0;
+        } else if (key == Qt::Key_Right && m_personnageDirection == 1 || key == Qt::Key_D && m_personnageDirection == 1) {
+            m_personnageDirection = 0;
+        } else if (key == Qt::Key_Space) {
+            if (m_etatPersonnage == DEAD) {
+                m_stats->nbreMort++;
                 resetLevel();
-                break;
-            case Qt::Key_R:
-                if (levelActuel != 1) {
-                    levelActuel--;
-                    resetLevel();
-                }
-                break;
-            case Qt::Key_Space:
-                if (m_etatPersonnage == DEAD) {
-                    m_stats->nbreMort++;
-                    resetLevel();
-                }
-                break;
+            }
         }
     }
 }
+
 
 //! Cadence.
 //! \param elapsedTimeInMilliseconds  Temps écoulé depuis le dernier appel.
@@ -276,13 +288,17 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
     }
 
-    if (levelActuel > getNbreLevel() - 1) {
+    if (levelActuel > getNbreLevel() && levelActuel != secretLevel) {
         if (m_etatPersonnage != END) {
             m_stats->stopTimer();
             m_etatPersonnage = END;
             showEndCredits();
         }
         return;
+    }
+
+    if (m_etatPersonnage == END) {
+        return;  // Ne rien faire si on est dans les crédits
     }
 
     // Si le jeu est en pause on sort directement du tick
@@ -367,7 +383,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
                     Qt::UniqueConnection);
         }
 
-        if (item == pFinishDoor && m_etatPersonnage != WIN) {
+        if (item == pFinishDoor && m_etatPersonnage != WIN && enabledToPassLevel) {
             m_soundWin->play();
             startScreenShake(200);
             m_pPersonnage->hide();
@@ -375,6 +391,12 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
             m_etatPersonnage = WIN;
         }
 
+        // Détection de la clé de sortie
+        Sprite *pFinishKey = pLevel->getFinishKey();
+        if (item == pFinishKey) {
+            pFinishKey->hide();
+            enabledToPassLevel = true;
+        }
 
         if (deadThisTick) {
             m_etatPersonnage = DEAD;
@@ -480,9 +502,22 @@ void GameCore::playAnimation(Sprite *s, const QStringList &frames, int frameDura
 
 //! Permet de réinitialisé le level actif
 void GameCore::resetLevel() {
+    // Nettoie les crédits si ils existent
+    if (m_pEndCredits) {
+        m_pScene->removeItem(m_pEndCredits);
+        delete m_pEndCredits;
+        m_pEndCredits = nullptr;
+    }
+    if (m_pEndBackdrop) {
+        m_pScene->removeItem(m_pEndBackdrop);
+        delete m_pEndBackdrop;
+        m_pEndBackdrop = nullptr;
+    }
+
     // Nettoyer le niveau actuel
     pLevel->clear(m_pScene);
     clearInformation();
+    enabledToPassLevel = false;
     m_deathSoundPlayed = false;
 
 
@@ -503,8 +538,10 @@ void GameCore::resetLevel() {
     m_pPersonnage->setScale(1.3);
     m_pScene->addSpriteToScene(m_pPersonnage);
 
-    // Recharger le niveau
-    pLevel->load(m_pScene, m_pPersonnage, levelActuel, getNbreLevel());
+    if (levelActuel <= getNbreLevel() || levelActuel == secretLevel) {
+        // Recharger le niveau
+        pLevel->load(m_pScene, m_pPersonnage, levelActuel, getNbreLevel());
+    }
 }
 
 
@@ -621,16 +658,6 @@ void GameCore::fadeToNextLevel() {
 
     // Changer de niveau au milieu du fade
     QTimer::singleShot(duration/2, this, [this]() {
-        if (m_pEndCredits) {
-             m_pScene->removeItem(m_pEndCredits);
-             delete m_pEndCredits;
-             m_pEndCredits = nullptr;
-        }
-        if (m_pEndBackdrop) {
-             m_pScene->removeItem(m_pEndBackdrop);
-             delete m_pEndBackdrop;
-             m_pEndBackdrop = nullptr;
-        }
         m_stats->levelComplete(levelActuel);
         levelActuel++;
         resetLevel();
@@ -691,9 +718,7 @@ void GameCore::showEndCredits() {
         QBrush(Qt::black)
     );
     pBackdrop->setZValue(2000);
-
     m_pEndBackdrop = pBackdrop;
-
 
     // Conteneur pour tout le texte
     QGraphicsTextItem* pCredits = new QGraphicsTextItem();
@@ -769,13 +794,11 @@ void GameCore::showEndCredits() {
     pCredits->setPos((SCENE_WIDTH - textWidth) / 2, SCENE_HEIGHT);
 
     m_pScene->addItem(pCredits);
-
-    // Stocker pCredits comme membre
     m_pEndCredits = pCredits;
 
     // Animation de défilement
     QPropertyAnimation* pScrollAnimation = new QPropertyAnimation(pCredits, "pos", this);
-    pScrollAnimation->setDuration(30000); // 20 secondes
+    pScrollAnimation->setDuration(30000);
     pScrollAnimation->setStartValue(QPointF(pCredits->x(), SCENE_HEIGHT));
     pScrollAnimation->setEndValue(QPointF(pCredits->x(), -pCredits->boundingRect().height() + 500)); // Changer la valeur pour s'arreter au bon endroit
     pScrollAnimation->setEasingCurve(QEasingCurve::Linear);

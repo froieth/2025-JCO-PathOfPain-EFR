@@ -5,6 +5,9 @@ PLAYER_START_Y=455
 # Porte de fin
 FINISH_DOOR=230,445
 
+# Clé de fin
+KEY=290, 420
+
 # Flamme (type, x, y)
 FIRE=400,294
 FIRE=496,294

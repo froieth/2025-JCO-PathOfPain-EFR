@@ -27,6 +27,9 @@ public:
     Sprite* getFinishDoor() {
         return pFinishDoor;
     }
+    Sprite* getFinishKey() {
+        return pFinishKey;
+    }
 
     struct MovingFloor {
         Sprite* floor;
@@ -49,6 +52,7 @@ private:
     QList<Sprite*> m_murs;
     FinishPoint *pFinishPoint = new FinishPoint();
     Sprite* pFinishDoor = nullptr;
+    Sprite* pFinishKey = nullptr;
     Sprite* m_pLevelNumber = nullptr;
     Sprite* m_pLevelNumberAcutal = nullptr;
 };

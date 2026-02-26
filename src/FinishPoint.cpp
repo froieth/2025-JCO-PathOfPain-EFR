@@ -14,7 +14,7 @@ Sprite* FinishPoint::getFinishPoint() {
     return pFinishPoint;
 }
 
-void FinishPoint::changeAnimation(Sprite* s) {
+void FinishPoint::changeFinishPointAnimation(Sprite* s) {
     s->clearAnimationFrames();
     s->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/finishPoint/Door.png");
     s->addAnimationFrame(GameFramework::imagesPath() + "pathOfPain/finishPoint/DoorAnimation_Finish_1.png");
@@ -28,4 +28,15 @@ void FinishPoint::changeAnimation(Sprite* s) {
     s->setEmitSignalEndOfAnimationEnabled(true);
 }
 
+
+Sprite* FinishPoint::getFinishKey() {
+    Sprite *pFinishKey = new Sprite(GameFramework::imagesPath() + "pathOfPain/finishPoint/key/key_1.png");
+    for (int imageNumber = 2; imageNumber <= 6; imageNumber++) {
+        pFinishKey->addAnimationFrame(GameFramework::imagesPath() +
+                                  QString("pathOfPain/finishPoint/key/key_%1.png").arg(imageNumber));
+    }
+    pFinishKey->setScale(3);
+    pFinishKey->startAnimation(300);
+    return pFinishKey;
+}
 

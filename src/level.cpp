@@ -94,6 +94,18 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
         scene->addSpriteToScene(pFinishDoor);
     }
 
+    // Créer la clé de sortie
+    if (!pFinishKey) {
+        pFinishKey = pFinishPoint->getFinishKey();
+        pFinishKey->setPos(levelData.finishKey);
+
+        if (pFinishKey->top() == 0 && pFinishKey->left() == 0) {
+            pFinishKey->destroyed();
+        } else {
+            scene->addSpriteToScene(pFinishKey);
+        }
+    }
+
     // Créer les triggers
     for (const LevelData::TriggerData &triggerData: levelData.triggers) {
         if (triggerData.type == "SPAWN_SPIKE") {
@@ -185,7 +197,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                 },
                 true // Usage unique
             ));
-        }else if (triggerData.type == "INVERSED") {
+        } else if (triggerData.type == "INVERSED") {
             m_triggers.append(new Trigger(
                 triggerData.zone,
                 SPAWN_ENEMIES,
@@ -266,7 +278,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
 //! Change l'animation de la porte
 //! @param scene La scene principale
 void level::animationEnd(GameScene *scene) {
-    pFinishPoint->changeAnimation(pFinishDoor);
+    pFinishPoint->changeFinishPointAnimation(pFinishDoor);
 }
 
 //! Supprime tout les éléments du level
@@ -307,6 +319,12 @@ void level::clear(GameScene *scene) {
         scene->removeSpriteFromScene(pFinishDoor);
         delete pFinishDoor;
         pFinishDoor = nullptr;
+    }
+
+    if (pFinishKey) {
+        scene->removeSpriteFromScene(pFinishKey);
+        delete pFinishKey;
+        pFinishKey = nullptr;
     }
 }
 
