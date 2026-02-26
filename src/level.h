@@ -10,6 +10,7 @@
 
 #include <QSoundEffect>
 
+#include "boss.h"
 #include "gamescene.h"
 #include "obstacle.h"
 #include "sprite.h"
@@ -51,8 +52,10 @@ private:
     QList<Sprite*> m_platforms;
     QList<Sprite*> m_murs;
     FinishPoint *pFinishPoint = new FinishPoint();
+    boss *cBoss = new boss();
     Sprite* pFinishDoor = nullptr;
     Sprite* pFinishKey = nullptr;
+    Sprite* pBoss = nullptr;
     Sprite* m_pLevelNumber = nullptr;
     Sprite* m_pLevelNumberAcutal = nullptr;
 };

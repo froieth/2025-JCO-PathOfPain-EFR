@@ -22,6 +22,7 @@ struct LevelData {
     QList<QPointF> fire;
     QPointF finishDoor;
     QPointF finishKey;
+    QPointF boss;
     QList<QPointF> platforms;
     QList<QPointF> laser;
     QList<QPointF> laserNonStop;

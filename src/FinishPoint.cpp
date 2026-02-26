@@ -31,12 +31,12 @@ void FinishPoint::changeFinishPointAnimation(Sprite* s) {
 
 Sprite* FinishPoint::getFinishKey() {
     Sprite *pFinishKey = new Sprite(GameFramework::imagesPath() + "pathOfPain/finishPoint/key/key_1.png");
-    for (int imageNumber = 2; imageNumber <= 6; imageNumber++) {
+    for (int imageNumber = 2; imageNumber <= 12; imageNumber++) {
         pFinishKey->addAnimationFrame(GameFramework::imagesPath() +
                                   QString("pathOfPain/finishPoint/key/key_%1.png").arg(imageNumber));
     }
     pFinishKey->setScale(3);
-    pFinishKey->startAnimation(300);
+    pFinishKey->startAnimation(100);
     return pFinishKey;
 }
 

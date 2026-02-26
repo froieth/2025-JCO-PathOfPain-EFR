@@ -114,6 +114,15 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
                 coords[1].toDouble()
                 );
             }
+        } else if (key == "BOSS") {
+            QStringList coords = value.split(",");
+            if (coords.size() == 2) {
+                data.boss = QPointF(
+                coords[0].toDouble(),
+                coords[1].toDouble()
+                );
+            }
+
         } else if (key == "PLATFORM") {
             QStringList coords = value.split(",");
             if (coords.size() == 2) {

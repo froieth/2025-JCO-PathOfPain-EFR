@@ -43,6 +43,8 @@ set(PROJECT_SOURCES
 		gamemenu.h
 		statistiques.cpp
 		statistiques.h
+		boss.cpp
+		boss.h
 )
 
 

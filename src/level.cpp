@@ -5,6 +5,8 @@
  */
 
 #include "level.h"
+
+#include "boss.h"
 #include "gamecore.h"
 #include "resources.h"
 #include "levelloader.h"
@@ -54,7 +56,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
         // Ajout du mur de droite
         Sprite *murGauche = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/mur/mur.png");
         murGauche->setScale(4.1);
-        murGauche->setPos(scene->width() - 193, 295);
+        murGauche->setPos(scene->width() - 189, 295);
         scene->addSpriteToScene(murGauche);
         m_murs.append(murGauche);
     }
@@ -103,6 +105,18 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
             pFinishKey->destroyed();
         } else {
             scene->addSpriteToScene(pFinishKey);
+        }
+    }
+
+    // Créer le boss de fin
+    if (!pBoss) {
+        pBoss = cBoss->getBoss();
+        pBoss->setPos(levelData.boss);
+
+        if (pBoss->top() == 0 && pBoss->left() == 0) {
+            pBoss->destroyed();
+        } else {
+            scene->addSpriteToScene(pBoss);
         }
     }
 
@@ -325,6 +339,16 @@ void level::clear(GameScene *scene) {
         scene->removeSpriteFromScene(pFinishKey);
         delete pFinishKey;
         pFinishKey = nullptr;
+    }
+
+
+    // TODO : faire un trigger qui bouge le boss
+    // TODO : faire que quand le boss tape ça fasse sauté son block et que des petit bosses court en dessous
+    // TODO : farie des trigger au temps
+    if (pBoss) {
+        scene->removeSpriteFromScene(pBoss);
+        delete pBoss;
+        pBoss = nullptr;
     }
 }
 
