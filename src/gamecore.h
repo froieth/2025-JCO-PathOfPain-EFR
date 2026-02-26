@@ -70,6 +70,7 @@ private:
 
     int levelActuel = 1;
     int secretLevel = 999;
+    bool enabledToPassLevel = false;
 
     enum EtatPersonnage {
         START,

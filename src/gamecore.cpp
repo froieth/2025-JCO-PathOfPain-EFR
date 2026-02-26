@@ -14,6 +14,8 @@
 #include <QSoundEffect>
 #include <QMediaPlayer>
 #include <QAudioOutput>
+#include <QKeyEvent>
+
 #include "gamescene.h"
 #include "gamecanvas.h"
 #include "gameview.h"
@@ -22,12 +24,11 @@
 #include "level.h"
 #include "levelloader.h"
 #include "statistiques.h"
+#include "QShortcut"
 
-// TODO : faire pour qu'on puisse créer des nouveaux level sans que ça fasse crash tout le programme
-// TODO : faire pour que ça reviennet au level 1 quand on skip l'animation
+// TODO : supprimer la progression du joueur
 // TODO : ajouter un menu de départ et lancer le timer quand l'utilisateur press pour commencer la partie
 // TODO : ajouter une musique pour les crédits
-// TODO : faire un level secret quand on appuie sur Y
 // TODO : enlever les boutons pour skip les levels
 const int SCENE_WIDTH = 1400; // De base c'est 1280
 const int SCENE_HEIGHT = 860; // De base c'est 720
@@ -37,6 +38,22 @@ const int PERSONNAGE_SPEED = 400;
 //! \param pGameCanvas  GameCanvas pour lequel cet objet travaille.
 //! \param pParent      Pointeur sur le parent (afin d'obtenir une destruction automatique de cet objet).
 GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent) {
+    // Raccourcis secret pour passer au level suivant (Ctrl + Maj + P)
+    QShortcut* m_secretShortcut;
+    m_secretShortcut = new QShortcut(
+        QKeySequence("Ctrl+Shift+P"),
+        this
+    );
+
+    m_secretShortcut->setContext(Qt::ApplicationShortcut);
+    connect(m_secretShortcut, &QShortcut::activated, this, [this]() {
+        if (m_etatPersonnage != PAUSE && m_etatPersonnage != END) {
+            m_stats->levelComplete(levelActuel);
+            levelActuel++;
+            resetLevel();
+        }
+    });
+
     // musique de fond en boucle
     m_musicBackground = new QMediaPlayer(this);
     QAudioOutput *audioOutput = new QAudioOutput(this);
@@ -179,7 +196,6 @@ void GameCore::keyPressed(int key) {
             return;
         }
 
-        // TODO : faire qu'on puisse acceder au level secret
         if (key == Qt::Key_Y) {
             levelActuel = secretLevel - 1;
             fadeToNextLevel();
@@ -241,29 +257,15 @@ void GameCore::keyReleased(int key) {
             m_personnageDirection = 0;
         } else if (key == Qt::Key_Right && m_personnageDirection == 1 || key == Qt::Key_D && m_personnageDirection == 1) {
             m_personnageDirection = 0;
-        } else {
-            switch (key) {
-                case Qt::Key_O:
-                    m_stats->levelComplete(levelActuel);
-                    levelActuel++;
-                    resetLevel();
-                    break;
-                case Qt::Key_R:
-                    if (levelActuel != 1) {
-                        levelActuel--;
-                        resetLevel();
-                    }
-                    break;
-                case Qt::Key_Space:
-                    if (m_etatPersonnage == DEAD) {
-                        m_stats->nbreMort++;
-                        resetLevel();
-                    }
-                    break;
+        } else if (key == Qt::Key_Space) {
+            if (m_etatPersonnage == DEAD) {
+                m_stats->nbreMort++;
+                resetLevel();
             }
         }
     }
 }
+
 
 //! Cadence.
 //! \param elapsedTimeInMilliseconds  Temps écoulé depuis le dernier appel.
@@ -381,7 +383,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
                     Qt::UniqueConnection);
         }
 
-        if (item == pFinishDoor && m_etatPersonnage != WIN) {
+        if (item == pFinishDoor && m_etatPersonnage != WIN && enabledToPassLevel) {
             m_soundWin->play();
             startScreenShake(200);
             m_pPersonnage->hide();
@@ -389,6 +391,12 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
             m_etatPersonnage = WIN;
         }
 
+        // Détection de la clé de sortie
+        Sprite *pFinishKey = pLevel->getFinishKey();
+        if (item == pFinishKey) {
+            pFinishKey->hide();
+            enabledToPassLevel = true;
+        }
 
         if (deadThisTick) {
             m_etatPersonnage = DEAD;
@@ -509,6 +517,7 @@ void GameCore::resetLevel() {
     // Nettoyer le niveau actuel
     pLevel->clear(m_pScene);
     clearInformation();
+    enabledToPassLevel = false;
     m_deathSoundPlayed = false;
 
 

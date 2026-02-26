@@ -5,6 +5,9 @@ PLAYER_START_Y=455
 # Porte de fin
 FINISH_DOOR=1115,445
 
+# Clé de fin
+KEY=970, 360
+
 # Format: TRIGGER = MOVE_FLOOR, x, y, width, height, index, targetX, targetY, speed
 # x, y, width, height = zone du trigger
 # index = index du m_murs

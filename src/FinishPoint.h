@@ -12,7 +12,8 @@
 class FinishPoint {
 public:
     Sprite* getFinishPoint();
-    void changeAnimation(Sprite* s);
+    void changeFinishPointAnimation(Sprite* s);
+    Sprite* getFinishKey();
 };
 
 

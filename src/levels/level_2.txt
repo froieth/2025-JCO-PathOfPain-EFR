@@ -11,6 +11,9 @@ SPIKE=670,461
 # Porte de fin
 FINISH_DOOR=1125,445
 
+# Clé de fin
+KEY=620, 390
+
 # Triggers (type, x, y, width, height, action, params)
 TRIGGER=SPAWN_SPIKE,1115,435,64,50,1123,461
 TRIGGER=MOVE_DOOR,1115,435,64,50,250,446
