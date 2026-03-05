@@ -9,7 +9,8 @@ FINISH_DOOR=1125,445
 KEY=500, 350
 
 # Boss
-BOSS=10, 310
+BOSS=-210, 310
+BOSS=1610, 310
 
 # Format: TRIGGER = MOVE_FLOOR, x, y, width, height, index, targetX, targetY, speed
 # x, y, width, height = zone du trigger
@@ -56,3 +57,7 @@ TRIGGER = MOVE_FLOOR, 1056, 300, 96, 200, 1, 0, -100, 6
 # Triggers (type, x, y, width, height, action, params)
 TRIGGER=MOVE_DOOR, 1056, 300, 96, 200, 350, 445
 
+# Triggers (type, zone_x, zone_y, zone_w, zone_h, délai_ms, index, target_x, target_y, speed)
+# TRIGGER = DELAYED_MOVE_FLOOR, 1056, 300, 96, 200, 2000, 2, 400, 100, 3.0
+TRIGGER = DELAYED_MOVE_BOSS, 1056, 300, 96, 200, 2000, 0, 10, 310, 3.0
+TRIGGER = DELAYED_MOVE_BOSS, 1056, 300, 96, 200, 2000, 1, 1395, 310, 3.0

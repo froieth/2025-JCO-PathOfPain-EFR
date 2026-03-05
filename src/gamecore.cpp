@@ -349,7 +349,9 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
     }
 
     // mouvement des sols qui bouges
-    pLevel->updateMovingFloors();
+    pLevel->updateMovingFloor();
+    // mouvement des bosses qui bouges
+    pLevel->updateMovingBosses();
 
     // Collision avec les surface
     QList<QGraphicsItem *> collisions = m_pPersonnage->collidingItems();

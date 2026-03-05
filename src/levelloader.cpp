@@ -117,12 +117,11 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
         } else if (key == "BOSS") {
             QStringList coords = value.split(",");
             if (coords.size() == 2) {
-                data.boss = QPointF(
-                coords[0].toDouble(),
-                coords[1].toDouble()
-                );
+                data.bosses.append(QPointF(
+                    coords[0].toDouble(),
+                    coords[1].toDouble()
+                ));
             }
-
         } else if (key == "PLATFORM") {
             QStringList coords = value.split(",");
             if (coords.size() == 2) {
@@ -183,6 +182,17 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
                     );
                     // Vitesse de déplacement
                     trigger.floorSpeed = params[8].toDouble();
+                } else if (trigger.type == "DELAYED_MOVE_FLOOR" && params.size() >= 10) {
+                    trigger.delayMs       = params[5].toInt();
+                    trigger.floorIndex    = params[6].toInt();
+                    trigger.floorTargetPos = QPointF(params[7].toDouble(), params[8].toDouble());
+                    trigger.floorSpeed    = params[9].toDouble();
+
+                } else if (trigger.type == "DELAYED_MOVE_BOSS" && params.size() >= 9) {
+                    trigger.delayMs      = params[5].toInt();
+                    trigger.bossIndex    = params[6].toInt();
+                    trigger.bossTargetPos = QPointF(params[7].toDouble(), params[8].toDouble());
+                    trigger.bossSpeed    = params[9].toDouble();
                 }
 
                 data.triggers.append(trigger);

@@ -22,7 +22,7 @@ struct LevelData {
     QList<QPointF> fire;
     QPointF finishDoor;
     QPointF finishKey;
-    QPointF boss;
+    QList<QPointF> bosses;
     QList<QPointF> platforms;
     QList<QPointF> laser;
     QList<QPointF> laserNonStop;
@@ -40,6 +40,11 @@ struct LevelData {
         int floorIndex;              // Index du morceau de sol à déplacer (0-14)
         QPointF floorTargetPos;      // Position cible
         double floorSpeed;           // Vitesse de déplacement
+        int delayMs = 0;
+        int bossIndex = 0;
+        bool bossFlipped = false;
+        QPointF bossTargetPos;
+        double  bossSpeed = 0.0;
     };
 
     QList<TriggerData> triggers;

@@ -38,8 +38,20 @@ public:
         double speed;
         bool isMoving;
     };
+
+    struct MovingBoss {
+        Sprite *boss = nullptr;
+        QPointF targetPos;
+        double speed = 0.0;
+        bool isMoving = false;
+        bool walkStarted = false;
+    };
+
+    QList<MovingBoss> m_movingBosses;
+
     QList<MovingFloor> m_movingFloors;
-    void updateMovingFloors();
+    void updateMovingFloor();
+    void updateMovingBosses();
     bool inversed = false;
 
 private:
@@ -55,7 +67,7 @@ private:
     boss *cBoss = new boss();
     Sprite* pFinishDoor = nullptr;
     Sprite* pFinishKey = nullptr;
-    Sprite* pBoss = nullptr;
+    QList<Sprite*> m_bosses;
     Sprite* m_pLevelNumber = nullptr;
     Sprite* m_pLevelNumberAcutal = nullptr;
 };
