@@ -116,12 +116,14 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
             }
         } else if (key == "BOSS") {
             QStringList coords = value.split(",");
-            if (coords.size() == 2) {
-                data.bosses.append(QPointF(
-                    coords[0].toDouble(),
-                    coords[1].toDouble()
-                ));
+            if (coords.size() >= 3) {
+                LevelData::BossData bd;
+                bd.pos   = QPointF(coords[0].toDouble(), coords[1].toDouble());
+                bd.scale = coords[2].toDouble();
+                data.bosses.append(bd);
             }
+
+
         } else if (key == "PLATFORM") {
             QStringList coords = value.split(",");
             if (coords.size() == 2) {
@@ -193,6 +195,15 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
                     trigger.bossIndex    = params[6].toInt();
                     trigger.bossTargetPos = QPointF(params[7].toDouble(), params[8].toDouble());
                     trigger.bossSpeed    = params[9].toDouble();
+
+                } else if (trigger.type == "DELAYED_CHANGE_BOSS_ANIM" && params.size() >= 5) {
+                    trigger.delayMs              = params[5].toInt();
+                    trigger.bossIndex            = params[6].toInt();
+                    trigger.bossAnimationType    = params[7].trimmed();
+
+                } else if (trigger.type == "DELAYED_FLIP_BOSS" && params.size() >= 7) {
+                    trigger.delayMs   = params[5].toInt();
+                    trigger.bossIndex = params[6].toInt();
                 }
 
                 data.triggers.append(trigger);

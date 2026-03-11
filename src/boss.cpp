@@ -7,7 +7,7 @@
 #include "resources.h"
 
 boss::boss() {
-    m_entry_animation = {
+    m_dance_animation = {
         // "pathOfPain/boss/entrée/entree_1-7.png",
         // "pathOfPain/boss/entrée/entree_2-6.png",
         "pathOfPain/boss/entrée/entree_3-5.png",
@@ -22,22 +22,18 @@ boss::boss() {
         // "pathOfPain/boss/entrée/entree_8-12.png",
     };
 
-    // TODO : refaire l'animation static
     m_idle_animation = {
-        "pathOfPain/boss/static/static_1-5.png",
-        "pathOfPain/boss/static/static_2-4.png",
+        "pathOfPain/boss/static/static_1.png",
+        "pathOfPain/boss/static/static_2.png",
         "pathOfPain/boss/static/static_3.png",
-        "pathOfPain/boss/static/static_2-4.png",
-        "pathOfPain/boss/static/static_1-5.png",
-        "pathOfPain/boss/static/static_6-10.png",
-        "pathOfPain/boss/static/static_7-9.png",
-        "pathOfPain/boss/static/static_8.png",
-        "pathOfPain/boss/static/static_7-9.png",
-        "pathOfPain/boss/static/static_6-10.png",
+        "pathOfPain/boss/static/static_4.png",
     };
 
-    for (int imageNumber = 1; imageNumber <= 8; imageNumber++) {
+    for (int imageNumber = 0; imageNumber <= 8; imageNumber++) {
         m_attack_animation.append(QString("pathOfPain/boss/attaque/Alien-Attaque_%1.png").arg(imageNumber));
+    }
+    for (int i = 0; i < m_idle_animation.count(); i++) {
+        m_attack_animation.append(m_idle_animation.at(i));
     }
 
     for (int imageNumber = 1; imageNumber <= 5; imageNumber++) {
@@ -45,10 +41,10 @@ boss::boss() {
     }
 }
 
-Sprite* boss::getBoss() {
+Sprite* boss::getBoss(float scale) {
     Sprite* pBoss = new Sprite(GameFramework::imagesPath() + "pathOfPain/boss/attaque/Alien-Attaque_1.png");
-    changeBossAnimation(pBoss, 100, ATTACK);
-    pBoss->setScale(5);
+    changeBossAnimation(pBoss, 100, DANCE);
+    pBoss->setScale(scale);
     return pBoss;
 }
 
@@ -57,8 +53,8 @@ void boss::changeBossAnimation(Sprite* pBoss, int frameDuration, BossAnimation a
 
     pBoss->clearAnimationFrames();
     switch (animation) {
-        case ENTRY:
-            for (const QString &frame: m_entry_animation)
+        case DANCE:
+            for (const QString &frame: m_dance_animation)
                 pBoss->addAnimationFrame(GameFramework::imagesPath() + frame);
             break;
         case IDLE:

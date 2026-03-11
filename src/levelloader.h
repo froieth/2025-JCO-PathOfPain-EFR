@@ -22,7 +22,6 @@ struct LevelData {
     QList<QPointF> fire;
     QPointF finishDoor;
     QPointF finishKey;
-    QList<QPointF> bosses;
     QList<QPointF> platforms;
     QList<QPointF> laser;
     QList<QPointF> laserNonStop;
@@ -45,9 +44,17 @@ struct LevelData {
         bool bossFlipped = false;
         QPointF bossTargetPos;
         double  bossSpeed = 0.0;
+        QString bossAnimationType;
+        int bossAnimFrameDuration = 150;
     };
 
     QList<TriggerData> triggers;
+
+    struct BossData {
+        QPointF pos;
+        double  scale = 5.0; // taille par défaut
+    };
+    QList<BossData> bosses;
 };
 
 class LevelLoader {

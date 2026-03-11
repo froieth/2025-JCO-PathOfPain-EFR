@@ -92,6 +92,7 @@ private:
     bool m_isJumping = false;// Indique si le personnage est entrain de sauter
     EtatPersonnage m_etatPersonnage = START;
     level* pLevel = nullptr;
+    boss cBoss;
 
     QGraphicsItem* m_pDisplayedInformation = nullptr;
 
@@ -108,6 +109,7 @@ private:
     QGraphicsRectItem* m_pFadeRect = nullptr;
     QGraphicsOpacityEffect* m_pFadeEffect = nullptr;
     QPropertyAnimation* m_pFadeAnimation = nullptr;
+    bool bossAnimationChanged = false;
 
     // Police personnalisé
     int id = QFontDatabase::addApplicationFont(GameFramework::fontsPath() + "PixelArmy.ttf");

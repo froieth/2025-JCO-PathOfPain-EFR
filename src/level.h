@@ -24,6 +24,7 @@ public:
     void clear(GameScene* scene);
     void deleteTraps(GameScene* scene);
     QList<Sprite*> getTraps();
+    QList<Sprite*> getBosses();
     QList<Trigger*> getTriggers();
     Sprite* getFinishDoor() {
         return pFinishDoor;
@@ -70,6 +71,7 @@ private:
     QList<Sprite*> m_bosses;
     Sprite* m_pLevelNumber = nullptr;
     Sprite* m_pLevelNumberAcutal = nullptr;
+    bool m_cleared = false;
 };
 
 #endif // PATHOFPAIN_LEVEL_H

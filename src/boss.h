@@ -11,23 +11,22 @@ class boss {
     public:
         explicit boss();
         enum BossAnimation {
-            ENTRY,
+            DANCE,
             IDLE,
             ATTACK,
             WALK
         };
 
-        Sprite* getBoss();
+        Sprite* getBoss(float scale);
         void changeBossAnimation(Sprite* pBoss, int frameDuration, BossAnimation animation);
         BossAnimation getActualBossAnimation();
 
     private:
-        QStringList m_entry_animation;
+        QStringList m_dance_animation;
         QStringList m_idle_animation;
         QStringList m_attack_animation;
         QStringList m_walk_animation;
         BossAnimation actualBossAnimation;
-
 };
 
 

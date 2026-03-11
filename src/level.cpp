@@ -19,6 +19,8 @@ const int HAUTEUR_LVL_1 = 459;
 const Qt::GlobalColor COULEUR_MUR = Qt::white;
 
 void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLevel) {
+    m_cleared = false;
+
     // son de la brick
     m_soundBrick = new QSoundEffect();
     m_soundBrick->setSource(QUrl::fromLocalFile(
@@ -107,12 +109,13 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
         }
     }
 
-    int index = 0;
     // Créer les boss
-    for (const QPointF &bossPos : levelData.bosses) {
-        Sprite *pBoss = cBoss->getBoss();
-        pBoss->setPos(bossPos);
-        if (bossPos == QPointF(0, 0)) {
+    int index = 0;
+    for (const LevelData::BossData &bossData : levelData.bosses) {
+        Sprite *pBoss = cBoss->getBoss(bossData.scale);
+        pBoss->setPos(bossData.pos);
+
+        if (bossData.pos == QPointF(0, 0)) {
             pBoss->destroyed();
         } else {
             scene->addSpriteToScene(pBoss);
@@ -233,6 +236,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                 SPAWN_ENEMIES,
                 [this, triggerData]() {
                     QTimer::singleShot(triggerData.delayMs, [this, triggerData]() {
+                        if (m_cleared) return;
                         if (triggerData.floorIndex >= 0 && triggerData.floorIndex < m_murs.size()) {
                             MovingFloor mf;
                             mf.floor      = m_murs[triggerData.floorIndex];
@@ -260,6 +264,47 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                             mb.isMoving  = true;
                             m_movingBosses.append(mb);
                         }
+                    });
+                },
+                true
+            ));
+        } else if (triggerData.type == "DELAYED_FLIP_BOSS") {
+            m_triggers.append(new Trigger(
+                triggerData.zone,
+                SPAWN_ENEMIES,
+                [this, triggerData]() {
+                    QTimer::singleShot(triggerData.delayMs, [this, triggerData]() {
+                        if (triggerData.bossIndex < 0 || triggerData.bossIndex >= m_bosses.size())
+                            return;
+
+                        Sprite *pBoss = m_bosses[triggerData.bossIndex];
+                        QTransform current = pBoss->transform();
+                        QTransform flipped;
+                        flipped.scale(-current.m11(), current.m22());
+                        pBoss->setTransform(flipped);
+                    });
+                },
+                true
+            ));
+        } else if (triggerData.type == "DELAYED_CHANGE_BOSS_ANIM") {
+            m_triggers.append(new Trigger(
+                triggerData.zone,
+                SPAWN_ENEMIES,
+                [this, triggerData]() {
+                    QTimer::singleShot(triggerData.delayMs, [this, triggerData]() {
+                        if (triggerData.bossIndex < 0 || triggerData.bossIndex >= m_bosses.size())
+                            return;
+
+                        boss::BossAnimation anim = boss::IDLE;
+                        if (triggerData.bossAnimationType == "DANCE")  anim = boss::DANCE;
+                        else if (triggerData.bossAnimationType == "ATTACK") anim = boss::ATTACK;
+                        else if (triggerData.bossAnimationType == "WALK")   anim = boss::WALK;
+
+                        cBoss->changeBossAnimation(
+                            m_bosses[triggerData.bossIndex],
+                            triggerData.bossAnimFrameDuration,
+                            anim
+                        );
                     });
                 },
                 true
@@ -294,6 +339,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
         m_flammes.append(pFlamme);
     }
 
+    // Créer les laser
     for (const QPointF &eclairePos: levelData.laser) {
         Sprite *pEclaire = pObstacle->getLaser();
         pEclaire->setPos(eclairePos);
@@ -301,6 +347,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
         m_traps.append(pEclaire);
     }
 
+    // Créer les laser
     for (const QPointF &eclaireNonStopPos: levelData.laserNonStop) {
         Sprite *pEclaire = pObstacle->getLaserNonStop();
         pEclaire->setPos(eclaireNonStopPos);
@@ -342,6 +389,8 @@ void level::animationEnd(GameScene *scene) {
 //! Supprime tout les éléments du level
 //! @param scene La scene principale
 void level::clear(GameScene *scene) {
+    m_cleared = true;
+
     // Remet les mouvement dans le bon sens
     inversed = false;
 
@@ -372,6 +421,9 @@ void level::clear(GameScene *scene) {
     // Nettoyer les sols qui bouge
     m_movingFloors.clear();
 
+    // Nettoyer les boss qui bouge
+    m_movingBosses.clear();
+
     // Supprimer la porte de fin
     if (pFinishDoor) {
         scene->removeSpriteFromScene(pFinishDoor);
@@ -386,7 +438,6 @@ void level::clear(GameScene *scene) {
     }
 
 
-    // TODO : faire un trigger qui bouge le boss
     // TODO : faire que quand le boss tape ça fasse sauté son block et que des petit bosses court en dessous
     // TODO : faire des trigger au temps
     // TODO : regler le bug ou on passe à travers le sol
@@ -421,6 +472,12 @@ QList<Sprite *> level::getTraps() {
 //! @return la liste des trigger ajouter au level
 QList<Trigger *> level::getTriggers() {
     return m_triggers;
+}
+
+//! Cette fonction permet de détecter les boss dans gamecore
+//! @return la liste des boss ajouter au level
+QList<Sprite*> level::getBosses() {
+    return m_bosses;
 }
 
 //! Met à jour le sol en mouvement
@@ -479,7 +536,7 @@ void level::updateMovingBosses() {
         if (dist < mb.speed) {
             mb.boss->setPos(mb.targetPos);
             mb.isMoving = false;
-            cBoss->changeBossAnimation(mb.boss, 150, boss::ENTRY);
+            cBoss->changeBossAnimation(mb.boss, 150, boss::ATTACK);
         } else {
             mb.boss->setPos(mb.boss->pos() + dir / dist * mb.speed);
         }

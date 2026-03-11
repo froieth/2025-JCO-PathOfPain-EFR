@@ -1,11 +1,10 @@
 /**
   Fichier qui contient toute la logique du jeu.
-  
+
   @author   Ethan Froidevaux
   @date     Décemebre 2025
  */
 #include "gamecore.h"
-#include <QFontDatabase>
 #include <QPropertyAnimation>
 #include <cmath>
 #include <QApplication>
@@ -307,7 +306,14 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
     }
 
     // Si le personnage est mort on sort directement du tick
+    QList<Sprite *> m_bosses = pLevel->getBosses();
     if (m_etatPersonnage == DEAD) {
+        if (!bossAnimationChanged) {
+            for (int i = 0; i < m_bosses.size(); i++) {
+                cBoss.changeBossAnimation(m_bosses[i], 150, boss::BossAnimation::DANCE);
+            }
+            bossAnimationChanged = true;
+        }
         return;
     }
 
@@ -371,6 +377,14 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         QList<Sprite *> m_traps = pLevel->getTraps();
         for (Sprite *pTrap: m_traps) {
             if (item == pTrap) {
+                deadThisTick = true;
+                break;
+            }
+        }
+
+        // Détection des boss
+        for (Sprite *pBoss: m_bosses) {
+            if (item == pBoss) {
                 deadThisTick = true;
                 break;
             }
@@ -521,6 +535,7 @@ void GameCore::resetLevel() {
     clearInformation();
     enabledToPassLevel = false;
     m_deathSoundPlayed = false;
+    bossAnimationChanged = false;
 
 
     // Réinitialiser les variables physiques
