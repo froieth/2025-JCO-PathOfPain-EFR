@@ -27,8 +27,9 @@
 
 // TODO : supprimer la progression du joueur
 // TODO : ajouter un menu de départ et lancer le timer quand l'utilisateur press pour commencer la partie
-// TODO : ajouter une musique pour les crédits
-// TODO : enlever les boutons pour skip les levels
+// TODO : mettre musique pour le level du boss
+// TODO : faire un trigger pour ajouter des son
+// TODO : ajouter son f1 pour boss qui va vite
 const int SCENE_WIDTH = 1400; // De base c'est 1280
 const int SCENE_HEIGHT = 860; // De base c'est 720
 const int PERSONNAGE_SPEED = 400;
@@ -73,6 +74,42 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
 
     m_musicBackground->play();
 
+    // musique de fond pour le level des boss
+    m_musicBackgroundBossFight = new QMediaPlayer(this);
+    QAudioOutput *audioOutput2 = new QAudioOutput(this);
+    m_musicBackgroundBossFight->setAudioOutput(audioOutput2);
+    audioOutput2->setVolume(0.8);
+
+    m_musicBackgroundBossFight->setSource(QUrl::fromLocalFile(
+        GameFramework::soundsPath() + "pathOfPain/boss-fight.mp3"
+    ));
+
+    connect(m_musicBackgroundBossFight, &QMediaPlayer::mediaStatusChanged,
+            this, [=](QMediaPlayer::MediaStatus status) {
+                if (status == QMediaPlayer::EndOfMedia) {
+                    m_musicBackgroundBossFight->setPosition(0);
+                    m_musicBackgroundBossFight->play();
+                }
+            });
+
+
+    // musique de fond en pour les crédits
+    m_musicBackgroundCredits = new QMediaPlayer(this);
+    QAudioOutput *audioOutput3 = new QAudioOutput(this);
+    m_musicBackgroundCredits->setAudioOutput(audioOutput3);
+    audioOutput3->setVolume(1);
+
+    m_musicBackgroundCredits->setSource(QUrl::fromLocalFile(
+        GameFramework::soundsPath() + "pathOfPain/credits.mp3"
+    ));
+
+    connect(m_musicBackgroundCredits, &QMediaPlayer::mediaStatusChanged,
+            this, [=](QMediaPlayer::MediaStatus status) {
+                if (status == QMediaPlayer::EndOfMedia) {
+                    m_musicBackgroundCredits->setPosition(0);
+                    m_musicBackgroundCredits->play();
+                }
+            });
 
     // son de mort
     m_soundDeath = new QSoundEffect(this);
@@ -155,6 +192,9 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     // Créer le menu
     m_pGameMenu = new GameMenu(m_pScene, getNbreLevel(), m_stats, this);
 
+    // Créer le level
+    pLevel = new level();
+
     // Rectangle de fade (invisible au début)
     m_pFadeRect = m_pScene->addRect(0, 0, SCENE_WIDTH + 100, SCENE_HEIGHT + 100, QPen(Qt::NoPen), QBrush(Qt::black));
     m_pFadeEffect = new QGraphicsOpacityEffect(this);
@@ -162,13 +202,12 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     m_pFadeEffect->setOpacity(0);
     m_pFadeRect->setZValue(9999);
 
-    // Connecter les signaux du menu
+    // Connecter les signaux
+    connect(pLevel, &level::playBossFightMusic, this, &GameCore::onPlayBossFightMusic);
     connect(m_pGameMenu, &GameMenu::resumeGame, this, &GameCore::onResumeGame);
     connect(m_pGameMenu, &GameMenu::restartLevel, this, &GameCore::onRestartLevel);
     connect(m_pGameMenu, &GameMenu::quitGame, this, &GameCore::onQuitGame);
     connect(m_pGameMenu, &GameMenu::changeLevel, this, &GameCore::onChangeLevel);
-
-    pLevel = new level();
 
     // Démarre le tick pour que les animations qui en dépendent fonctionnent correctement.
     m_pGameCanvas->startTick();
@@ -192,12 +231,16 @@ void GameCore::keyPressed(int key) {
             m_stats->reset();
             levelActuel = 0;
             fadeToNextLevel();
+            m_musicBackground->play();
+            m_musicBackgroundCredits->stop();
             return;
         }
 
         if (key == Qt::Key_Y) {
             levelActuel = secretLevel - 1;
             fadeToNextLevel();
+            m_musicBackground->play();
+            m_musicBackgroundCredits->stop();
             return;
         }
 
@@ -208,6 +251,7 @@ void GameCore::keyPressed(int key) {
         }
             m_etatPersonnage = PAUSE;
             m_pGameMenu->show();
+            pLevel->pauseTimers();
             return;
 
     }
@@ -411,7 +455,9 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         Sprite *pFinishKey = pLevel->getFinishKey();
         if (item == pFinishKey) {
             pFinishKey->hide();
+            pFinishKey->setEnabled(false);
             enabledToPassLevel = true;
+            continue;
         }
 
         if (deadThisTick) {
@@ -429,7 +475,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
             m_pPersonnage->setX(obj.left() - perso.width());
         }
         // Dessus
-        if (m_velocityY > 0 && oldY + perso.height() <= obj.top() + 13 && perso.bottom() >= obj.top() && perso.left() < obj.right() - 5 && perso.right() > obj.left() + 5) {
+        if (m_velocityY > 0 && oldY + perso.height() <= obj.top() + 25 && perso.bottom() >= obj.top() && perso.left() < obj.right() - 5 && perso.right() > obj.left() + 5) {
             m_pPersonnage->setY(obj.top() - perso.height());
             m_velocityY = 0;
             m_isJumping = false;
@@ -444,7 +490,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
 
     // Détection sol de la scène
     if (m_pPersonnage->bottom() > SCENE_HEIGHT) {
-        if (m_stats->nbreMort == 0) {
+        if (levelActuel == 1 && m_stats->nbreMort == 0) {
             resetLevel();
         } else {
             m_etatPersonnage = DEAD;
@@ -549,6 +595,13 @@ void GameCore::resetLevel() {
     if (m_pPersonnage) {
         m_pScene->removeSpriteFromScene(m_pPersonnage);
         delete m_pPersonnage;
+    }
+
+    // Réinitialise la musique de fond
+    if (isBossFightMusicPlaying) {
+        m_musicBackgroundBossFight->stop();
+        m_musicBackground->play();
+        isBossFightMusicPlaying = false;
     }
 
     m_pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
@@ -687,6 +740,7 @@ void GameCore::fadeToNextLevel() {
 void GameCore::onResumeGame() {
     m_etatPersonnage = RUNNING;
     m_pGameMenu->hide();
+    pLevel->resumeTimers();
 }
 
 //! Recommence le niveau
@@ -728,6 +782,9 @@ int GameCore::getNbreLevel() {
 }
 
 void GameCore::showEndCredits() {
+    m_musicBackground->stop();
+    m_musicBackgroundBossFight->stop();
+    m_musicBackgroundCredits->play();
     // Fond noir
     QGraphicsRectItem* pBackdrop = m_pScene->addRect(
         0, 0, SCENE_WIDTH + 100, SCENE_HEIGHT + 100,
@@ -821,4 +878,10 @@ void GameCore::showEndCredits() {
     pScrollAnimation->setEasingCurve(QEasingCurve::Linear);
 
     pScrollAnimation->start(QAbstractAnimation::DeleteWhenStopped);
+}
+
+void GameCore::onPlayBossFightMusic() {
+    m_musicBackground->stop();
+    m_musicBackgroundBossFight->play();
+    isBossFightMusicPlaying = true;
 }

@@ -78,3 +78,4 @@ void boss::changeBossAnimation(Sprite* pBoss, int frameDuration, BossAnimation a
 boss::BossAnimation boss::getActualBossAnimation() {
     return actualBossAnimation;
 }
+

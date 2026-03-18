@@ -17,7 +17,8 @@
 #include "FinishPoint.h"
 #include "trigger.h"
 
-class level {
+class level : public QObject{
+    Q_OBJECT
 public:
     void load(GameScene* scene, Sprite* pPersonnage, int level, int nbreLevel);
     void animationEnd(GameScene* scene);
@@ -38,6 +39,7 @@ public:
         QPointF targetPos;
         double speed;
         bool isMoving;
+        bool soundPlayed = false;
     };
 
     struct MovingBoss {
@@ -54,10 +56,14 @@ public:
     void updateMovingFloor();
     void updateMovingBosses();
     bool inversed = false;
+    void pauseTimers();
+    void resumeTimers();
 
+    signals:
+        void playBossFightMusic();
 private:
+    QList<QTimer*> m_activeTimers;
     QSoundEffect* m_soundBrick = nullptr;
-    bool soundBrickPlayed = false;
     obstacle* pObstacle = new obstacle();
     QList<Sprite*> m_traps;
     QList<Sprite*> m_flammes;

@@ -119,6 +119,9 @@ private:
 
     // Sons
     QMediaPlayer* m_musicBackground = nullptr;
+    QMediaPlayer* m_musicBackgroundBossFight = nullptr;
+    bool isBossFightMusicPlaying = false;
+    QMediaPlayer* m_musicBackgroundCredits = nullptr;
     QSoundEffect* m_soundDeath = nullptr;
     QSoundEffect* m_soundJump = nullptr;
     QSoundEffect* m_soundWin = nullptr;
@@ -133,6 +136,7 @@ private:
     bool m_isTransitioning = false;
 
 private slots:
+    void onPlayBossFightMusic();
     void onResumeGame();
     void onRestartLevel();
     void onQuitGame();

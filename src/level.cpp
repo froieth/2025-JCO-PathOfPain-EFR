@@ -26,7 +26,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
     m_soundBrick->setSource(QUrl::fromLocalFile(
         GameFramework::soundsPath() + "pathOfPain/brick.wav"
     ));
-    m_soundBrick->setVolume(10);
+    m_soundBrick->setVolume(0.3f);
 
     // ------------------------------
     // MONDE DE BASE
@@ -235,7 +235,14 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                 triggerData.zone,
                 SPAWN_ENEMIES,
                 [this, triggerData]() {
-                    QTimer::singleShot(triggerData.delayMs, [this, triggerData]() {
+
+                    QTimer *t = new QTimer(this);
+                    t->setSingleShot(true);
+                    t->setInterval(triggerData.delayMs);
+                    m_activeTimers.append(t);
+                    connect(t, &QTimer::timeout, this, [this, triggerData, t]() {
+                        m_activeTimers.removeOne(t);
+                        t->deleteLater();
                         if (m_cleared) return;
                         if (triggerData.floorIndex >= 0 && triggerData.floorIndex < m_murs.size()) {
                             MovingFloor mf;
@@ -246,6 +253,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                             m_movingFloors.append(mf);
                         }
                     });
+                    t->start();
                 },
                 true
             ));
@@ -255,7 +263,14 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                 triggerData.zone,
                 SPAWN_ENEMIES,
                 [this, triggerData]() {
-                    QTimer::singleShot(triggerData.delayMs, [this, triggerData]() {
+                    QTimer *t = new QTimer(this);
+                    t->setSingleShot(true);
+                    t->setInterval(triggerData.delayMs);
+                    m_activeTimers.append(t);
+                    connect(t, &QTimer::timeout, this, [this, triggerData, t]() {
+                        m_activeTimers.removeOne(t);
+                        t->deleteLater();
+                        if (m_cleared) return;
                         if (triggerData.bossIndex >= 0 && triggerData.bossIndex < m_bosses.size()) {
                             MovingBoss mb;
                             mb.boss      = m_bosses[triggerData.bossIndex];
@@ -265,6 +280,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                             m_movingBosses.append(mb);
                         }
                     });
+                    t->start();
                 },
                 true
             ));
@@ -273,7 +289,14 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                 triggerData.zone,
                 SPAWN_ENEMIES,
                 [this, triggerData]() {
-                    QTimer::singleShot(triggerData.delayMs, [this, triggerData]() {
+                    QTimer *t = new QTimer(this);
+                    t->setSingleShot(true);
+                    t->setInterval(triggerData.delayMs);
+                    m_activeTimers.append(t);
+                    connect(t, &QTimer::timeout, this, [this, triggerData, t]() {
+                        m_activeTimers.removeOne(t);
+                        t->deleteLater();
+                        if (m_cleared) return;
                         if (triggerData.bossIndex < 0 || triggerData.bossIndex >= m_bosses.size())
                             return;
 
@@ -283,6 +306,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                         flipped.scale(-current.m11(), current.m22());
                         pBoss->setTransform(flipped);
                     });
+                    t->start();
                 },
                 true
             ));
@@ -291,7 +315,14 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                 triggerData.zone,
                 SPAWN_ENEMIES,
                 [this, triggerData]() {
-                    QTimer::singleShot(triggerData.delayMs, [this, triggerData]() {
+                    QTimer *t = new QTimer(this);
+                    t->setSingleShot(true);
+                    t->setInterval(triggerData.delayMs);
+                    m_activeTimers.append(t);
+                    connect(t, &QTimer::timeout, this, [this, triggerData, t]() {
+                        m_activeTimers.removeOne(t);
+                        t->deleteLater();
+                        if (m_cleared) return;
                         if (triggerData.bossIndex < 0 || triggerData.bossIndex >= m_bosses.size())
                             return;
 
@@ -306,6 +337,44 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                             anim
                         );
                     });
+                    t->start();
+                },
+                true
+            ));
+        } else if (triggerData.type == "DELAYED_SOUND") {
+            m_triggers.append(new Trigger(
+                triggerData.zone,
+                SPAWN_ENEMIES,
+                [this, triggerData]() {
+                    QTimer *t = new QTimer(this);
+                    t->setSingleShot(true);
+                    t->setInterval(triggerData.soundDelayMs);
+                    m_activeTimers.append(t);
+                    connect(t, &QTimer::timeout, this, [this, triggerData, t]() {
+                        m_activeTimers.removeOne(t);
+                        t->deleteLater();
+                        if (m_cleared) return;
+
+                        if (triggerData.soundPath == "boss-fight.mp3") {
+                            emit playBossFightMusic();
+                        } else {
+                            QSoundEffect *sound = new QSoundEffect(this);
+                            sound->setSource(QUrl::fromLocalFile(
+                                GameFramework::soundsPath() + "pathOfPain/" + triggerData.soundPath
+                            ));
+                            sound->setVolume(triggerData.soundVolume);
+
+                            // Auto-destroy quand le son est fini
+                            connect(sound, &QSoundEffect::playingChanged, sound, [sound]() {
+                                if (!sound->isPlaying()) {
+                                    sound->deleteLater();
+                                }
+                            });
+
+                            sound->play();
+                        }
+                    });
+                    t->start();
                 },
                 true
             ));
@@ -397,6 +466,15 @@ void level::clear(GameScene *scene) {
     // Supprimer tous les piques
     deleteTraps(scene);
 
+    // Arrêter et supprimer tous les timers actifs
+    for (QTimer *t : m_activeTimers) {
+        if (t) {
+            t->stop();
+            t->deleteLater();
+        }
+    }
+    m_activeTimers.clear();
+
     // Supprime les murs
     for (Sprite *mur: m_murs) {
         if (mur) {
@@ -439,9 +517,6 @@ void level::clear(GameScene *scene) {
 
 
     // TODO : faire que quand le boss tape ça fasse sauté son block et que des petit bosses court en dessous
-    // TODO : faire des trigger au temps
-    // TODO : regler le bug ou on passe à travers le sol
-    // TODO : faire pour que la clé ne soit pas solide
     for (Sprite *boss : m_bosses) {
         if (boss) {
             scene->removeSpriteFromScene(boss);
@@ -485,10 +560,9 @@ void level::updateMovingFloor() {
     for (int i = 0; i < m_movingFloors.size(); i++) {
         MovingFloor &mf = m_movingFloors[i];
 
-        // TODO : faire pour que le son de la brique fonctionne avec tous les sols
-        if (!soundBrickPlayed) {
+        if (!mf.soundPlayed) {
             m_soundBrick->play();
-            soundBrickPlayed = true;
+            mf.soundPlayed = true;
         }
 
         if (!mf.isMoving || !mf.floor) {
@@ -542,4 +616,26 @@ void level::updateMovingBosses() {
         }
     }
     m_movingBosses.removeIf([](const MovingBoss &mb) { return !mb.isMoving; });
+}
+
+//! Met les timers en pause
+void level::pauseTimers() {
+    for (QTimer *t : m_activeTimers) {
+        if (t && t->isActive()) {
+            // Stocker le temps restant avant de stopper
+            t->setProperty("remainingMs", t->remainingTime());
+            t->stop();
+        }
+    }
+}
+
+//! Reprend les timers
+void level::resumeTimers() {
+    for (QTimer *t : m_activeTimers) {
+        if (t && !t->isActive()) {
+            int remaining = t->property("remainingMs").toInt();
+            t->setInterval(remaining > 0 ? remaining : 0);
+            t->start();
+        }
+    }
 }
