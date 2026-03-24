@@ -68,6 +68,8 @@ private:
 
     GameMenu* m_pGameMenu;
 
+    bool cheatModEnabled = false;
+
     int levelActuel = 1;
     int secretLevel = 999;
     bool enabledToPassLevel = false;

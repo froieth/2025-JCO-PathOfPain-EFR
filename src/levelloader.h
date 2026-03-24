@@ -39,6 +39,9 @@ struct LevelData {
         int floorIndex;              // Index du morceau de sol à déplacer (0-14)
         QPointF floorTargetPos;      // Position cible
         double floorSpeed;           // Vitesse de déplacement
+        int platformIndex;              // Index du morceau de sol à déplacer (0-14)
+        QPointF platformTargetPos;      // Position cible
+        double platformSpeed;
         int delayMs = 0;
         int bossIndex = 0;
         bool bossFlipped = false;
@@ -46,6 +49,9 @@ struct LevelData {
         double  bossSpeed = 0.0;
         QString bossAnimationType;
         int bossAnimFrameDuration = 150;
+        QString soundPath;
+        int     soundDelayMs = 0;
+        float   soundVolume  = 1.0f;
     };
 
     QList<TriggerData> triggers;

@@ -50,7 +50,7 @@ Sprite* boss::getBoss(float scale) {
 
 
 void boss::changeBossAnimation(Sprite* pBoss, int frameDuration, BossAnimation animation) {
-
+    pBoss->stopAnimation();
     pBoss->clearAnimationFrames();
     switch (animation) {
         case DANCE:
@@ -73,7 +73,6 @@ void boss::changeBossAnimation(Sprite* pBoss, int frameDuration, BossAnimation a
     pBoss->startAnimation(frameDuration);
     actualBossAnimation = animation;
 }
-
 
 boss::BossAnimation boss::getActualBossAnimation() {
     return actualBossAnimation;

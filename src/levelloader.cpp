@@ -15,6 +15,10 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
         QString("levels/level_%1.txt").arg(levelNumber), // Relatif
         QString("../levels/level_%1.txt").arg(levelNumber), // Un dossier au-dessus
         QString("src/levels/level_%1.txt").arg(levelNumber), // Depuis src
+        QString(":/levels/secret/level_%1.txt").arg(levelNumber), // Ressources Qt
+        QString("levels/secret/level_%1.txt").arg(levelNumber), // Relatif
+        QString("../levels/secret/level_%1.txt").arg(levelNumber), // Un dossier au-dessus
+        QString("src/levels/secret/level_%1.txt").arg(levelNumber), // Depuis src
         QCoreApplication::applicationDirPath() + QString("/levels/level_%1.txt").arg(levelNumber)
     };
 
@@ -190,20 +194,31 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
                     trigger.floorTargetPos = QPointF(params[7].toDouble(), params[8].toDouble());
                     trigger.floorSpeed    = params[9].toDouble();
 
+                } else if (trigger.type == "DELAYED_MOVE_PLATFORME" && params.size() >= 10) {
+                    trigger.delayMs       = params[5].toInt();
+                    trigger.platformIndex    = params[6].toInt();
+                    trigger.platformTargetPos = QPointF(params[7].toDouble(), params[8].toDouble());
+                    trigger.platformSpeed    = params[9].toDouble();
+
                 } else if (trigger.type == "DELAYED_MOVE_BOSS" && params.size() >= 9) {
                     trigger.delayMs      = params[5].toInt();
                     trigger.bossIndex    = params[6].toInt();
                     trigger.bossTargetPos = QPointF(params[7].toDouble(), params[8].toDouble());
                     trigger.bossSpeed    = params[9].toDouble();
 
-                } else if (trigger.type == "DELAYED_CHANGE_BOSS_ANIM" && params.size() >= 5) {
-                    trigger.delayMs              = params[5].toInt();
-                    trigger.bossIndex            = params[6].toInt();
-                    trigger.bossAnimationType    = params[7].trimmed();
+                } else if (trigger.type == "DELAYED_CHANGE_BOSS_ANIM" && params.size() >= 8) {
+                    trigger.delayMs           = params[5].toInt();
+                    trigger.bossIndex         = params[6].toInt();
+                    trigger.bossAnimationType = params[7].trimmed();
+                    trigger.bossAnimFrameDuration = params.size() >= 9 ? params[8].toInt() : 150;
 
                 } else if (trigger.type == "DELAYED_FLIP_BOSS" && params.size() >= 7) {
                     trigger.delayMs   = params[5].toInt();
                     trigger.bossIndex = params[6].toInt();
+                } else if (trigger.type == "DELAYED_SOUND" && params.size() >= 7) {
+                    trigger.soundDelayMs = params[5].toInt();
+                    trigger.soundPath    = params[6].trimmed();
+                    trigger.soundVolume  = params.size() >= 8 ? params[7].toFloat() : 1.0f;
                 }
 
                 data.triggers.append(trigger);

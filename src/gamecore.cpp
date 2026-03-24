@@ -27,9 +27,7 @@
 
 // TODO : supprimer la progression du joueur
 // TODO : ajouter un menu de départ et lancer le timer quand l'utilisateur press pour commencer la partie
-// TODO : mettre musique pour le level du boss
-// TODO : faire un trigger pour ajouter des son
-// TODO : ajouter son f1 pour boss qui va vite
+// TODO : faire un cheat mode ou on ne peut pas mourir
 const int SCENE_WIDTH = 1400; // De base c'est 1280
 const int SCENE_HEIGHT = 860; // De base c'est 720
 const int PERSONNAGE_SPEED = 400;
@@ -51,6 +49,24 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
             m_stats->levelComplete(levelActuel);
             levelActuel++;
             resetLevel();
+        }
+    });
+
+    // Raccourcis secret pour activer le cheat mode
+    QShortcut* m_cheatModShortcut;
+    m_cheatModShortcut = new QShortcut(
+        QKeySequence("Ctrl+Shift+C"),
+        this
+    );
+
+    m_cheatModShortcut->setContext(Qt::ApplicationShortcut);
+    connect(m_cheatModShortcut, &QShortcut::activated, this, [this]() {
+        cheatModEnabled = !cheatModEnabled;
+        if (cheatModEnabled) {
+            displayInformation("Cheat mode active");
+        } else {
+            resetLevel();
+            displayInformation("Cheat mode desactive");
         }
     });
 
@@ -400,6 +416,8 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
 
     // mouvement des sols qui bouges
     pLevel->updateMovingFloor();
+    // mouvement des platformes qui bouges
+    pLevel->updateMovingPlatforms();
     // mouvement des bosses qui bouges
     pLevel->updateMovingBosses();
 
@@ -449,6 +467,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
             m_pPersonnage->hide();
             pLevel->animationEnd(m_pScene);
             m_etatPersonnage = WIN;
+            break;
         }
 
         // Détection de la clé de sortie
@@ -460,7 +479,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
             continue;
         }
 
-        if (deadThisTick) {
+        if (deadThisTick && !cheatModEnabled) {
             m_etatPersonnage = DEAD;
             break;
         }
@@ -521,7 +540,6 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
             m_soundDeath->play();
             m_deathSoundPlayed = true;
         }
-
         displayInformationAnimation("Appuyez sur \"espace\" pour recommencer");
         m_pPersonnage->hide();
         QPointF centerPersonnage(m_pPersonnage->x() + m_pPersonnage->width() / 2,

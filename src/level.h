@@ -42,6 +42,13 @@ public:
         bool soundPlayed = false;
     };
 
+    struct MovingPlatform {
+        Sprite* platform = nullptr;
+        QPointF targetPos;
+        double speed = 0.0;
+        bool isMoving = false;
+    };
+
     struct MovingBoss {
         Sprite *boss = nullptr;
         QPointF targetPos;
@@ -51,9 +58,10 @@ public:
     };
 
     QList<MovingBoss> m_movingBosses;
-
     QList<MovingFloor> m_movingFloors;
+    QList<MovingPlatform> m_movingPlatforms;
     void updateMovingFloor();
+    void updateMovingPlatforms();
     void updateMovingBosses();
     bool inversed = false;
     void pauseTimers();

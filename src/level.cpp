@@ -64,19 +64,21 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
     }
 
     // Affichage du level actuel
-    m_pLevelNumber = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Autre.png");
-    m_pLevelNumberAcutal = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Actuel.png");
-    // Calcule où l'affichage du level doit être affiché
-    for (int i = 0; i < nbreLevel; i++) {
-        QPointF level_number_pos(scene->width() / 2 + (i - (nbreLevel - 1) / 2.0) * 50, 200);
-        if (levelNum == i + 1) {
-            scene->addSpriteToScene(m_pLevelNumberAcutal);
-            m_pLevelNumberAcutal->setPos(level_number_pos);
-        } else {
-            Sprite *pLevelNumber = new Sprite(
-                GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Autre.png");
-            pLevelNumber->setPos(level_number_pos);
-            scene->addSpriteToScene(pLevelNumber);
+    if (levelNum != 999) {
+        m_pLevelNumber = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Autre.png");
+        m_pLevelNumberAcutal = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Actuel.png");
+        // Calcule où l'affichage du level doit être affiché
+        for (int i = 0; i < nbreLevel; i++) {
+            QPointF level_number_pos(scene->width() / 2 + (i - (nbreLevel - 1) / 2.0) * 50, 200);
+            if (levelNum == i + 1) {
+                scene->addSpriteToScene(m_pLevelNumberAcutal);
+                m_pLevelNumberAcutal->setPos(level_number_pos);
+            } else {
+                Sprite *pLevelNumber = new Sprite(
+                    GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Autre.png");
+                pLevelNumber->setPos(level_number_pos);
+                scene->addSpriteToScene(pLevelNumber);
+            }
         }
     }
 
@@ -251,6 +253,34 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                             mf.speed      = triggerData.floorSpeed;
                             mf.isMoving   = true;
                             m_movingFloors.append(mf);
+                        }
+                    });
+                    t->start();
+                },
+                true
+            ));
+
+        } else if (triggerData.type == "DELAYED_MOVE_PLATFORME") {
+            m_triggers.append(new Trigger(
+                triggerData.zone,
+                SPAWN_ENEMIES,
+                [this, triggerData]() {
+
+                    QTimer *t = new QTimer(this);
+                    t->setSingleShot(true);
+                    t->setInterval(triggerData.delayMs);
+                    m_activeTimers.append(t);
+                    connect(t, &QTimer::timeout, this, [this, triggerData, t]() {
+                        m_activeTimers.removeOne(t);
+                        t->deleteLater();
+                        if (m_cleared) return;
+                        if (triggerData.platformIndex >= 0 && triggerData.platformIndex < m_platforms.size()) {
+                            MovingPlatform mp;
+                            mp.platform      = m_platforms[triggerData.platformIndex];
+                            mp.targetPos  = triggerData.platformTargetPos;
+                            mp.speed      = triggerData.platformSpeed;
+                            mp.isMoving   = true;
+                            m_movingPlatforms.append(mp);
                         }
                     });
                     t->start();
@@ -466,7 +496,7 @@ void level::clear(GameScene *scene) {
     // Supprimer tous les piques
     deleteTraps(scene);
 
-    // Arrêter et supprimer tous les timers actifs
+    // Arrete et supprime tous les timers actifs
     for (QTimer *t : m_activeTimers) {
         if (t) {
             t->stop();
@@ -496,10 +526,13 @@ void level::clear(GameScene *scene) {
     // Nettoyer les anciens triggers
     m_triggers.clear();
 
-    // Nettoyer les sols qui bouge
+    // Nettoyer les sols qui bougent
     m_movingFloors.clear();
 
-    // Nettoyer les boss qui bouge
+    // Nettoyer les platformes qui bougent
+    m_movingPlatforms.clear();
+
+    // Nettoyer les boss qui bougent
     m_movingBosses.clear();
 
     // Supprimer la porte de fin
@@ -588,6 +621,38 @@ void level::updateMovingFloor() {
     for (int i = m_movingFloors.size() - 1; i >= 0; i--) {
         if (!m_movingFloors[i].isMoving) {
             m_movingFloors.removeAt(i);
+        }
+    }
+}
+
+//! Met à jour la plateforme en mouvement
+void level::updateMovingPlatforms() {
+    for (int i = 0; i < m_movingPlatforms.size(); i++) {
+        MovingPlatform &mp = m_movingPlatforms[i];
+
+        if (!mp.isMoving || !mp.platform) {
+            continue;
+        }
+
+        QPointF currentPos = mp.platform->pos();
+        QPointF direction = mp.targetPos - currentPos;
+        double distance = qSqrt(direction.x() * direction.x() + direction.y() * direction.y());
+
+        if (distance < mp.speed) {
+            mp.platform->setPos(mp.targetPos);
+            mp.isMoving = false;
+            qDebug() << "Platforme arrivé à destination:" << mp.targetPos;
+        } else {
+            direction.setX(direction.x() / distance * mp.speed);
+            direction.setY(direction.y() / distance * mp.speed);
+            mp.platform->setPos(currentPos + direction);
+        }
+    }
+
+    // Supprime les platformes qui ont fini de bouger
+    for (int i = m_movingPlatforms.size() - 1; i >= 0; i--) {
+        if (!m_movingPlatforms[i].isMoving) {
+            m_movingPlatforms.removeAt(i);
         }
     }
 }
