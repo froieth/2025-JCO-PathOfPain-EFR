@@ -1,3 +1,10 @@
+/**
+  \file
+  \brief    Déclaration de la class gamemenu.
+  \author   Ethan Froidevaux
+  \date     mars 2026
+*/
+
 #ifndef PATHOFPAIN_GAMEMENU_H
 #define PATHOFPAIN_GAMEMENU_H
 
@@ -10,6 +17,9 @@
 #include "resources.h"
 #include "statistiques.h"
 
+/**
+ * @brief Classe qui permet de gérer le menu.
+ */
 class GameMenu : public QObject {
     Q_OBJECT
 

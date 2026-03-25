@@ -1,3 +1,10 @@
+/**
+  \file
+  \brief    Définition de la classe gamemenu.
+  \author   Ethan Froidevaux
+  \date     mars 2026
+*/
+
 #include "gamemenu.h"
 #include <QBrush>
 #include <QPen>
@@ -6,6 +13,13 @@
 
 #include "statistiques.h"
 
+/**
+ * @brief Permet de gérer le menu du jeu
+ * @param scene Scene de base
+ * @param nbreLevel Nombre de level total
+ * @param m_stats Statistiques du joueur
+ * @param parent Classe parente de cette classe
+ */
 GameMenu::GameMenu(GameScene *scene, int nbreLevel, statistiques* m_stats, QObject *parent)
     : QObject(parent)
       , m_pScene(scene)
@@ -22,6 +36,9 @@ GameMenu::GameMenu(GameScene *scene, int nbreLevel, statistiques* m_stats, QObje
 GameMenu::~GameMenu() {
 }
 
+/**
+ * @brief Créer les éléments du menu
+ */
 void GameMenu::createMenuElements() {
     // Fond semi-transparent
     m_pBackground = new QGraphicsRectItem(0, 0, m_pScene->width() + 10, m_pScene->height() + 10);
@@ -30,7 +47,7 @@ void GameMenu::createMenuElements() {
     m_pBackground->setZValue(1000);
     m_pScene->addItem(m_pBackground);
 
-    // Titre principal du menu
+    // Titre du menu
     m_pTitle = new QGraphicsSimpleTextItem("PAUSE");
     QFont titleFont(PixelArmy, 60, QFont::Bold);
     m_pTitle->setFont(titleFont);
@@ -40,13 +57,13 @@ void GameMenu::createMenuElements() {
     m_pTitle->setPos(titleX, 50);
     m_pScene->addItem(m_pTitle);
 
-    // Dimensions des zones
+    // Dimensions des zones du menu
     const int SECTION_MARGIN = 50;
     const int SECTION_TOP = 150;
     const int LEFT_SECTION_WIDTH = 300;
     const int SPACE_BETWEEN = 30;
 
-    // === BOUTONS D'ACTION (gauche) ===
+    // Bouton d'action
     QStringList actionTypes = {"resume", "restart", "quit"};
     QStringList actionIconsWhite = {
         "pathOfPain/menu/resume-white.png",
@@ -62,6 +79,7 @@ void GameMenu::createMenuElements() {
     qreal actionStartY = SECTION_TOP + 50;
     qreal leftCenterX = SECTION_MARGIN + LEFT_SECTION_WIDTH / 2;
 
+    // Créer les bouttons d'action
     for (int i = 0; i < actionTypes.size(); i++) {
         MenuButton button;
         button.action = actionTypes[i];
@@ -94,7 +112,7 @@ void GameMenu::createMenuElements() {
             Qt::SmoothTransformation
         );
 
-        // Icône (image)
+        // Icône des buttons d'action
         button.icon = new QGraphicsPixmapItem();
         button.icon->setPixmap(button.iconWhite);  // Commencer avec blanc
 
@@ -110,13 +128,14 @@ void GameMenu::createMenuElements() {
         m_buttons.append(button);
     }
 
-    // === BOUTONS DE NIVEAUX (droite) ===
+    // Boutton des niveaux
     const int LEVELS_PER_ROW = 6;
     const int LEVEL_MARGIN = 20;
 
     qreal levelStartX = SECTION_MARGIN + LEFT_SECTION_WIDTH + SPACE_BETWEEN + LEVEL_MARGIN;
     qreal levelStartY = SECTION_TOP + 50;
 
+    // Créer les bouttons des niveaux
     for (int i = 0; i < nbreLVL; i++) {
         MenuButton button;
         button.action = QString::number(i + 1);
@@ -166,9 +185,13 @@ void GameMenu::createMenuElements() {
         m_buttons.append(button);
     }
 
+    // Met à jour le boutton séléctionner
     updateButtonSelection(0);
 }
 
+/**
+ * @brief Affiche le menu en jeu
+ */
 void GameMenu::show() {
     m_isVisible = true;
     m_selectedButtonIndex = 0;
@@ -183,6 +206,7 @@ void GameMenu::show() {
         }
     }
 
+    // Gère les bouttons qui sont activable ou non
     for (MenuButton &button: m_buttons) {
         if (!button.isEnabled) {
             button.background->setBrush(QBrush(BUTTON_BACKGROUND_COLOR_DISABLED));
@@ -206,16 +230,20 @@ void GameMenu::show() {
         }
     }
 
+    // Met à jour le boutton séléctionné
     updateButtonSelection(0);
 }
 
+/**
+ * @brief Cache le menu du jeu
+ */
 void GameMenu::hide() {
     m_isVisible = false;
 
+    // Cache les éléments du menu un par un
     if (m_pBackground) m_pBackground->hide();
     if (m_pTitle) m_pTitle->hide();
     if (m_buttons[m_selectedButtonIndex].icon) m_buttons[m_selectedButtonIndex].icon->setPixmap(m_buttons[m_selectedButtonIndex].iconWhite);
-
     for (const MenuButton &button: m_buttons) {
         button.background->hide();
         if (button.text) button.text->hide();
@@ -223,6 +251,10 @@ void GameMenu::hide() {
     }
 }
 
+/**
+ * @brief Met à jour le boutton séléctionné
+ * @param direction Direction dans laquelle on bouge (avec les touches clavier)
+ */
 void GameMenu::updateButtonSelection(int direction) {
     // Désélectionner l'ancien bouton
     if (m_selectedButtonIndex >= 0 && m_selectedButtonIndex < m_buttons.size()) {
@@ -271,6 +303,9 @@ void GameMenu::updateButtonSelection(int direction) {
     }
 }
 
+/**
+ * @brief Active le boutton séléctionné
+ */
 void GameMenu::activateSelectedButton() {
     if (m_selectedButtonIndex < 0 || m_selectedButtonIndex >= m_buttons.size()) {
         return;
@@ -278,6 +313,7 @@ void GameMenu::activateSelectedButton() {
 
     QString action = m_buttons[m_selectedButtonIndex].action;
 
+    // Emet le signal du boutton séléctionné
     if (action == "resume") {
         emit resumeGame();
     } else if (action == "restart") {
@@ -290,6 +326,9 @@ void GameMenu::activateSelectedButton() {
     }
 }
 
+/**
+ * @brief Ajoute le nouveau level aux levels accessible
+ */
 QString GameMenu::getNewLevel() {
     if (buttonChangeLevel) {
         buttonChangeLevel = false;
@@ -298,7 +337,10 @@ QString GameMenu::getNewLevel() {
     return "";
 }
 
-
+/**
+ * @brief Gère le clique de souris sur le menu
+ * @param mousePos Position de la souris
+ */
 void GameMenu::handleClick(QPointF mousePos) {
     if (!m_isVisible) return;
 
@@ -311,9 +353,14 @@ void GameMenu::handleClick(QPointF mousePos) {
     }
 }
 
+/**
+ * @brief Gère les déplacements au clavier des boutton séléctionné
+ * @param key Touche presser
+ */
 void GameMenu::handleKeyPress(int key) {
     if (!m_isVisible) return;
 
+    // Change le boutton séléctionné en fonction des touches pressé
     switch (key) {
         case Qt::Key_Up:
         case Qt::Key_W:

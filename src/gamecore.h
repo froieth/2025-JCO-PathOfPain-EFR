@@ -1,8 +1,10 @@
 /**
-  Déclaration de la classe gamecore.
-  @author   Ethan Froidevaux
-  @date     Décemebre 2025
- */
+  \file
+  \brief    Déclaration de la classe gamecore.
+  \author   Ethan Froidevaux
+  \date     mars 2026
+*/
+
 #ifndef GAMECORE_H
 #define GAMECORE_H
 
@@ -24,7 +26,9 @@
 class GameCanvas;
 class GameScene;
 
-//! \brief Classe qui gère la logique du jeu.
+/**
+ * @brief Classe qui gère la logique du jeu.
+ */
 class GameCore : public QObject
 {
     Q_OBJECT
@@ -68,6 +72,8 @@ private:
 
     GameMenu* m_pGameMenu;
 
+    bool cheatModEnabled = false;
+
     int levelActuel = 1;
     int secretLevel = 999;
     bool enabledToPassLevel = false;
@@ -92,6 +98,7 @@ private:
     bool m_isJumping = false;// Indique si le personnage est entrain de sauter
     EtatPersonnage m_etatPersonnage = START;
     level* pLevel = nullptr;
+    boss cBoss;
 
     QGraphicsItem* m_pDisplayedInformation = nullptr;
 
@@ -108,6 +115,7 @@ private:
     QGraphicsRectItem* m_pFadeRect = nullptr;
     QGraphicsOpacityEffect* m_pFadeEffect = nullptr;
     QPropertyAnimation* m_pFadeAnimation = nullptr;
+    bool bossAnimationChanged = false;
 
     // Police personnalisé
     int id = QFontDatabase::addApplicationFont(GameFramework::fontsPath() + "PixelArmy.ttf");
@@ -117,6 +125,9 @@ private:
 
     // Sons
     QMediaPlayer* m_musicBackground = nullptr;
+    QMediaPlayer* m_musicBackgroundBossFight = nullptr;
+    bool isBossFightMusicPlaying = false;
+    QMediaPlayer* m_musicBackgroundCredits = nullptr;
     QSoundEffect* m_soundDeath = nullptr;
     QSoundEffect* m_soundJump = nullptr;
     QSoundEffect* m_soundWin = nullptr;
@@ -131,6 +142,7 @@ private:
     bool m_isTransitioning = false;
 
 private slots:
+    void onPlayBossFightMusic();
     void onResumeGame();
     void onRestartLevel();
     void onQuitGame();

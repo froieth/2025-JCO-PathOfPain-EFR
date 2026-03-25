@@ -1,6 +1,6 @@
 /*! \mainpage PathOfPain
  *
- * \author 
+ * \author Ethan Froidevaux
  * \section intro_sec Introduction
  *
  * Ce projet est pour l'instant une architecture de base en vue de la création d'un jeu simple en 2D.

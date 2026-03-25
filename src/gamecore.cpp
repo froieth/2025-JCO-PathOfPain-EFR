@@ -1,11 +1,11 @@
 /**
-  Fichier qui contient toute la logique du jeu.
-  
-  @author   Ethan Froidevaux
-  @date     Décemebre 2025
- */
+  \file
+  \brief    Fichier qui contient toute la logique du jeu.
+  \author   Ethan Froidevaux
+  \date     mars 2026
+*/
+
 #include "gamecore.h"
-#include <QFontDatabase>
 #include <QPropertyAnimation>
 #include <cmath>
 #include <QApplication>
@@ -26,27 +26,27 @@
 #include "statistiques.h"
 #include "QShortcut"
 
-// TODO : supprimer la progression du joueur
-// TODO : ajouter un menu de départ et lancer le timer quand l'utilisateur press pour commencer la partie
-// TODO : ajouter une musique pour les crédits
-// TODO : enlever les boutons pour skip les levels
-const int SCENE_WIDTH = 1400; // De base c'est 1280
-const int SCENE_HEIGHT = 860; // De base c'est 720
+const int SCENE_WIDTH = 1400;
+const int SCENE_HEIGHT = 860;
 const int PERSONNAGE_SPEED = 400;
 
-//! Initialise le contrôleur de jeu.
-//! \param pGameCanvas  GameCanvas pour lequel cet objet travaille.
-//! \param pParent      Pointeur sur le parent (afin d'obtenir une destruction automatique de cet objet).
+/**
+ * @brief Initialise le contrôleur de jeu.
+ * @param pGameCanvas GameCanvas pour lequel cet objet travaille.
+ * @param pParent Pointeur sur le parent (afin d'obtenir une destruction automatique de cet objet).
+ */
 GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent) {
-    // Raccourcis secret pour passer au level suivant (Ctrl + Maj + P)
-    QShortcut* m_secretShortcut;
-    m_secretShortcut = new QShortcut(
+    // Raccourcis secret pour passer au niveau suivant (Ctrl + Maj + P)
+    QShortcut* m_skipLevelShortcut;
+    m_skipLevelShortcut = new QShortcut(
         QKeySequence("Ctrl+Shift+P"),
         this
     );
 
-    m_secretShortcut->setContext(Qt::ApplicationShortcut);
-    connect(m_secretShortcut, &QShortcut::activated, this, [this]() {
+    // Gère l'appuie des touches du raccourcus de skip level
+    m_skipLevelShortcut->setContext(Qt::ApplicationShortcut);
+    connect(m_skipLevelShortcut, &QShortcut::activated, this, [this]() {
+        // Fais passer le joueur au niveau suivant
         if (m_etatPersonnage != PAUSE && m_etatPersonnage != END) {
             m_stats->levelComplete(levelActuel);
             levelActuel++;
@@ -54,16 +54,36 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
         }
     });
 
-    // musique de fond en boucle
+    // Raccourcis secret pour activer le cheat mode (Ctrl + Maj + C)
+    QShortcut* m_cheatModShortcut;
+    m_cheatModShortcut = new QShortcut(
+        QKeySequence("Ctrl+Shift+C"),
+        this
+    );
+
+    // Gère l'appuie des touches du raccourcus du cheat mod
+    m_cheatModShortcut->setContext(Qt::ApplicationShortcut);
+    connect(m_cheatModShortcut, &QShortcut::activated, this, [this]() {
+        // Active ou désactive le cheat mod
+        cheatModEnabled = !cheatModEnabled;
+        if (cheatModEnabled) {
+            displayInformation("Cheat mode active");
+        } else {
+            resetLevel();
+            displayInformation("Cheat mode desactive");
+        }
+    });
+
+    // Musique de fond en boucle
     m_musicBackground = new QMediaPlayer(this);
     QAudioOutput *audioOutput = new QAudioOutput(this);
     m_musicBackground->setAudioOutput(audioOutput);
     audioOutput->setVolume(0.4);
-
     m_musicBackground->setSource(QUrl::fromLocalFile(
         GameFramework::soundsPath() + "pathOfPain/background.mp3"
     ));
 
+    // Ajoute la musique de fond et la lance
     connect(m_musicBackground, &QMediaPlayer::mediaStatusChanged,
             this, [=](QMediaPlayer::MediaStatus status) {
                 if (status == QMediaPlayer::EndOfMedia) {
@@ -71,32 +91,67 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
                     m_musicBackground->play();
                 }
             });
-
     m_musicBackground->play();
 
+    // Musique de fond pour le level des boss
+    m_musicBackgroundBossFight = new QMediaPlayer(this);
+    QAudioOutput *audioOutput2 = new QAudioOutput(this);
+    m_musicBackgroundBossFight->setAudioOutput(audioOutput2);
+    audioOutput2->setVolume(0.8);
+    m_musicBackgroundBossFight->setSource(QUrl::fromLocalFile(
+        GameFramework::soundsPath() + "pathOfPain/boss-fight.mp3"
+    ));
 
-    // son de mort
+    // Ajoute la musique de fond pour le level des boss
+    connect(m_musicBackgroundBossFight, &QMediaPlayer::mediaStatusChanged,
+            this, [=](QMediaPlayer::MediaStatus status) {
+                if (status == QMediaPlayer::EndOfMedia) {
+                    m_musicBackgroundBossFight->setPosition(0);
+                    m_musicBackgroundBossFight->play();
+                }
+            });
+
+
+    // Musique de fond en pour les crédits
+    m_musicBackgroundCredits = new QMediaPlayer(this);
+    QAudioOutput *audioOutput3 = new QAudioOutput(this);
+    m_musicBackgroundCredits->setAudioOutput(audioOutput3);
+    audioOutput3->setVolume(1);
+    m_musicBackgroundCredits->setSource(QUrl::fromLocalFile(
+        GameFramework::soundsPath() + "pathOfPain/credits.mp3"
+    ));
+
+    // Ajoute la musique de fond pour les crédits
+    connect(m_musicBackgroundCredits, &QMediaPlayer::mediaStatusChanged,
+            this, [=](QMediaPlayer::MediaStatus status) {
+                if (status == QMediaPlayer::EndOfMedia) {
+                    m_musicBackgroundCredits->setPosition(0);
+                    m_musicBackgroundCredits->play();
+                }
+            });
+
+    // Gère le son de mort
     m_soundDeath = new QSoundEffect(this);
     m_soundDeath->setSource(QUrl::fromLocalFile(
         GameFramework::soundsPath() + "pathOfPain/death.wav"
     ));
     m_soundDeath->setVolume(0.8f);
 
-    // son de saut
+    // Gère le son de saut
     m_soundJump = new QSoundEffect(this);
     m_soundJump->setSource(QUrl::fromLocalFile(
         GameFramework::soundsPath() + "pathOfPain/jump.wav"
     ));
     m_soundJump->setVolume(0.8f);
 
-    // son quand on arrive au finishpoint
+    // Gère le son de quand on arrive au finishpoint
     m_soundWin = new QSoundEffect(this);
     m_soundWin->setSource(QUrl::fromLocalFile(
         GameFramework::soundsPath() + "pathOfPain/win.wav"
     ));
     m_soundWin->setVolume(3);
 
-    // Animation static
+    // Animation statique de droite du personnage
     m_animIdleRight = {
         "pathOfPain/static/static_1.png",
         "pathOfPain/static/static_2.png",
@@ -105,6 +160,7 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
         "pathOfPain/static/static_1.png",
     };
 
+    // Animation statique de gauche du personnage
     m_animIdleLeft = {
         "pathOfPain/static/static_left_1.png",
         "pathOfPain/static/static_left_2.png",
@@ -113,7 +169,7 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
         "pathOfPain/static/static_left_1.png"
     };
 
-    // Animation droite
+    // Animation de marche de droite du personnage
     m_animRight = {
         "pathOfPain/running/Perso_running_1.png",
         "pathOfPain/running/Perso_running_2.png",
@@ -125,7 +181,7 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
         "pathOfPain/running/Perso_running_8.png"
     };
 
-    // Animation gauche
+    // Animation de marche de gauche du personnage
     m_animLeft = {
         "pathOfPain/running/Perso_running_left_1.png",
         "pathOfPain/running/Perso_running_left_2.png",
@@ -144,7 +200,7 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     m_pScene = pGameCanvas->createScene(0, 0, SCENE_WIDTH, SCENE_HEIGHT);
     pGameCanvas->setCurrentScene(m_pScene);
 
-    // Sprite du personnage
+    // Créer le sprite du personnage
     Sprite *pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
     pPersonnage->setScale(1.3);
     m_pScene->addSpriteToScene(pPersonnage);
@@ -156,52 +212,67 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     // Créer le menu
     m_pGameMenu = new GameMenu(m_pScene, getNbreLevel(), m_stats, this);
 
-    // Rectangle de fade (invisible au début)
+    // Créer le level
+    pLevel = new level();
+
+    // Rectangle de fade pour l'animation entre les niveaux
     m_pFadeRect = m_pScene->addRect(0, 0, SCENE_WIDTH + 100, SCENE_HEIGHT + 100, QPen(Qt::NoPen), QBrush(Qt::black));
     m_pFadeEffect = new QGraphicsOpacityEffect(this);
     m_pFadeRect->setGraphicsEffect(m_pFadeEffect);
     m_pFadeEffect->setOpacity(0);
     m_pFadeRect->setZValue(9999);
 
-    // Connecter les signaux du menu
+    // Connecter les signaux
+    connect(pLevel, &level::playBossFightMusic, this, &GameCore::onPlayBossFightMusic);
     connect(m_pGameMenu, &GameMenu::resumeGame, this, &GameCore::onResumeGame);
     connect(m_pGameMenu, &GameMenu::restartLevel, this, &GameCore::onRestartLevel);
     connect(m_pGameMenu, &GameMenu::quitGame, this, &GameCore::onQuitGame);
     connect(m_pGameMenu, &GameMenu::changeLevel, this, &GameCore::onChangeLevel);
 
-    pLevel = new level();
-
     // Démarre le tick pour que les animations qui en dépendent fonctionnent correctement.
     m_pGameCanvas->startTick();
     resetLevel(); // Corrige le bug des trigger qui ne fonctionne pas dès qu'on lance
+
+    // Lance le chronomètre pour
     m_stats->startTimer();
 }
 
-//! Destructeur de GameCore : efface les scènes
+/**
+ * @brief Destructeur de GameCore : efface les scènes
+ */
 GameCore::~GameCore() {
     delete m_pScene;
     m_pScene = nullptr;
 }
 
-//! Traite la pression d'une touche.
-//! \param key Numéro de la touche (voir les constantes Qt)
+/**
+ * @brief Traite la pression d'une touche.
+ * @param key Numéro de la touche
+ */
 void GameCore::keyPressed(int key) {
     emit notifyKeyPressed(key);
     // Gérer les crédits
     if (m_etatPersonnage == END) {
         if (key == Qt::Key_Space) {
+            // Recommence le jeu au niveau
             m_stats->reset();
             levelActuel = 0;
             fadeToNextLevel();
+            m_musicBackground->play();
+            m_musicBackgroundCredits->stop();
             return;
         }
 
         if (key == Qt::Key_Y) {
+            // Entre dans le level secret
             levelActuel = secretLevel - 1;
             fadeToNextLevel();
+            m_musicBackground->play();
+            m_musicBackgroundCredits->stop();
             return;
         }
 
+    // Gère le menu pause
     } else if (key == Qt::Key_Escape) {
         if (m_etatPersonnage == PAUSE) {
             onResumeGame();
@@ -209,16 +280,19 @@ void GameCore::keyPressed(int key) {
         }
             m_etatPersonnage = PAUSE;
             m_pGameMenu->show();
+            pLevel->pauseTimers();
             return;
 
     }
-    // Si le jeu est en pause, transmettre les touches au menu
+    // Transmet les touches au menu quand le jeu est en pause
     else if (m_etatPersonnage == PAUSE) {
         m_pGameMenu->handleKeyPress(key);
         return;
     } else {
 
+        // Gère les mouvements
         switch (key) {
+            // Mouvement à gauche
             case Qt::Key_A:
             case Qt::Key_Left:
                 if (!pLevel->inversed) {
@@ -227,6 +301,8 @@ void GameCore::keyPressed(int key) {
                     m_personnageDirection = 1;
                 }
                 break;
+
+            // Mouvement à droite
             case Qt::Key_D:
             case Qt::Key_Right:
                 if (!pLevel->inversed) {
@@ -235,9 +311,10 @@ void GameCore::keyPressed(int key) {
                     m_personnageDirection = -1;
                 }
                 break;
+
+            // Saut
             case Qt::Key_W:
             case Qt::Key_Up:
-                // Si bug quand on saute → augmenté m_velocityY ici
                 if (!m_isJumping && m_velocityY < 100) {
                     m_soundJump->play();
                     m_velocityY = -JUMP_FORCE;
@@ -248,16 +325,20 @@ void GameCore::keyPressed(int key) {
     }
 }
 
-//! Traite le relâchement d'une touche.
-//! \param key Numéro de la touche (voir les constantes Qt)
+/**
+ * @brief Traite le relâchement d'une touche.
+ * @param key Numéro de la touche
+ */
 void GameCore::keyReleased(int key) {
     if (m_etatPersonnage != END) {
         emit notifyKeyReleased(key);
+        // Remet le mouvement à zero quand la touche de mouvement est relaché
         if (key == Qt::Key_Left && m_personnageDirection == -1 || key == Qt::Key_A && m_personnageDirection == -1) {
             m_personnageDirection = 0;
         } else if (key == Qt::Key_Right && m_personnageDirection == 1 || key == Qt::Key_D && m_personnageDirection == 1) {
             m_personnageDirection = 0;
         } else if (key == Qt::Key_Space) {
+            // Réinitialise le level si le joueur est mort
             if (m_etatPersonnage == DEAD) {
                 m_stats->nbreMort++;
                 resetLevel();
@@ -266,13 +347,14 @@ void GameCore::keyReleased(int key) {
     }
 }
 
-
-//! Cadence.
-//! \param elapsedTimeInMilliseconds  Temps écoulé depuis le dernier appel.
+/**
+ * Cadence.
+ * @param elapsedTimeInMilliseconds Temps écoulé depuis le dernier appel.
+ */
 void GameCore::tick(long long elapsedTimeInMilliseconds) {
+    // Fais une animation de shake
     if (m_screenShake) {
         int intensity = 6;
-
         int dx = (rand() % (intensity * 2)) - intensity;
         int dy = (rand() % (intensity * 2)) - intensity;
 
@@ -288,8 +370,10 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
     }
 
+    // Vérifie si tous les levels ont été fini excepté le level secret
     if (levelActuel > getNbreLevel() && levelActuel != secretLevel) {
         if (m_etatPersonnage != END) {
+            // Arrete le chronomètre pour les statistique
             m_stats->stopTimer();
             m_etatPersonnage = END;
             showEndCredits();
@@ -297,23 +381,32 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         return;
     }
 
+    // Sort de tick si on est dans les crédits
     if (m_etatPersonnage == END) {
-        return;  // Ne rien faire si on est dans les crédits
+        return;
     }
 
-    // Si le jeu est en pause on sort directement du tick
+    // Sort de tick si le jeu est en pause
     if (m_etatPersonnage == PAUSE) {
         return;
     }
 
-    // Si le personnage est mort on sort directement du tick
+    // Sort de tick si le personnage est mort
+    QList<Sprite *> m_bosses = pLevel->getBosses();
     if (m_etatPersonnage == DEAD) {
+        if (!bossAnimationChanged) {
+            // Fais faire l'animation de dance au boss si ils sont dans le meme niveau
+            for (int i = 0; i < m_bosses.size(); i++) {
+                cBoss.changeBossAnimation(m_bosses[i], 150, boss::BossAnimation::DANCE);
+            }
+            bossAnimationChanged = true;
+        }
         return;
     }
 
     double dt = elapsedTimeInMilliseconds / 1000.0;
 
-    //  mouvement horizontale
+    // Mouvement horizontale du personnage
     double personnageMovement =
             m_personnageDirection * PERSONNAGE_SPEED * dt;
     m_pPersonnage->setX(m_pPersonnage->x() + personnageMovement);
@@ -348,16 +441,20 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         m_lastDirection = 0;
     }
 
-    // mouvement des sols qui bouges
-    pLevel->updateMovingFloors();
+    // Mouvement des sols qui bougent
+    pLevel->updateMovingFloor();
+    // Mouvement des platformes qui bougent
+    pLevel->updateMovingPlatforms();
+    // Mouvement des bosses qui bougent
+    pLevel->updateMovingBosses();
 
-    // Collision avec les surface
+    // Collision avec les surfaces
     QList<QGraphicsItem *> collisions = m_pPersonnage->collidingItems();
 
     bool onSurface = false;
     bool deadThisTick = false;
 
-
+    // Vérifie les collisions
     double oldY = m_pPersonnage->y();
     for (QGraphicsItem *item: collisions) {
         if (!item) continue;
@@ -374,61 +471,77 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
             }
         }
 
+        // Détection des boss
+        for (Sprite *pBoss: m_bosses) {
+            if (item == pBoss) {
+                deadThisTick = true;
+                break;
+            }
+        }
+
         // Détection du finish point
         Sprite *pFinishDoor = pLevel->getFinishDoor();
         if (pFinishDoor) {
+            // Envoie le signal pour passer au niveau suivant
             pFinishDoor->setEmitSignalEndOfAnimationEnabled(true);
             connect(pFinishDoor, &Sprite::animationFinished,
                     this, &GameCore::fadeToNextLevel,
                     Qt::UniqueConnection);
         }
 
+        // Vérifie si le joueur peut passer au niveau suivant
         if (item == pFinishDoor && m_etatPersonnage != WIN && enabledToPassLevel) {
+            // Lance le son du passage de niveau et les animations
             m_soundWin->play();
             startScreenShake(200);
             m_pPersonnage->hide();
             pLevel->animationEnd(m_pScene);
             m_etatPersonnage = WIN;
+            break;
         }
 
         // Détection de la clé de sortie
         Sprite *pFinishKey = pLevel->getFinishKey();
         if (item == pFinishKey) {
+            // Cache la clé de sortie
             pFinishKey->hide();
+            pFinishKey->setEnabled(false);
             enabledToPassLevel = true;
+            continue;
         }
 
-        if (deadThisTick) {
+        // Change l'état du personnage pour mort
+        if (deadThisTick && !cheatModEnabled) {
             m_etatPersonnage = DEAD;
             break;
         }
 
-        // Collisions
-        // Gauche
+        // Collisions gauche
         if (perso.left() <= obj.right() && perso.right() > obj.right() && perso.bottom() > obj.top() + 5 && perso.top() < obj.bottom() - 5) {
             m_pPersonnage->setX(obj.right());
         }
-        // Droite
+        // Collisions droite
         else if (perso.right() >= obj.left() && perso.left() < obj.left() && perso.bottom() > obj.top() + 5 && perso.top() < obj.bottom() - 5) {
             m_pPersonnage->setX(obj.left() - perso.width());
         }
-        // Dessus
-        if (m_velocityY > 0 && oldY + perso.height() <= obj.top() + 13 && perso.bottom() >= obj.top() && perso.left() < obj.right() - 5 && perso.right() > obj.left() + 5) {
+        // Collisions de dessus
+        if (m_velocityY > 0 && oldY + perso.height() <= obj.top() + 25 && perso.bottom() >= obj.top() && perso.left() < obj.right() - 5 && perso.right() > obj.left() + 5) {
             m_pPersonnage->setY(obj.top() - perso.height());
             m_velocityY = 0;
             m_isJumping = false;
             onSurface = true;
         }
-        // Dessous
+        // Collisions de dessous
         else if (perso.top() <= obj.bottom() && perso.top() >= obj.bottom() - 20 && m_velocityY < 0) {
             m_pPersonnage->setY(obj.bottom());
             m_velocityY = 0;
         }
     }
 
-    // Détection sol de la scène
+    // Détection du sol de la scène
     if (m_pPersonnage->bottom() > SCENE_HEIGHT) {
-        if (m_stats->nbreMort == 0) {
+        if (levelActuel == 1 && m_stats->nbreMort == 0) {
+            // Gère le problème de quand on lance le jeu le personnage peut passer à travers le sol
             resetLevel();
         } else {
             m_etatPersonnage = DEAD;
@@ -445,7 +558,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
     }
 
-    // sol de la scene
+    // Sol de la scene
     double groundY = m_pScene->height() - m_pPersonnage->height();
     if (!onSurface && m_pPersonnage->y() > groundY) {
         m_pPersonnage->setY(groundY);
@@ -453,14 +566,18 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         m_isJumping = false;
     }
 
-    // état du jeu à la mort du personnage
+    // Etat du jeu à la mort du personnage
     if (m_etatPersonnage == DEAD) {
+        // Lance le son de mort
         if (!m_deathSoundPlayed) {
             m_soundDeath->play();
             m_deathSoundPlayed = true;
         }
 
+        // Affiche les informations nécessaire pour réinitialiser le niveau
         displayInformationAnimation("Appuyez sur \"espace\" pour recommencer");
+
+        // Cache le personnage et lance l'animation de mort
         m_pPersonnage->hide();
         QPointF centerPersonnage(m_pPersonnage->x() + m_pPersonnage->width() / 2,
                                  m_pPersonnage->y() + m_pPersonnage->height() / 2);
@@ -469,13 +586,19 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
     }
 }
 
-
-//! La souris a été déplacée.
+/**
+ * @brief Gère les déplacements de la souris.
+ * @param newMousePosition Nouvelle position de la souris
+ */
 void GameCore::mouseMoved(QPointF newMousePosition) {
     emit notifyMouseMoved(newMousePosition);
 }
 
-//! Traite l'appui sur un bouton de la souris.
+/**
+ * @brief Traite l'appui sur un bouton de la souris.
+ * @param mousePosition Position de la souris
+ * @param buttons Bouton pressé de la souris
+ */
 void GameCore::mouseButtonPressed(QPointF mousePosition, Qt::MouseButtons buttons) {
     emit notifyMouseButtonPressed(mousePosition, buttons);
 
@@ -485,14 +608,21 @@ void GameCore::mouseButtonPressed(QPointF mousePosition, Qt::MouseButtons button
     }
 }
 
-//! Traite le relâchement d'un bouton de la souris.
+/**
+ * @brief Traite le relâchement d'un bouton de la souris.
+ * @param mousePosition Position de la souris
+ * @param buttons Bouton relaché de la souris
+ */
 void GameCore::mouseButtonReleased(QPointF mousePosition, Qt::MouseButtons buttons) {
     emit notifyMouseButtonReleased(mousePosition, buttons);
 }
 
-//! Permet de changer l'animation d'un sprite choisi
-//! @param s Le sprite auquel on veut affecter l'animation
-//! @param frames La liste des frames de l'animation
+/**
+ * @brief Permet de changer l'animation d'un sprite choisi
+ * @param s Sprite auquel on veut affecter l'animation
+ * @param frames Liste des frames de l'animation
+ * @param frameDuration Durée des frames de l'animation
+ */
 void GameCore::playAnimation(Sprite *s, const QStringList &frames, int frameDuration) {
     s->clearAnimationFrames();
     for (const QString &frame: frames)
@@ -500,7 +630,9 @@ void GameCore::playAnimation(Sprite *s, const QStringList &frames, int frameDura
     s->startAnimation(frameDuration);
 }
 
-//! Permet de réinitialisé le level actif
+/**
+ * @brief Réinitialise le level actif
+ */
 void GameCore::resetLevel() {
     // Nettoie les crédits si ils existent
     if (m_pEndCredits) {
@@ -519,6 +651,7 @@ void GameCore::resetLevel() {
     clearInformation();
     enabledToPassLevel = false;
     m_deathSoundPlayed = false;
+    bossAnimationChanged = false;
 
 
     // Réinitialiser les variables physiques
@@ -528,12 +661,18 @@ void GameCore::resetLevel() {
     m_lastDirection = 0;
     m_etatPersonnage = RUNNING;
 
+    // Réinitialise la musique de fond du level des boss
+    if (isBossFightMusicPlaying) {
+        m_musicBackgroundBossFight->stop();
+        m_musicBackground->play();
+        isBossFightMusicPlaying = false;
+    }
+
     // Recréer le personnage
     if (m_pPersonnage) {
         m_pScene->removeSpriteFromScene(m_pPersonnage);
         delete m_pPersonnage;
     }
-
     m_pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
     m_pPersonnage->setScale(1.3);
     m_pScene->addSpriteToScene(m_pPersonnage);
@@ -544,10 +683,12 @@ void GameCore::resetLevel() {
     }
 }
 
-
-//! Affiche une explosion à la position donnée.
-//! \param pos Position de l'explosion.
+/**
+ * @brief Affiche une explosion à la position donnée.
+ * @param pos Position de l'explosion.
+ */
 void GameCore::createExplosion(QPointF pos) {
+    // Créer le sprite de l'explosion
     Sprite *pExplosion = new Sprite();
     for (int imageNumber = 1; imageNumber <= 7; imageNumber++) {
         pExplosion->addAnimationFrame(GameFramework::imagesPath() +
@@ -556,21 +697,21 @@ void GameCore::createExplosion(QPointF pos) {
     pExplosion->setAnimationSpeed(50);
     pExplosion->setOffset(-pExplosion->width() / 2, -pExplosion->height() / 2);
     pExplosion->setPos(pos);
-    // Faire en sorte qu'à la fin de l'animation, le sprite est automatiquement détruit.
+    // Fait en sorte qu'à la fin de l'animation, le sprite est automatiquement détruit.
     pExplosion->setEmitSignalEndOfAnimationEnabled(true);
     connect(pExplosion, &Sprite::animationFinished, pExplosion, &Sprite::deleteLater);
-    // Démarrage de l'animation
+    // Démarre l'animation
     m_pScene->addSpriteToScene(pExplosion);
     pExplosion->startAnimation();
 }
 
-
-//! Affiche le message d'information donné au centre de l'espace de jeu.
-//! Si un message est déjà affiché, il est remplacé par ce nouveau message.
-//! \param rMessage Message à afficher.
+/**
+ * @brief Affiche le message d'information donné au centre de l'espace de jeu.
+ * @param rMessage Message à afficher.
+ */
 void GameCore::displayInformation(const QString &rMessage) {
+    // Si un message est déjà affiché, il est remplacé par ce nouveau message.
     clearInformation();
-
 
     // Affichage du message en gras
     QGraphicsSimpleTextItem *pText = m_pScene->createText(QPointF(0, 0),
@@ -581,12 +722,17 @@ void GameCore::displayInformation(const QString &rMessage) {
     QFont font(PixelArmy, 40);
     pText->setFont(font);
 
-    // Centrage du texte
+    // Centre le texte
     pText->setPos((m_pScene->width() - pText->boundingRect().width()) / 2, 75);
     m_pDisplayedInformation = pText;
 }
 
+/**
+ * @brief Affiche le message d'information donné au centre de l'espace de jeu avec une animation.
+ * @param fullText Texte à afficher.
+ */
 void GameCore::displayInformationAnimation(const QString &fullText) {
+    // Si un message est déjà affiché, il est remplacé par ce nouveau message.
     clearInformation();
 
     m_currentAnimatedText.clear();
@@ -603,7 +749,6 @@ void GameCore::displayInformationAnimation(const QString &fullText) {
     // Charger la police si besoin
     QFont font(PixelArmy, 40);
     pText->setFont(font);
-
 
     // Timer pour écrire progressivement
     QTimer *timer = new QTimer(this);
@@ -626,10 +771,12 @@ void GameCore::displayInformationAnimation(const QString &fullText) {
         }
     });
 
-    timer->start(40); // vitesse d’écriture (ms)
+    timer->start(40);
 }
 
-//! Efface le message d'information.
+/**
+ * @brief Efface le message d'information.
+ */
 void GameCore::clearInformation() {
     if (m_pDisplayedInformation != nullptr) {
         delete m_pDisplayedInformation;
@@ -637,14 +784,19 @@ void GameCore::clearInformation() {
     }
 }
 
-//! Fais trembler l'écran
-//! @param durationMs La durée du tremblement
+/**
+ * Fais trembler l'écran
+ * @param durationMs Durée du tremblement
+ */
 void GameCore::startScreenShake(int durationMs) {
     m_screenShake = true;
     m_shakeTime = durationMs;
     m_windowOrigin = m_pGameCanvas->gameView()->pos();;
 }
 
+/**
+ * @brief Créer une animation de fondue entre deux level
+ */
 void GameCore::fadeToNextLevel() {
     if (!m_pFadeAnimation) {
         m_pFadeAnimation = new QPropertyAnimation(m_pFadeEffect, "opacity", this);
@@ -666,24 +818,33 @@ void GameCore::fadeToNextLevel() {
     m_pFadeAnimation->start();
 }
 
-//! Reprend le jeu
+/**
+ * @brief Reprend le jeu après que le jeu ait été en pause.
+ */
 void GameCore::onResumeGame() {
     m_etatPersonnage = RUNNING;
     m_pGameMenu->hide();
+    pLevel->resumeTimers();
 }
 
-//! Recommence le niveau
+/**
+ * @brief Recommence le niveau
+ */
 void GameCore::onRestartLevel() {
     m_pGameMenu->hide();
     resetLevel();
 }
 
-//! Quitte le jeu
+/**
+ * @brief Quitte le jeu
+ */
 void GameCore::onQuitGame() {
     QApplication::quit();
 }
 
-//! Change le niveau
+/**
+ * @brief Change le niveau
+ */
 void GameCore::onChangeLevel() {
     QString newLevel = m_pGameMenu->getNewLevel();
 
@@ -694,15 +855,17 @@ void GameCore::onChangeLevel() {
     }
 }
 
-
-//! Calcule le nombre de level à partir des fichiers compris dans le dossier levels
-//! @return le nombre de level
+/**
+ * @brief Calcule le nombre de level à partir des fichiers compris dans le dossier levels
+ * @return le nombre de level
+ */
 int GameCore::getNbreLevel() {
     // Calcule le nombre de level
     QDir dir("../levels");
     if (!dir.exists()) {
         qDebug() << "Dossier levels introuvable:" << dir.absolutePath();
     }
+
     // Prend uniquement en compte les fichiers nommé level_XX.txt
     QStringList filters;
     filters << "level_*.txt";
@@ -710,8 +873,15 @@ int GameCore::getNbreLevel() {
     return list.size();
 }
 
+/**
+ * @brief Créer les crédis de fin
+ */
 void GameCore::showEndCredits() {
-    // Fond noir
+    m_musicBackground->stop();
+    m_musicBackgroundBossFight->stop();
+    m_musicBackgroundCredits->play();
+
+    // Créer le fond noir
     QGraphicsRectItem* pBackdrop = m_pScene->addRect(
         0, 0, SCENE_WIDTH + 100, SCENE_HEIGHT + 100,
         QPen(Qt::NoPen),
@@ -803,5 +973,15 @@ void GameCore::showEndCredits() {
     pScrollAnimation->setEndValue(QPointF(pCredits->x(), -pCredits->boundingRect().height() + 500)); // Changer la valeur pour s'arreter au bon endroit
     pScrollAnimation->setEasingCurve(QEasingCurve::Linear);
 
+    // Démarre le défilement
     pScrollAnimation->start(QAbstractAnimation::DeleteWhenStopped);
+}
+
+/**
+ * @brief Lance la musique de fond du level des boss
+ */
+void GameCore::onPlayBossFightMusic() {
+    m_musicBackground->stop();
+    m_musicBackgroundBossFight->play();
+    isBossFightMusicPlaying = true;
 }

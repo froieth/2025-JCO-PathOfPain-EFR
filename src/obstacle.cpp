@@ -1,17 +1,21 @@
 /**
-  Dénfinition de la classe obstacle.
-  @author   Ethan Froidevaux
-  @date     Décemebre 2025
- */
+  \file
+  \brief    Dénfinition de la classe obstacle.
+  \author   Ethan Froidevaux
+  \date     mars 2026
+*/
 
 #include "obstacle.h"
 #include "sprite.h"
 #include "GameScene.h"
 #include "resources.h"
 
-//! @return un pique animé
+/**
+ * @brief Permet d'obtenir un pique
+ * @return le sprite d'un pique
+ */
 Sprite *obstacle::getPique() {
-    // Initialisation d'un pique
+    // Créer un pique
     Sprite *pPique = new Sprite(GameFramework::imagesPath() + "pathOfPain/trap/pique/pique_1.png");
     for (int imageNumber = 2; imageNumber <= 8; imageNumber++) {
         pPique->addAnimationFrame(GameFramework::imagesPath() +
@@ -22,9 +26,12 @@ Sprite *obstacle::getPique() {
     return pPique;
 }
 
-//! @return une flamme
+/**
+ * @brief Permet d'obtenir une flamme
+ * @return le sprite d'une flamme
+ */
 Sprite *obstacle::getFlamme() {
-    // Animation d'une flamme
+    // Créer une flamme
     Sprite *pFlamme = new Sprite(GameFramework::imagesPath() + "pathOfPain/trap/flamme/flamme_1.png");
     for (int imageNumber = 2; imageNumber <= 9; imageNumber++) {
         pFlamme->addAnimationFrame(GameFramework::imagesPath() +
@@ -35,9 +42,12 @@ Sprite *obstacle::getFlamme() {
     return pFlamme;
 }
 
-//! @return un éclaire
+/**
+ * @brief Permet d'obtenir un laser
+ * @return le sprite d'un laser
+ */
 Sprite *obstacle::getLaser() {
-    // Animation d'un éclaire
+    // Créer un laser
     Sprite *pLaser = new Sprite(GameFramework::imagesPath() + "");
     for (int imageNumber = 1; imageNumber <= 8; imageNumber++) {
         pLaser->addAnimationFrame(GameFramework::imagesPath() +
@@ -47,9 +57,12 @@ Sprite *obstacle::getLaser() {
     return pLaser;
 }
 
-//! @return un éclaire qui ne s'arrète pas
+/**
+ * @brief Permet d'obtenir un laser qui ne s'arrete pas
+ * @return le sprite d'un laser
+ */
 Sprite *obstacle::getLaserNonStop() {
-    // Animation d'un éclaire
+    // Créer un laser
     Sprite *pLaser = new Sprite(GameFramework::imagesPath() + "pathOfPain/trap/laser/nonStop/laser_1");
     for (int imageNumber = 2; imageNumber <= 4; imageNumber++) {
         pLaser->addAnimationFrame(GameFramework::imagesPath() +
