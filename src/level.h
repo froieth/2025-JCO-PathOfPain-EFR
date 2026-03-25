@@ -1,9 +1,9 @@
 /**
-  Déclaration de la classe sprite.
-  @author   Ethan Froidevaux
-  @date     Décemebre 2025
- */
-
+  \file
+  \brief    Déclaration de la classe level.
+  \author   Ethan Froidevaux
+  \date     mars 2026
+*/
 
 #ifndef PATHOFPAIN_LEVEL_H
 #define PATHOFPAIN_LEVEL_H
@@ -17,6 +17,9 @@
 #include "FinishPoint.h"
 #include "trigger.h"
 
+/**
+ * @brief Classe qui permet de créer les niveaux
+ */
 class level : public QObject{
     Q_OBJECT
 public:
@@ -86,6 +89,10 @@ private:
     Sprite* m_pLevelNumber = nullptr;
     Sprite* m_pLevelNumberAcutal = nullptr;
     bool m_cleared = false;
+    const int EPAISSEUR_MUR = 100;
+    const int EPAISSEUR_SOL = 320;
+    const int HAUTEUR_LVL_1 = 459;
+    const Qt::GlobalColor COULEUR_MUR = Qt::white;
 };
 
 #endif // PATHOFPAIN_LEVEL_H

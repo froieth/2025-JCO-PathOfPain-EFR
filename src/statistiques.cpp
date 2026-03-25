@@ -1,10 +1,18 @@
+/**
+  \file
+  \brief    Définition de la classe statistiques.
+  \author   Ethan Froidevaux
+  \date     mars 2026
+*/
+
 #include <fstream>
 #include <filesystem>
-
 #include "statistiques.h"
 
-//! Initialise les statistiques
-//! @param nbreLVL Le nombre de level total
+/**
+ * @brief Initialise les statistiques
+ * @param nbreLVL Le nombre de level total
+ */
 statistiques::statistiques(int nbreLVL) {
     std::ifstream fileIn("../levels/progressionLevel.txt");
 
@@ -40,14 +48,17 @@ statistiques::statistiques(int nbreLVL) {
     fileOut.close();
 }
 
-
-//! Démarre le chronomètre
+/**
+ * @brief Démarre le chronomètre
+ */
 void statistiques::startTimer() {
     debut = std::chrono::steady_clock::now();
     timerEnCours = true;
 }
 
-//! Arrete le chronomètre
+/**
+ * @brief Arrete le chronomètre
+ */
 void statistiques::stopTimer() {
     if (timerEnCours) {
         fin = std::chrono::steady_clock::now();
@@ -55,17 +66,25 @@ void statistiques::stopTimer() {
     }
 }
 
-//! Calcule le temps du chronomètre
-//! @return le temps du chronomètre
+/**
+ * @brief Calcule le temps du chronomètre
+ * @return le temps calculé par le chronomètre
+ */
 int statistiques::getTotalSeconds() const {
     return std::chrono::duration_cast<std::chrono::seconds>(fin - debut).count();
 }
 
+/**
+ * Permet d'obtenir le temps sous format : H M S
+ * @param seconds Total de seconds calculé par le chronomètre
+ * @return le temps sous format : H M S
+ */
 QList<int> statistiques::getTotalTime(int seconds) {
     QList<int> totalTime = {0, 0, seconds};
 
     bool finished = false;
 
+    // Change le format du temps
     do {
         if (totalTime[2] >= 60) {
             totalTime[1] += 1;
@@ -81,16 +100,17 @@ QList<int> statistiques::getTotalTime(int seconds) {
     return totalTime;
 }
 
-//! Change la valeur du level associé
-//! @param levelAtteint Le numéro du level qui vient d'être completé
+/**
+ * @brief Change la valeur du level associé
+ * @param levelAtteint Le numéro du level qui vient d'être completé
+ */
 void statistiques::levelComplete(int levelAtteint) {
-
     if (levelAtteint <= 0 || levelAtteint > LVLatteint.size() - 1)
         return;
 
     LVLatteint[levelAtteint] = true;
 
-    // réécriture complète du fichier
+    // Réécriture complète du fichier de progression
     std::ofstream fileOut("../levels/progressionLevel.txt", std::ios::trunc);
 
     for (bool lvl : LVLatteint) {
@@ -100,6 +120,9 @@ void statistiques::levelComplete(int levelAtteint) {
     fileOut.close();
 }
 
+/**
+ * @brief Réinitialise les statistiques du joueur
+ */
 void statistiques::reset() {
     nbreMort = 0;
 }

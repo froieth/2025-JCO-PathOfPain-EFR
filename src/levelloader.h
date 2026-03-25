@@ -1,8 +1,9 @@
 /**
-  Déclaration de la classe levelloader.
-  @author   Ethan Froidevaux
-  @date     Décemebre 2025
- */
+  \file
+  \brief    Déclaration de la classe levelloader.
+  \author   Ethan Froidevaux
+  \date     mars 2026
+*/
 
 #ifndef PATHOFPAIN_LEVELLOADER_H
 #define PATHOFPAIN_LEVELLOADER_H
@@ -16,6 +17,7 @@
 #include <QPointF>
 #include <QRectF>
 
+// Structure des données du fichier texte décrypté
 struct LevelData {
     QPointF playerStart;
     QList<QPointF> spikes;
@@ -63,6 +65,9 @@ struct LevelData {
     QList<BossData> bosses;
 };
 
+/**
+ * @brief Class permettant de décrypter un fichier texte de création de niveau
+ */
 class LevelLoader {
 public:
     static LevelData loadLevel(int levelNumber);

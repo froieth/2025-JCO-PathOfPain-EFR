@@ -37,8 +37,6 @@ set(PROJECT_SOURCES
 		Trigger.h
 		levelloader.cpp
 		levelloader.h
-		Animation.cpp
-		Animation.h
 		gamemenu.cpp
 		gamemenu.h
 		statistiques.cpp

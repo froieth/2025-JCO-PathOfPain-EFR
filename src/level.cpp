@@ -1,8 +1,9 @@
 /**
-  Définition de la classe level.
-  @author   Ethan Froidevaux
-  @date     Décemebre 2025
- */
+  \file
+  \brief    Définition de la classe level.
+  \author   Ethan Froidevaux
+  \date     mars 2026
+*/
 
 #include "level.h"
 
@@ -10,27 +11,25 @@
 #include "gamecore.h"
 #include "resources.h"
 #include "levelloader.h"
-#include "spritetickhandler.h"
 
-
-const int EPAISSEUR_MUR = 100;
-const int EPAISSEUR_SOL = 320;
-const int HAUTEUR_LVL_1 = 459;
-const Qt::GlobalColor COULEUR_MUR = Qt::white;
-
+/**
+ * @brief Créer les niveaux
+ * @param scene Scene de base
+ * @param pPersonnage Personnage
+ * @param levelNum Numéro du niveau à créer
+ * @param nbreLevel Nombre de niveau total
+ */
 void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLevel) {
     m_cleared = false;
 
-    // son de la brick
+    // Son de brick
     m_soundBrick = new QSoundEffect();
     m_soundBrick->setSource(QUrl::fromLocalFile(
         GameFramework::soundsPath() + "pathOfPain/brick.wav"
     ));
     m_soundBrick->setVolume(0.3f);
 
-    // ------------------------------
-    // MONDE DE BASE
-    // ------------------------------
+    // Monde de base
     for (int i = 0; i < 15; i++) {
         // Ajout du sol
         Sprite *sol = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/mur/sol.png");
@@ -161,7 +160,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                         scene->addSpriteToScene(pFinishDoor);
                     }
                 },
-                true // Usage unique
+                true
             ));
         } else if (triggerData.type == "SPAWN_LASER") {
             m_triggers.append(new Trigger(
@@ -176,7 +175,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                     scene->addSpriteToScene(pLaser);
                     m_traps.append(pLaser);
                 },
-                true // Usage unique
+                true
             ));
         } else if (triggerData.type == "SPAWN_TRIGGER_LASER") {
             // Trigger qui crée un autre trigger pour spawner un laser
@@ -199,11 +198,11 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                             scene->addSpriteToScene(pLaser);
                             m_traps.append(pLaser);
                         },
-                        true // Usage unique
+                        true
                     );
                     m_triggers.append(newTrigger);
                 },
-                true // Usage unique
+                true
             ));
         } else if (triggerData.type == "MOVE_FLOOR") {
             m_triggers.append(new Trigger(
@@ -221,7 +220,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                         m_movingFloors.append(movingFloor);
                     }
                 },
-                true // Usage unique
+                true
             ));
         } else if (triggerData.type == "INVERSED") {
             m_triggers.append(new Trigger(
@@ -230,7 +229,7 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
                 [this]() {
                     inversed = !inversed;
                 },
-                true // Usage unique
+                true
             ));
         } else if (triggerData.type == "DELAYED_MOVE_FLOOR") {
             m_triggers.append(new Trigger(
@@ -454,38 +453,32 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
         m_traps.append(pEclaire);
     }
 
-    switch (levelNum) {
-        case 2: {
-            deleteTraps(scene);
-            int i = 0;
-            // Créer les piques
-            for (const QPointF &spikePos: levelData.spikes) {
-                Sprite *pPique = pObstacle->getPique();
-                if (i == 1) {
-                    QTransform t;
-                    t.scale(-1.f, 1.f); // flip horizontal
-                    pPique->setTransform(t); // Retourne horizontalement
-                }
-                pPique->setPos(spikePos);
-                scene->addSpriteToScene(pPique);
-                m_traps.append(pPique);
-                i++;
+    if (levelNum == 2) {
+        deleteTraps(scene);
+        int i = 0;
+        // Créer les piques
+        for (const QPointF &spikePos: levelData.spikes) {
+            Sprite *pPique = pObstacle->getPique();
+            if (i == 1) {
+                QTransform t;
+                t.scale(-1.f, 1.f); // flip horizontal
+                pPique->setTransform(t); // Retourne horizontalement
             }
-            break;
-        }
-        case 4: {
-            break;
+            pPique->setPos(spikePos);
+            scene->addSpriteToScene(pPique);
+            m_traps.append(pPique);
+            i++;
         }
     }
 }
 
-//! Change l'animation de la porte
+//! @brief Change l'animation de la porte
 //! @param scene La scene principale
 void level::animationEnd(GameScene *scene) {
     pFinishPoint->changeFinishPointAnimation(pFinishDoor);
 }
 
-//! Supprime tout les éléments du level
+//! @brief Supprime tout les éléments du level
 //! @param scene La scene principale
 void level::clear(GameScene *scene) {
     m_cleared = true;
@@ -542,14 +535,14 @@ void level::clear(GameScene *scene) {
         pFinishDoor = nullptr;
     }
 
+    // Supprimer la clé de sortie
     if (pFinishKey) {
         scene->removeSpriteFromScene(pFinishKey);
         delete pFinishKey;
         pFinishKey = nullptr;
     }
 
-
-    // TODO : faire que quand le boss tape ça fasse sauté son block et que des petit bosses court en dessous
+    // Nettoie la liste des boss
     for (Sprite *boss : m_bosses) {
         if (boss) {
             scene->removeSpriteFromScene(boss);
@@ -559,8 +552,11 @@ void level::clear(GameScene *scene) {
     m_bosses.clear();
 }
 
+/**
+ * @brief Supprime tous les traps
+ * @param scene Scene de base
+ */
 void level::deleteTraps(GameScene *scene) {
-    // Supprimer tous les piques
     for (Sprite *trap: m_traps) {
         if (trap) {
             scene->removeSpriteFromScene(trap);
@@ -570,29 +566,32 @@ void level::deleteTraps(GameScene *scene) {
     m_traps.clear();
 }
 
-//! Cette fonction permet de détecter les piques dans gamecore
-//! @return la liste des piques ajouter au level
+//! @brief Donne la liste de tous les piques ajoutés au level
+//! @return la liste des piques ajouterés au level
 QList<Sprite *> level::getTraps() {
     return m_traps;
 }
 
-//! Cette fonction permet de détecter les trigger dans gamecore
-//! @return la liste des trigger ajouter au level
+//! @brief Donne la liste de tous les trigger ajoutés au level
+//! @return la liste des trigger ajoutés au level
 QList<Trigger *> level::getTriggers() {
     return m_triggers;
 }
 
-//! Cette fonction permet de détecter les boss dans gamecore
-//! @return la liste des boss ajouter au level
+//! @brief Donne la liste de tous les boss ajoutés au level
+//! @return la liste des boss ajoutés au level
 QList<Sprite*> level::getBosses() {
     return m_bosses;
 }
 
-//! Met à jour le sol en mouvement
+/**
+ * @brief Met à jour le sol en mouvement
+ */
 void level::updateMovingFloor() {
     for (int i = 0; i < m_movingFloors.size(); i++) {
         MovingFloor &mf = m_movingFloors[i];
 
+        // Active le son de la brique
         if (!mf.soundPlayed) {
             m_soundBrick->play();
             mf.soundPlayed = true;
@@ -602,10 +601,12 @@ void level::updateMovingFloor() {
             continue;
         }
 
+        // Met à jour la position actuel
         QPointF currentPos = mf.floor->pos();
         QPointF direction = mf.targetPos - currentPos;
         double distance = qSqrt(direction.x() * direction.x() + direction.y() * direction.y());
 
+        // Vérifie si les sol ont terminer de bouger
         if (distance < mf.speed) {
             mf.floor->setPos(mf.targetPos);
             mf.isMoving = false;
@@ -634,10 +635,12 @@ void level::updateMovingPlatforms() {
             continue;
         }
 
+        // Mise à jour de la position actuel des plateformes
         QPointF currentPos = mp.platform->pos();
         QPointF direction = mp.targetPos - currentPos;
         double distance = qSqrt(direction.x() * direction.x() + direction.y() * direction.y());
 
+        // Vérifie si les plateformes ont terminer de bouger
         if (distance < mp.speed) {
             mp.platform->setPos(mp.targetPos);
             mp.isMoving = false;
@@ -664,14 +667,17 @@ void level::updateMovingBosses() {
 
         if (!mb.isMoving || !mb.boss) continue;
 
+        // Change l'animation des boss qui bouge
         if (!mb.walkStarted) {
             cBoss->changeBossAnimation(mb.boss, 150, boss::WALK);
             mb.walkStarted = true;
         }
 
+        // Met à jour la position actuel des boss
         QPointF dir  = mb.targetPos - mb.boss->pos();
         double  dist = qSqrt(dir.x() * dir.x() + dir.y() * dir.y());
 
+        // Vérifie si les boss ont fini de bouger
         if (dist < mb.speed) {
             mb.boss->setPos(mb.targetPos);
             mb.isMoving = false;
@@ -683,7 +689,9 @@ void level::updateMovingBosses() {
     m_movingBosses.removeIf([](const MovingBoss &mb) { return !mb.isMoving; });
 }
 
-//! Met les timers en pause
+/**
+ * @brief Met les timers en pause
+ */
 void level::pauseTimers() {
     for (QTimer *t : m_activeTimers) {
         if (t && t->isActive()) {
@@ -694,7 +702,9 @@ void level::pauseTimers() {
     }
 }
 
-//! Reprend les timers
+/**
+ * @brief Reprend les timers
+ */
 void level::resumeTimers() {
     for (QTimer *t : m_activeTimers) {
         if (t && !t->isActive()) {

@@ -1,13 +1,18 @@
-//
-// Created by froieth on 26.02.2026.
-//
+/**
+  \file
+  \brief    Déclaration de la class boss.
+  \author   Ethan Froidevaux
+  \date     mars 2026
+*/
 
 #ifndef PATHOFPAIN_BOSS_H
 #define PATHOFPAIN_BOSS_H
 #include "sprite.h"
 
-
-class boss {
+/**
+ * @brief Classe qui permet de gérer les boss
+ */
+class boss : public Sprite {
     public:
         explicit boss();
         enum BossAnimation {
@@ -16,10 +21,8 @@ class boss {
             ATTACK,
             WALK
         };
-
         Sprite* getBoss(float scale);
         void changeBossAnimation(Sprite* pBoss, int frameDuration, BossAnimation animation);
-        BossAnimation getActualBossAnimation();
 
     private:
         QStringList m_dance_animation;

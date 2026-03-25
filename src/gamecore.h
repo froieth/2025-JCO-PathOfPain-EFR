@@ -1,8 +1,10 @@
 /**
-  Déclaration de la classe gamecore.
-  @author   Ethan Froidevaux
-  @date     Décemebre 2025
- */
+  \file
+  \brief    Déclaration de la classe gamecore.
+  \author   Ethan Froidevaux
+  \date     mars 2026
+*/
+
 #ifndef GAMECORE_H
 #define GAMECORE_H
 
@@ -24,7 +26,9 @@
 class GameCanvas;
 class GameScene;
 
-//! \brief Classe qui gère la logique du jeu.
+/**
+ * @brief Classe qui gère la logique du jeu.
+ */
 class GameCore : public QObject
 {
     Q_OBJECT

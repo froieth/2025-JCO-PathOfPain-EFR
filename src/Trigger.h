@@ -1,8 +1,9 @@
 /**
-  Déclaration de la classe trigger.
-  @author   Ethan Froidevaux
-  @date     Décemebre 2025
- */
+  \file
+  \brief    Déclaration de la classe Trigger.
+  \author   Ethan Froidevaux
+  \date     mars 2026
+*/
 
 #ifndef PATHOFPAIN_TRIGGER_H
 #define PATHOFPAIN_TRIGGER_H
@@ -16,6 +17,9 @@ enum TriggerType {
     SPAWN_ENEMIES
 };
 
+/**
+ * @brief Cette classe permet de gérer les triggers
+ */
 class Trigger {
 public:
     Trigger(QRectF zone, TriggerType type, std::function<void()> callback, bool oneTime = true)
