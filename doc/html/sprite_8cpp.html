@@ -1,0 +1,163 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PathOfPain: Référence du fichier sprite.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">PathOfPain<span id="projectnumber">&#160;0.1</span>
+   </div>
+   <div id="projectbrief">PathOfPain</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#var-members">Variables</a>  </div>
+  <div class="headertitle"><div class="title">Référence du fichier sprite.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Définition de la classe <a class="el" href="class_sprite.html" title="Classe qui représente un élément d&#39;animation graphique 2D.">Sprite</a>.  
+<a href="#details">Plus de détails...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="sprite_8h_source.html">sprite.h</a>&quot;</code><br />
+<code>#include &lt;QDebug&gt;</code><br />
+<code>#include &lt;QPainter&gt;</code><br />
+<code>#include &quot;<a class="el" href="gamescene_8h_source.html">gamescene.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="spritetickhandler_8h_source.html">spritetickhandler.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Graphe des dépendances par inclusion de sprite.cpp:</div>
+<div class="dyncontent">
+<div class="center"><img src="sprite_8cpp__incl.png" border="0" usemap="#asprite_8cpp" loading="lazy" alt=""/></div>
+<map name="asprite_8cpp" id="asprite_8cpp">
+<area shape="rect" title="Définition de la classe Sprite." alt="" coords="432,5,510,32"/>
+<area shape="rect" href="sprite_8h.html" title="Déclaration de la classe Sprite." alt="" coords="215,155,279,181"/>
+<area shape="poly" title=" " alt="" coords="429,27,368,47,334,62,303,82,278,111,260,142,256,139,274,107,300,78,332,57,366,42,434,25"/>
+<area shape="rect" title=" " alt="" coords="436,80,506,107"/>
+<area shape="poly" title=" " alt="" coords="473,30,473,66,469,63,469,35"/>
+<area shape="rect" title=" " alt="" coords="530,80,602,107"/>
+<area shape="poly" title=" " alt="" coords="488,30,540,71,535,70,487,35"/>
+<area shape="rect" href="gamescene_8h.html" title="Déclaration de la classe GameScene." alt="" coords="313,80,413,107"/>
+<area shape="poly" title=" " alt="" coords="455,31,396,73,393,69,450,34"/>
+<area shape="rect" href="spritetickhandler_8h.html" title="Déclaration de la classe SpriteTickHandler." alt="" coords="626,80,753,107"/>
+<area shape="poly" title=" " alt="" coords="509,30,640,74,634,75,509,35"/>
+<area shape="rect" title=" " alt="" coords="105,229,258,256"/>
+<area shape="poly" title=" " alt="" coords="238,181,204,220,201,216,233,183"/>
+<area shape="rect" title=" " alt="" coords="371,229,440,256"/>
+<area shape="poly" title=" " alt="" coords="275,179,367,222,361,223,274,184"/>
+<area shape="rect" title=" " alt="" coords="5,229,81,256"/>
+<area shape="poly" title=" " alt="" coords="215,183,94,226,92,221,213,178"/>
+<area shape="rect" title=" " alt="" coords="283,229,347,256"/>
+<area shape="poly" title=" " alt="" coords="260,179,295,218,290,217,258,184"/>
+<area shape="rect" href="gamecanvas_8h.html" title="Déclaration de la classe GameCanvas." alt="" coords="447,155,554,181"/>
+<area shape="poly" title=" " alt="" coords="387,105,466,147,460,147,386,110"/>
+<area shape="rect" title=" " alt="" coords="303,155,423,181"/>
+<area shape="poly" title=" " alt="" coords="365,105,365,140,361,138,361,109"/>
+<area shape="poly" title=" " alt="" coords="486,181,435,222,433,217,481,183"/>
+<area shape="poly" title=" " alt="" coords="471,181,362,226,361,221,465,182"/>
+<area shape="rect" title=" " alt="" coords="464,229,536,256"/>
+<area shape="poly" title=" " alt="" coords="502,180,502,215,498,212,498,184"/>
+<area shape="rect" title=" " alt="" coords="561,229,621,256"/>
+<area shape="poly" title=" " alt="" coords="517,179,566,220,561,219,515,184"/>
+<area shape="rect" title=" " alt="" coords="645,229,756,256"/>
+<area shape="poly" title=" " alt="" coords="536,179,654,224,648,224,535,184"/>
+</map>
+</div>
+</div>
+<p><a href="sprite_8cpp_source.html">Aller au code source de ce fichier.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a72ec1145a0194739969f767652a3e52f" id="r_a72ec1145a0194739969f767652a3e52f"><td class="memItemLeft">const int&#160;</td><td class="memItemRight"><a class="el" href="#a72ec1145a0194739969f767652a3e52f">NO_CURRENT_FRAME</a> = -1</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><p>Définition de la classe <a class="el" href="class_sprite.html" title="Classe qui représente un élément d&#39;animation graphique 2D.">Sprite</a>. </p>
+<dl class="section author"><dt>Auteur</dt><dd>JCO </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>janvier 2014 </dd></dl>
+
+<p class="definition">Définition dans le fichier <a class="el" href="sprite_8cpp_source.html">sprite.cpp</a>.</p>
+</div><a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentation des variables</h2>
+<a id="a72ec1145a0194739969f767652a3e52f" name="a72ec1145a0194739969f767652a3e52f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72ec1145a0194739969f767652a3e52f">&#9670;&#160;</a></span>NO_CURRENT_FRAME</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int NO_CURRENT_FRAME = -1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="sprite_8cpp_source.html#l00017">17</a> du fichier <a class="el" href="sprite_8cpp_source.html">sprite.cpp</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le <span class="timestamp"></span> pour PathOfPain par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

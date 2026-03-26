@@ -1,0 +1,145 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PathOfPain:  Fichier source de resources.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">PathOfPain<span id="projectnumber">&#160;0.1</span>
+   </div>
+   <div id="projectbrief">PathOfPain</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">resources.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="resources_8cpp.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="resources_8h.html">resources.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;QCoreApplication&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;QDir&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;QDebug&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="foldopen" id="foldopen00014" data-start="{" data-end="}">
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="namespace_game_framework.html">   14</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespace_game_framework.html">GameFramework</a> {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <span class="keyword">static</span> <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a> resourcesLocation;</div>
+<div class="foldopen" id="foldopen00060" data-start="{" data-end="}">
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="namespace_game_framework.html#a0c59d547af7a5c977f8879c1514c4351">   60</a></span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a> <a class="code hl_function" href="namespace_game_framework.html#a0c59d547af7a5c977f8879c1514c4351">resourcesPath</a>() {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="comment">// Si l&#39;emplacement des ressources n&#39;a pas encore été trouvé :</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordflow">if</span> (resourcesLocation.isEmpty()) {</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qdir.html">QDir</a> resourceDir = <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qdir.html">QDir</a>(qApp-&gt;applicationDirPath());</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>            <span class="keywordflow">while</span> (!resourceDir.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qdir.html#exists-1">exists</a>(<span class="stringliteral">&quot;res&quot;</span>) &amp;&amp; resourceDir.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qdir.html#cdUp">cdUp</a>());</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>            <span class="keywordflow">if</span> (resourceDir.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qdir.html#exists-1">exists</a>(<span class="stringliteral">&quot;res&quot;</span>)) {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>                resourceDir.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qdir.html#cd">cd</a>(<span class="stringliteral">&quot;res&quot;</span>);</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>                resourcesLocation = resourceDir.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qdir.html#absolutePath">absolutePath</a>() + <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qdir.html#separator">QDir::separator</a>();</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>                qInfo() &lt;&lt; <span class="stringliteral">&quot;Resources dir found : &quot;</span> + resourcesLocation;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>            } <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>                qCritical() &lt;&lt; <span class="stringliteral">&quot;Resources dir not found !&quot;</span>;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        }</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        <span class="keywordflow">return</span> resourcesLocation;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    }</div>
+</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
+<div class="foldopen" id="foldopen00078" data-start="{" data-end="}">
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="namespace_game_framework.html#a58294bbd7786dc4dd3145d26e9f7f1bd">   78</a></span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a> <a class="code hl_function" href="namespace_game_framework.html#a58294bbd7786dc4dd3145d26e9f7f1bd">soundsPath</a>() {</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespace_game_framework.html#a0c59d547af7a5c977f8879c1514c4351">resourcesPath</a>() + <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a>(<span class="stringliteral">&quot;sounds&quot;</span>) + <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qdir.html#separator">QDir::separator</a>();</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    }</div>
+</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span></div>
+<div class="foldopen" id="foldopen00084" data-start="{" data-end="}">
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="namespace_game_framework.html#a4da07678035e417cdbb259954ad0ae12">   84</a></span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a> <a class="code hl_function" href="namespace_game_framework.html#a4da07678035e417cdbb259954ad0ae12">fontsPath</a>() {</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespace_game_framework.html#a0c59d547af7a5c977f8879c1514c4351">resourcesPath</a>() + <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a>(<span class="stringliteral">&quot;fonts&quot;</span>) + <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qdir.html#separator">QDir::separator</a>();</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    }</div>
+</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span></div>
+<div class="foldopen" id="foldopen00090" data-start="{" data-end="}">
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="namespace_game_framework.html#ad9258f3ab92cd03e443344a86166140a">   90</a></span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a> <a class="code hl_function" href="namespace_game_framework.html#ad9258f3ab92cd03e443344a86166140a">imagesPath</a>() {</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="namespace_game_framework.html#a0c59d547af7a5c977f8879c1514c4351">resourcesPath</a>() + <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a>(<span class="stringliteral">&quot;images&quot;</span>) + <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qdir.html#separator">QDir::separator</a>();</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    }</div>
+</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>}</div>
+</div>
+<div class="ttc" id="anamespace_game_framework_html"><div class="ttname"><a href="namespace_game_framework.html">GameFramework</a></div><div class="ttdef"><b>Definition</b> <a href="#l00014">resources.cpp:14</a></div></div>
+<div class="ttc" id="anamespace_game_framework_html_a0c59d547af7a5c977f8879c1514c4351"><div class="ttname"><a href="namespace_game_framework.html#a0c59d547af7a5c977f8879c1514c4351">GameFramework::resourcesPath</a></div><div class="ttdeci">QString resourcesPath()</div><div class="ttdef"><b>Definition</b> <a href="#l00060">resources.cpp:60</a></div></div>
+<div class="ttc" id="anamespace_game_framework_html_a4da07678035e417cdbb259954ad0ae12"><div class="ttname"><a href="namespace_game_framework.html#a4da07678035e417cdbb259954ad0ae12">GameFramework::fontsPath</a></div><div class="ttdeci">QString fontsPath()</div><div class="ttdef"><b>Definition</b> <a href="#l00084">resources.cpp:84</a></div></div>
+<div class="ttc" id="anamespace_game_framework_html_a58294bbd7786dc4dd3145d26e9f7f1bd"><div class="ttname"><a href="namespace_game_framework.html#a58294bbd7786dc4dd3145d26e9f7f1bd">GameFramework::soundsPath</a></div><div class="ttdeci">QString soundsPath()</div><div class="ttdef"><b>Definition</b> <a href="#l00078">resources.cpp:78</a></div></div>
+<div class="ttc" id="anamespace_game_framework_html_ad9258f3ab92cd03e443344a86166140a"><div class="ttname"><a href="namespace_game_framework.html#ad9258f3ab92cd03e443344a86166140a">GameFramework::imagesPath</a></div><div class="ttdeci">QString imagesPath()</div><div class="ttdef"><b>Definition</b> <a href="#l00090">resources.cpp:90</a></div></div>
+<div class="ttc" id="aqdir_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qdir.html">QDir</a></div></div>
+<div class="ttc" id="aqdir_html_absolutePath"><div class="ttname"><a href="https://doc.qt.io/qt-6/qdir.html#absolutePath">QDir::absolutePath</a></div><div class="ttdeci">QString absolutePath() const const</div></div>
+<div class="ttc" id="aqdir_html_cd"><div class="ttname"><a href="https://doc.qt.io/qt-6/qdir.html#cd">QDir::cd</a></div><div class="ttdeci">bool cd(const QString &amp;dirName)</div></div>
+<div class="ttc" id="aqdir_html_cdUp"><div class="ttname"><a href="https://doc.qt.io/qt-6/qdir.html#cdUp">QDir::cdUp</a></div><div class="ttdeci">bool cdUp()</div></div>
+<div class="ttc" id="aqdir_html_exists-1"><div class="ttname"><a href="https://doc.qt.io/qt-6/qdir.html#exists-1">QDir::exists</a></div><div class="ttdeci">bool exists() const const</div></div>
+<div class="ttc" id="aqdir_html_separator"><div class="ttname"><a href="https://doc.qt.io/qt-6/qdir.html#separator">QDir::separator</a></div><div class="ttdeci">QChar separator()</div></div>
+<div class="ttc" id="aqstring_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qstring.html">QString</a></div></div>
+<div class="ttc" id="aresources_8h_html"><div class="ttname"><a href="resources_8h.html">resources.h</a></div><div class="ttdoc">Méthodes utilitaires permettant d&#39;accéder aux ressources.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le <span class="timestamp"></span> pour PathOfPain par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PathOfPain:  Fichier source de FinishPoint.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">PathOfPain<span id="projectnumber">&#160;0.1</span>
+   </div>
+   <div id="projectbrief">PathOfPain</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">FinishPoint.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_finish_point_8cpp.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &quot;<a class="code" href="_finish_point_8h.html">FinishPoint.h</a>&quot;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="resources_8h.html">resources.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span></div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="}">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="class_finish_point.html#a3652166b657fa72fb2849ccb3e2ac62a">   15</a></span><a class="code hl_class" href="class_sprite.html">Sprite</a>* <a class="code hl_function" href="class_finish_point.html#a3652166b657fa72fb2849ccb3e2ac62a">FinishPoint::getFinishPoint</a>() {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <a class="code hl_class" href="class_sprite.html">Sprite</a>* pFinishPoint = <span class="keyword">new</span> <a class="code hl_class" href="class_sprite.html">Sprite</a>(<a class="code hl_function" href="namespace_game_framework.html#ad9258f3ab92cd03e443344a86166140a">GameFramework::imagesPath</a>() + <span class="stringliteral">&quot;pathOfPain/finishPoint/Door.png&quot;</span>);</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    pFinishPoint-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsitem.html#setScale">setScale</a>(1.3);</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="keywordflow">return</span> pFinishPoint;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>}</div>
+</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="}">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="class_finish_point.html#a980a7ed32b81f21693f0249dfc73324f">   25</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_finish_point.html#a980a7ed32b81f21693f0249dfc73324f">FinishPoint::changeFinishPointAnimation</a>(<a class="code hl_class" href="class_sprite.html">Sprite</a>* pFinishPoint) {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    pFinishPoint-&gt;<a class="code hl_function" href="class_sprite.html#a469d5c309dbd48895b4b98dfdb7e1917">clearAnimationFrames</a>();</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    pFinishPoint-&gt;<a class="code hl_function" href="class_sprite.html#ad382222eee275aa4bf98bdbeb6b0fc66">addAnimationFrame</a>(<a class="code hl_function" href="namespace_game_framework.html#ad9258f3ab92cd03e443344a86166140a">GameFramework::imagesPath</a>() + <span class="stringliteral">&quot;pathOfPain/finishPoint/Door.png&quot;</span>);</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    pFinishPoint-&gt;<a class="code hl_function" href="class_sprite.html#ad382222eee275aa4bf98bdbeb6b0fc66">addAnimationFrame</a>(<a class="code hl_function" href="namespace_game_framework.html#ad9258f3ab92cd03e443344a86166140a">GameFramework::imagesPath</a>() + <span class="stringliteral">&quot;pathOfPain/finishPoint/DoorAnimation_Finish_1.png&quot;</span>);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    pFinishPoint-&gt;<a class="code hl_function" href="class_sprite.html#ad382222eee275aa4bf98bdbeb6b0fc66">addAnimationFrame</a>(<a class="code hl_function" href="namespace_game_framework.html#ad9258f3ab92cd03e443344a86166140a">GameFramework::imagesPath</a>() + <span class="stringliteral">&quot;pathOfPain/finishPoint/DoorAnimation_Finish_2.png&quot;</span>);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    pFinishPoint-&gt;<a class="code hl_function" href="class_sprite.html#ad382222eee275aa4bf98bdbeb6b0fc66">addAnimationFrame</a>(<a class="code hl_function" href="namespace_game_framework.html#ad9258f3ab92cd03e443344a86166140a">GameFramework::imagesPath</a>() + <span class="stringliteral">&quot;pathOfPain/finishPoint/DoorAnimation_Finish_3.png&quot;</span>);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    pFinishPoint-&gt;<a class="code hl_function" href="class_sprite.html#ad382222eee275aa4bf98bdbeb6b0fc66">addAnimationFrame</a>(<a class="code hl_function" href="namespace_game_framework.html#ad9258f3ab92cd03e443344a86166140a">GameFramework::imagesPath</a>() + <span class="stringliteral">&quot;pathOfPain/finishPoint/DoorAnimation_Finish_4.png&quot;</span>);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    pFinishPoint-&gt;<a class="code hl_function" href="class_sprite.html#ad382222eee275aa4bf98bdbeb6b0fc66">addAnimationFrame</a>(<a class="code hl_function" href="namespace_game_framework.html#ad9258f3ab92cd03e443344a86166140a">GameFramework::imagesPath</a>() + <span class="stringliteral">&quot;pathOfPain/finishPoint/DoorAnimation_Finish_5.png&quot;</span>);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    pFinishPoint-&gt;<a class="code hl_function" href="class_sprite.html#ad382222eee275aa4bf98bdbeb6b0fc66">addAnimationFrame</a>(<a class="code hl_function" href="namespace_game_framework.html#ad9258f3ab92cd03e443344a86166140a">GameFramework::imagesPath</a>() + <span class="stringliteral">&quot;pathOfPain/finishPoint/DoorAnimation_Finish_6.png&quot;</span>);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    pFinishPoint-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsitem.html#setScale">setScale</a>(1.3);</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    pFinishPoint-&gt;<a class="code hl_function" href="class_sprite.html#ade32b29f4e79c5913aeba4c27ff8c13c">startAnimationOnce</a>(100);</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    pFinishPoint-&gt;<a class="code hl_function" href="class_sprite.html#a93d7b808a1bcb070fa0b484a9f0ab35b">setEmitSignalEndOfAnimationEnabled</a>(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>}</div>
+</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
+<div class="foldopen" id="foldopen00043" data-start="{" data-end="}">
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="class_finish_point.html#a71ee21cf5b13c85b368ad53cd14256cf">   43</a></span><a class="code hl_class" href="class_sprite.html">Sprite</a>* <a class="code hl_function" href="class_finish_point.html#a71ee21cf5b13c85b368ad53cd14256cf">FinishPoint::getFinishKey</a>() {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <a class="code hl_class" href="class_sprite.html">Sprite</a> *pFinishKey = <span class="keyword">new</span> <a class="code hl_class" href="class_sprite.html">Sprite</a>(<a class="code hl_function" href="namespace_game_framework.html#ad9258f3ab92cd03e443344a86166140a">GameFramework::imagesPath</a>() + <span class="stringliteral">&quot;pathOfPain/finishPoint/key/key_1.png&quot;</span>);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> imageNumber = 2; imageNumber &lt;= 12; imageNumber++) {</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        pFinishKey-&gt;<a class="code hl_function" href="class_sprite.html#ad382222eee275aa4bf98bdbeb6b0fc66">addAnimationFrame</a>(<a class="code hl_function" href="namespace_game_framework.html#ad9258f3ab92cd03e443344a86166140a">GameFramework::imagesPath</a>() +</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                                  <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a>(<span class="stringliteral">&quot;pathOfPain/finishPoint/key/key_%1.png&quot;</span>).arg(imageNumber));</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    }</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    pFinishKey-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsitem.html#setScale">setScale</a>(3);</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    pFinishKey-&gt;<a class="code hl_function" href="class_sprite.html#ac7d053af8f5cf1221d3cf016a4c65874">startAnimation</a>(100);</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordflow">return</span> pFinishKey;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>}</div>
+</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="ttc" id="a_finish_point_8h_html"><div class="ttname"><a href="_finish_point_8h.html">FinishPoint.h</a></div><div class="ttdoc">Déclaration de la classe finishpoint.</div></div>
+<div class="ttc" id="aclass_finish_point_html_a3652166b657fa72fb2849ccb3e2ac62a"><div class="ttname"><a href="class_finish_point.html#a3652166b657fa72fb2849ccb3e2ac62a">FinishPoint::getFinishPoint</a></div><div class="ttdeci">Sprite * getFinishPoint()</div><div class="ttdoc">Permet d&#39;obtenir la porte de sortie.</div><div class="ttdef"><b>Definition</b> <a href="#l00015">FinishPoint.cpp:15</a></div></div>
+<div class="ttc" id="aclass_finish_point_html_a71ee21cf5b13c85b368ad53cd14256cf"><div class="ttname"><a href="class_finish_point.html#a71ee21cf5b13c85b368ad53cd14256cf">FinishPoint::getFinishKey</a></div><div class="ttdeci">Sprite * getFinishKey()</div><div class="ttdoc">Permet d&#39;obtenir la clé de sortie.</div><div class="ttdef"><b>Definition</b> <a href="#l00043">FinishPoint.cpp:43</a></div></div>
+<div class="ttc" id="aclass_finish_point_html_a980a7ed32b81f21693f0249dfc73324f"><div class="ttname"><a href="class_finish_point.html#a980a7ed32b81f21693f0249dfc73324f">FinishPoint::changeFinishPointAnimation</a></div><div class="ttdeci">void changeFinishPointAnimation(Sprite *pFinishPoint)</div><div class="ttdoc">Change l&#39;image de la porte de sortie fournit en paramètre par l&#39;animation de fin de cette dernière.</div><div class="ttdef"><b>Definition</b> <a href="#l00025">FinishPoint.cpp:25</a></div></div>
+<div class="ttc" id="aclass_sprite_html"><div class="ttname"><a href="class_sprite.html">Sprite</a></div><div class="ttdoc">Classe qui représente un élément d&#39;animation graphique 2D.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00161">sprite.h:162</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a469d5c309dbd48895b4b98dfdb7e1917"><div class="ttname"><a href="class_sprite.html#a469d5c309dbd48895b4b98dfdb7e1917">Sprite::clearAnimationFrames</a></div><div class="ttdeci">void clearAnimationFrames()</div><div class="ttdef"><b>Definition</b> <a href="sprite_8cpp_source.html#l00086">sprite.cpp:86</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a93d7b808a1bcb070fa0b484a9f0ab35b"><div class="ttname"><a href="class_sprite.html#a93d7b808a1bcb070fa0b484a9f0ab35b">Sprite::setEmitSignalEndOfAnimationEnabled</a></div><div class="ttdeci">void setEmitSignalEndOfAnimationEnabled(bool enabled)</div><div class="ttdef"><b>Definition</b> <a href="sprite_8cpp_source.html#l00196">sprite.cpp:196</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ac7d053af8f5cf1221d3cf016a4c65874"><div class="ttname"><a href="class_sprite.html#ac7d053af8f5cf1221d3cf016a4c65874">Sprite::startAnimation</a></div><div class="ttdeci">void startAnimation()</div><div class="ttdef"><b>Definition</b> <a href="sprite_8cpp_source.html#l00126">sprite.cpp:126</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ad382222eee275aa4bf98bdbeb6b0fc66"><div class="ttname"><a href="class_sprite.html#ad382222eee275aa4bf98bdbeb6b0fc66">Sprite::addAnimationFrame</a></div><div class="ttdeci">void addAnimationFrame(const QPixmap &amp;rPixmap)</div><div class="ttdef"><b>Definition</b> <a href="sprite_8cpp_source.html#l00060">sprite.cpp:60</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ade32b29f4e79c5913aeba4c27ff8c13c"><div class="ttname"><a href="class_sprite.html#ade32b29f4e79c5913aeba4c27ff8c13c">Sprite::startAnimationOnce</a></div><div class="ttdeci">void startAnimationOnce(int frameDuration)</div><div class="ttdef"><b>Definition</b> <a href="sprite_8cpp_source.html#l00142">sprite.cpp:142</a></div></div>
+<div class="ttc" id="anamespace_game_framework_html_ad9258f3ab92cd03e443344a86166140a"><div class="ttname"><a href="namespace_game_framework.html#ad9258f3ab92cd03e443344a86166140a">GameFramework::imagesPath</a></div><div class="ttdeci">QString imagesPath()</div><div class="ttdef"><b>Definition</b> <a href="resources_8cpp_source.html#l00090">resources.cpp:90</a></div></div>
+<div class="ttc" id="aqgraphicsitem_html_setScale"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicsitem.html#setScale">QGraphicsItem::setScale</a></div><div class="ttdeci">void setScale(qreal factor)</div></div>
+<div class="ttc" id="aqstring_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qstring.html">QString</a></div></div>
+<div class="ttc" id="aresources_8h_html"><div class="ttname"><a href="resources_8h.html">resources.h</a></div><div class="ttdoc">Méthodes utilitaires permettant d&#39;accéder aux ressources.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le <span class="timestamp"></span> pour PathOfPain par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

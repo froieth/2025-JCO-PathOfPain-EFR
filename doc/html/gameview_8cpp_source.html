@@ -1,0 +1,266 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PathOfPain:  Fichier source de gameview.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">PathOfPain<span id="projectnumber">&#160;0.1</span>
+   </div>
+   <div id="projectbrief">PathOfPain</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">gameview.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="gameview_8cpp.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="gameview_8h.html">gameview.h</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;QDebug&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;QMouseEvent&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span></div>
+<div class="foldopen" id="foldopen00014" data-start="{" data-end="}">
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="class_game_view.html#aabca3ac6b068f51fa32fd73a6481854a">   14</a></span><a class="code hl_function" href="class_game_view.html#aabca3ac6b068f51fa32fd73a6481854a">GameView::GameView</a>(<a class="code hl_classRef" href="https://doc.qt.io/qt-6/qwidget.html">QWidget</a>* pParent) : <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#QGraphicsView-1">QGraphicsView</a>(pParent) {</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    <a class="code hl_function" href="class_game_view.html#aad3fedb73b58a2623d73292aaf6f8f20">init</a>();</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>}</div>
+</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
+<div class="foldopen" id="foldopen00021" data-start="{" data-end="}">
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="class_game_view.html#ac63d0c46852839eb81f7763e7d568d39">   21</a></span><a class="code hl_function" href="class_game_view.html#aabca3ac6b068f51fa32fd73a6481854a">GameView::GameView</a>(<a class="code hl_classRef" href="https://doc.qt.io/qt-6/qgraphicsscene.html">QGraphicsScene</a>* pScene, <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qwidget.html">QWidget</a>* pParent) : <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#QGraphicsView-1">QGraphicsView</a>(pScene, pParent){</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <a class="code hl_function" href="class_game_view.html#aad3fedb73b58a2623d73292aaf6f8f20">init</a>();</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>}</div>
+</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span></div>
+<div class="foldopen" id="foldopen00026" data-start="{" data-end="}">
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="class_game_view.html#a778c2392645142e3b29f6d054d551223">   26</a></span><a class="code hl_function" href="class_game_view.html#a778c2392645142e3b29f6d054d551223">GameView::~GameView</a>() {</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_game_view.html#aa1963d5c36c314ce67f6e9eb6822b797">m_pHudScene</a>) {</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        <span class="keyword">delete</span> <a class="code hl_variable" href="class_game_view.html#aa1963d5c36c314ce67f6e9eb6822b797">m_pHudScene</a>;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <a class="code hl_variable" href="class_game_view.html#aa1963d5c36c314ce67f6e9eb6822b797">m_pHudScene</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    }</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>}</div>
+</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="}">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="class_game_view.html#a01d0a42238c426df5f22245946251d18">   37</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_game_view.html#a01d0a42238c426df5f22245946251d18">GameView::setFitToScreenEnabled</a>(<span class="keywordtype">bool</span> fitToScreenEnabled) {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <a class="code hl_variable" href="class_game_view.html#a83ac585df52f57f750b46e7a03824fdb">m_fitToScreen</a> = fitToScreenEnabled;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>}</div>
+</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="foldopen" id="foldopen00043" data-start="{" data-end="}">
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="class_game_view.html#af6118debe09ef55369b51dae6561a061">   43</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="class_game_view.html#af6118debe09ef55369b51dae6561a061">GameView::isFitToScreenEnabled</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="class_game_view.html#a83ac585df52f57f750b46e7a03824fdb">m_fitToScreen</a>;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>}</div>
+</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span></div>
+<div class="foldopen" id="foldopen00050" data-start="{" data-end="}">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="class_game_view.html#a4518b2fb02072cae4a9012ce7ee4b3e0">   50</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_game_view.html#a4518b2fb02072cae4a9012ce7ee4b3e0">GameView::setClipSceneEnabled</a>(<span class="keywordtype">bool</span> clipSceneEnabled) {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <a class="code hl_variable" href="class_game_view.html#aae10b832204bbf30a0ff34bb6590d082">m_clipScene</a> = clipSceneEnabled;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>}</div>
+</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span></div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="}">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="class_game_view.html#abde8077a47bc84a48e7fd95337d41a33">   55</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="class_game_view.html#abde8077a47bc84a48e7fd95337d41a33">GameView::isClipSceneEnabled</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="class_game_view.html#aae10b832204bbf30a0ff34bb6590d082">m_clipScene</a>;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>}</div>
+</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="foldopen" id="foldopen00063" data-start="{" data-end="}">
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="class_game_view.html#a7b37c4697f7de3b0faa16cd343bad958">   63</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_game_view.html#a7b37c4697f7de3b0faa16cd343bad958">GameView::setHudScene</a>(<a class="code hl_classRef" href="https://doc.qt.io/qt-6/qgraphicsscene.html">QGraphicsScene</a>* pHudScene) {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    <span class="keywordflow">if</span> (pHudScene == <a class="code hl_variable" href="class_game_view.html#aa1963d5c36c314ce67f6e9eb6822b797">m_pHudScene</a>)</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_game_view.html#aa1963d5c36c314ce67f6e9eb6822b797">m_pHudScene</a>) {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        <span class="keyword">delete</span> <a class="code hl_variable" href="class_game_view.html#aa1963d5c36c314ce67f6e9eb6822b797">m_pHudScene</a>;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        <a class="code hl_variable" href="class_game_view.html#aa1963d5c36c314ce67f6e9eb6822b797">m_pHudScene</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    }</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <a class="code hl_variable" href="class_game_view.html#aa1963d5c36c314ce67f6e9eb6822b797">m_pHudScene</a> = pHudScene;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>}</div>
+</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
+<div class="foldopen" id="foldopen00075" data-start="{" data-end="}">
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno"><a class="line" href="class_game_view.html#a3581aa0572f97d604c044fba39418a5c">   75</a></span><a class="code hl_classRef" href="https://doc.qt.io/qt-6/qgraphicsscene.html">QGraphicsScene</a>* <a class="code hl_function" href="class_game_view.html#a3581aa0572f97d604c044fba39418a5c">GameView::hudScene</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="class_game_view.html#aa1963d5c36c314ce67f6e9eb6822b797">m_pHudScene</a>;</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>}</div>
+</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="foldopen" id="foldopen00080" data-start="{" data-end="}">
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="class_game_view.html#a5bf667e0624c57bad300b0fb5c38fa87">   80</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_game_view.html#a5bf667e0624c57bad300b0fb5c38fa87">GameView::updateSceneDisplaySize</a>() {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordflow">if</span> (<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#scene">scene</a>() &amp;&amp; <a class="code hl_variable" href="class_game_view.html#a83ac585df52f57f750b46e7a03824fdb">m_fitToScreen</a>) {</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#fitInView-2">fitInView</a>(<a class="code hl_propertyRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#sceneRect-prop">sceneRect</a>(), <a class="code hl_variableRef" href="https://doc.qt.io/qt-6/qt.html#AspectRatioMode-enum">Qt::KeepAspectRatio</a>);</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    }</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>}</div>
+</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="foldopen" id="foldopen00088" data-start="{" data-end="}">
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="class_game_view.html#ae84bece7474e7768399c9f0cb4688532">   88</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_game_view.html#ae84bece7474e7768399c9f0cb4688532">GameView::resizeEvent</a>(<a class="code hl_classRef" href="https://doc.qt.io/qt-6/qresizeevent.html">QResizeEvent</a>* pEvent) {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#resizeEvent">QGraphicsView::resizeEvent</a>(pEvent);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    <a class="code hl_variable" href="class_game_view.html#ad4ac343b433a2503a7990383949697b5">m_clippingRectUpToDate</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <a class="code hl_function" href="class_game_view.html#a5bf667e0624c57bad300b0fb5c38fa87">updateSceneDisplaySize</a>();</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>}</div>
+</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span></div>
+<div class="foldopen" id="foldopen00103" data-start="{" data-end="}">
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="class_game_view.html#abaa7337bca5f664459651acf859558d9">  103</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_game_view.html#abaa7337bca5f664459651acf859558d9">GameView::drawForeground</a>(<a class="code hl_classRef" href="https://doc.qt.io/qt-6/qpainter.html">QPainter</a>* pPainter, <span class="keyword">const</span> <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qrectf.html">QRectF</a>&amp; rRect) {</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    <span class="comment">// Affichage du HUD</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    <span class="comment">// Pour que le HUD s&#39;affiche en position absolue, indépendamment du</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="comment">// viewport, il faut annuler toute transformation du painter, puis les</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    <span class="comment">// rétablir pour le reste des opérations de dessin.</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_game_view.html#aa1963d5c36c314ce67f6e9eb6822b797">m_pHudScene</a>) {</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>        <span class="comment">// Ici, il faudrait peut-être tenir compte du flag &quot;fitToScreen&quot; pour</span></div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>        <span class="comment">// ne pas désactiver les transformations s&#39;il est enclenché.</span></div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#save">save</a>();</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#resetTransform">resetTransform</a>();</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>        <span class="comment">//m_pHudScene-&gt;render(pPainter, sceneRect()); // dessine le hud sur la surface complète de la scène</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>        <a class="code hl_variable" href="class_game_view.html#aa1963d5c36c314ce67f6e9eb6822b797">m_pHudScene</a>-&gt;render(pPainter, <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qabstractscrollarea.html#viewport">viewport</a>()-&gt;<a class="code hl_propertyRef" href="https://doc.qt.io/qt-6/qwidget.html#rect-prop">rect</a>()); <span class="comment">// dessin le hud sur la surface visible</span></div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#restore">restore</a>();</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    }</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="class_game_view.html#aae10b832204bbf30a0ff34bb6590d082">m_clipScene</a>)</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    <span class="keywordflow">if</span> (!<a class="code hl_variable" href="class_game_view.html#ad4ac343b433a2503a7990383949697b5">m_clippingRectUpToDate</a>) {</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>        <a class="code hl_variable" href="class_game_view.html#a515dd1f2824e900009cadcc2f6853e01">m_clippingRect</a>[0] = <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qrectf.html">QRectF</a>(rRect.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qrectf.html#left">left</a>(), rRect.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qrectf.html#top">top</a>(), rRect.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qrectf.html#width">width</a>(), <a class="code hl_propertyRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#sceneRect-prop">sceneRect</a>().top() - rRect.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qrectf.html#top">top</a>());</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>        <a class="code hl_variable" href="class_game_view.html#a515dd1f2824e900009cadcc2f6853e01">m_clippingRect</a>[1] = <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qrectf.html">QRectF</a>(rRect.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qrectf.html#left">left</a>(), <a class="code hl_propertyRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#sceneRect-prop">sceneRect</a>().top(), <a class="code hl_propertyRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#sceneRect-prop">sceneRect</a>().left() - rRect.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qrectf.html#left">left</a>(), <a class="code hl_propertyRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#sceneRect-prop">sceneRect</a>().<a class="code hl_propertyRef" href="https://doc.qt.io/qt-6/qwidget.html#height-prop">height</a>());</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>        <a class="code hl_variable" href="class_game_view.html#a515dd1f2824e900009cadcc2f6853e01">m_clippingRect</a>[2] = <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qrectf.html">QRectF</a>(<a class="code hl_propertyRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#sceneRect-prop">sceneRect</a>().right(), <a class="code hl_propertyRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#sceneRect-prop">sceneRect</a>().top(), rRect.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qrectf.html#right">right</a>() - <a class="code hl_propertyRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#sceneRect-prop">sceneRect</a>().right(), <a class="code hl_propertyRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#sceneRect-prop">sceneRect</a>().<a class="code hl_propertyRef" href="https://doc.qt.io/qt-6/qwidget.html#height-prop">height</a>());</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>        <a class="code hl_variable" href="class_game_view.html#a515dd1f2824e900009cadcc2f6853e01">m_clippingRect</a>[3] = <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qrectf.html">QRectF</a>(rRect.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qrectf.html#left">left</a>(), <a class="code hl_propertyRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#sceneRect-prop">sceneRect</a>().bottom(), rRect.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qrectf.html#width">width</a>(), rRect.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qrectf.html#bottom">bottom</a>() - <a class="code hl_propertyRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#sceneRect-prop">sceneRect</a>().bottom());</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>        <a class="code hl_variable" href="class_game_view.html#ad4ac343b433a2503a7990383949697b5">m_clippingRectUpToDate</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    }</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; 4; ++i)</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#fillRect-13">fillRect</a>(<a class="code hl_variable" href="class_game_view.html#a515dd1f2824e900009cadcc2f6853e01">m_clippingRect</a>[i], <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#scene">scene</a>()-&gt;<a class="code hl_propertyRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#backgroundBrush-prop">backgroundBrush</a>());</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>}</div>
+</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span></div>
+<div class="foldopen" id="foldopen00134" data-start="{" data-end="}">
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="class_game_view.html#aad3fedb73b58a2623d73292aaf6f8f20">  134</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_game_view.html#aad3fedb73b58a2623d73292aaf6f8f20">GameView::init</a>() {</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <a class="code hl_variable" href="class_game_view.html#a83ac585df52f57f750b46e7a03824fdb">m_fitToScreen</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <a class="code hl_variable" href="class_game_view.html#aae10b832204bbf30a0ff34bb6590d082">m_clipScene</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <a class="code hl_variable" href="class_game_view.html#ad4ac343b433a2503a7990383949697b5">m_clippingRectUpToDate</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qframe.html#frameShape-prop">setFrameShape</a>(<a class="code hl_variableRef" href="https://doc.qt.io/qt-6/qframe.html#Shape-enum">QFrame::NoFrame</a>);</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <span class="comment">// Pour aligner la scène tout à gauche plutôt qu&#39;au centre.</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#alignment-prop">setAlignment</a>(<a class="code hl_variableRef" href="https://doc.qt.io/qt-6/qt.html#AlignmentFlag-enum">Qt::AlignLeft</a>|<a class="code hl_variableRef" href="https://doc.qt.io/qt-6/qt.html#AlignmentFlag-enum">Qt::AlignTop</a>);</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <span class="comment">// Nécessaire de faire un FullViewportUpdate si le HUD est utilisé.</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#viewportUpdateMode-prop">setViewportUpdateMode</a>(<a class="code hl_variableRef" href="https://doc.qt.io/qt-6/qgraphicsview.html#ViewportUpdateMode-enum">QGraphicsView::FullViewportUpdate</a>);</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>}</div>
+</div>
+<div class="ttc" id="aclass_game_view_html_a01d0a42238c426df5f22245946251d18"><div class="ttname"><a href="class_game_view.html#a01d0a42238c426df5f22245946251d18">GameView::setFitToScreenEnabled</a></div><div class="ttdeci">void setFitToScreenEnabled(bool fitToScreenEnabled)</div><div class="ttdef"><b>Definition</b> <a href="#l00037">gameview.cpp:37</a></div></div>
+<div class="ttc" id="aclass_game_view_html_a3581aa0572f97d604c044fba39418a5c"><div class="ttname"><a href="class_game_view.html#a3581aa0572f97d604c044fba39418a5c">GameView::hudScene</a></div><div class="ttdeci">QGraphicsScene * hudScene() const</div><div class="ttdef"><b>Definition</b> <a href="#l00075">gameview.cpp:75</a></div></div>
+<div class="ttc" id="aclass_game_view_html_a4518b2fb02072cae4a9012ce7ee4b3e0"><div class="ttname"><a href="class_game_view.html#a4518b2fb02072cae4a9012ce7ee4b3e0">GameView::setClipSceneEnabled</a></div><div class="ttdeci">void setClipSceneEnabled(bool clipSceneEnabled)</div><div class="ttdef"><b>Definition</b> <a href="#l00050">gameview.cpp:50</a></div></div>
+<div class="ttc" id="aclass_game_view_html_a515dd1f2824e900009cadcc2f6853e01"><div class="ttname"><a href="class_game_view.html#a515dd1f2824e900009cadcc2f6853e01">GameView::m_clippingRect</a></div><div class="ttdeci">QRectF m_clippingRect[4]</div><div class="ttdef"><b>Definition</b> <a href="gameview_8h_source.html#l00056">gameview.h:56</a></div></div>
+<div class="ttc" id="aclass_game_view_html_a5bf667e0624c57bad300b0fb5c38fa87"><div class="ttname"><a href="class_game_view.html#a5bf667e0624c57bad300b0fb5c38fa87">GameView::updateSceneDisplaySize</a></div><div class="ttdeci">void updateSceneDisplaySize()</div><div class="ttdoc">Met à jour, si nécessaire, la taille d&#39;affichage de la scène.</div><div class="ttdef"><b>Definition</b> <a href="#l00080">gameview.cpp:80</a></div></div>
+<div class="ttc" id="aclass_game_view_html_a778c2392645142e3b29f6d054d551223"><div class="ttname"><a href="class_game_view.html#a778c2392645142e3b29f6d054d551223">GameView::~GameView</a></div><div class="ttdeci">~GameView() override</div><div class="ttdoc">Détruit la vue, qui est propriétaire du HUD.</div><div class="ttdef"><b>Definition</b> <a href="#l00026">gameview.cpp:26</a></div></div>
+<div class="ttc" id="aclass_game_view_html_a7b37c4697f7de3b0faa16cd343bad958"><div class="ttname"><a href="class_game_view.html#a7b37c4697f7de3b0faa16cd343bad958">GameView::setHudScene</a></div><div class="ttdeci">void setHudScene(QGraphicsScene *pHudScene)</div><div class="ttdef"><b>Definition</b> <a href="#l00063">gameview.cpp:63</a></div></div>
+<div class="ttc" id="aclass_game_view_html_a83ac585df52f57f750b46e7a03824fdb"><div class="ttname"><a href="class_game_view.html#a83ac585df52f57f750b46e7a03824fdb">GameView::m_fitToScreen</a></div><div class="ttdeci">bool m_fitToScreen</div><div class="ttdef"><b>Definition</b> <a href="gameview_8h_source.html#l00052">gameview.h:52</a></div></div>
+<div class="ttc" id="aclass_game_view_html_aa1963d5c36c314ce67f6e9eb6822b797"><div class="ttname"><a href="class_game_view.html#aa1963d5c36c314ce67f6e9eb6822b797">GameView::m_pHudScene</a></div><div class="ttdeci">QGraphicsScene * m_pHudScene</div><div class="ttdef"><b>Definition</b> <a href="gameview_8h_source.html#l00058">gameview.h:58</a></div></div>
+<div class="ttc" id="aclass_game_view_html_aabca3ac6b068f51fa32fd73a6481854a"><div class="ttname"><a href="class_game_view.html#aabca3ac6b068f51fa32fd73a6481854a">GameView::GameView</a></div><div class="ttdeci">GameView(QWidget *pParent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="#l00014">gameview.cpp:14</a></div></div>
+<div class="ttc" id="aclass_game_view_html_aad3fedb73b58a2623d73292aaf6f8f20"><div class="ttname"><a href="class_game_view.html#aad3fedb73b58a2623d73292aaf6f8f20">GameView::init</a></div><div class="ttdeci">void init()</div><div class="ttdoc">Initialise cette affichage.</div><div class="ttdef"><b>Definition</b> <a href="#l00134">gameview.cpp:134</a></div></div>
+<div class="ttc" id="aclass_game_view_html_aae10b832204bbf30a0ff34bb6590d082"><div class="ttname"><a href="class_game_view.html#aae10b832204bbf30a0ff34bb6590d082">GameView::m_clipScene</a></div><div class="ttdeci">bool m_clipScene</div><div class="ttdef"><b>Definition</b> <a href="gameview_8h_source.html#l00053">gameview.h:53</a></div></div>
+<div class="ttc" id="aclass_game_view_html_abaa7337bca5f664459651acf859558d9"><div class="ttname"><a href="class_game_view.html#abaa7337bca5f664459651acf859558d9">GameView::drawForeground</a></div><div class="ttdeci">virtual void drawForeground(QPainter *pPainter, const QRectF &amp;rRect) override</div><div class="ttdef"><b>Definition</b> <a href="#l00103">gameview.cpp:103</a></div></div>
+<div class="ttc" id="aclass_game_view_html_abde8077a47bc84a48e7fd95337d41a33"><div class="ttname"><a href="class_game_view.html#abde8077a47bc84a48e7fd95337d41a33">GameView::isClipSceneEnabled</a></div><div class="ttdeci">bool isClipSceneEnabled() const</div><div class="ttdef"><b>Definition</b> <a href="#l00055">gameview.cpp:55</a></div></div>
+<div class="ttc" id="aclass_game_view_html_ad4ac343b433a2503a7990383949697b5"><div class="ttname"><a href="class_game_view.html#ad4ac343b433a2503a7990383949697b5">GameView::m_clippingRectUpToDate</a></div><div class="ttdeci">bool m_clippingRectUpToDate</div><div class="ttdef"><b>Definition</b> <a href="gameview_8h_source.html#l00055">gameview.h:55</a></div></div>
+<div class="ttc" id="aclass_game_view_html_ae84bece7474e7768399c9f0cb4688532"><div class="ttname"><a href="class_game_view.html#ae84bece7474e7768399c9f0cb4688532">GameView::resizeEvent</a></div><div class="ttdeci">virtual void resizeEvent(QResizeEvent *pEvent) override</div><div class="ttdef"><b>Definition</b> <a href="#l00088">gameview.cpp:88</a></div></div>
+<div class="ttc" id="aclass_game_view_html_af6118debe09ef55369b51dae6561a061"><div class="ttname"><a href="class_game_view.html#af6118debe09ef55369b51dae6561a061">GameView::isFitToScreenEnabled</a></div><div class="ttdeci">bool isFitToScreenEnabled() const</div><div class="ttdef"><b>Definition</b> <a href="#l00043">gameview.cpp:43</a></div></div>
+<div class="ttc" id="agameview_8h_html"><div class="ttname"><a href="gameview_8h.html">gameview.h</a></div></div>
+<div class="ttc" id="aqabstractscrollarea_html_viewport"><div class="ttname"><a href="https://doc.qt.io/qt-6/qabstractscrollarea.html#viewport">QAbstractScrollArea::viewport</a></div><div class="ttdeci">QWidget * viewport() const const</div></div>
+<div class="ttc" id="aqframe_html_Shape-enum"><div class="ttname"><a href="https://doc.qt.io/qt-6/qframe.html#Shape-enum">QFrame::NoFrame</a></div><div class="ttdeci">NoFrame</div></div>
+<div class="ttc" id="aqframe_html_frameShape-prop"><div class="ttname"><a href="https://doc.qt.io/qt-6/qframe.html#frameShape-prop">QFrame::setFrameShape</a></div><div class="ttdeci">void setFrameShape(QFrame::Shape)</div></div>
+<div class="ttc" id="aqgraphicsscene_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicsscene.html">QGraphicsScene</a></div></div>
+<div class="ttc" id="aqgraphicsview_html_QGraphicsView-1"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicsview.html#QGraphicsView-1">QGraphicsView::QGraphicsView</a></div><div class="ttdeci">QGraphicsView(QGraphicsScene *scene, QWidget *parent)</div></div>
+<div class="ttc" id="aqgraphicsview_html_ViewportUpdateMode-enum"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicsview.html#ViewportUpdateMode-enum">QGraphicsView::FullViewportUpdate</a></div><div class="ttdeci">FullViewportUpdate</div></div>
+<div class="ttc" id="aqgraphicsview_html_alignment-prop"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicsview.html#alignment-prop">QGraphicsView::setAlignment</a></div><div class="ttdeci">void setAlignment(Qt::Alignment alignment)</div></div>
+<div class="ttc" id="aqgraphicsview_html_backgroundBrush-prop"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicsview.html#backgroundBrush-prop">QGraphicsView::backgroundBrush</a></div><div class="ttdeci">backgroundBrush</div></div>
+<div class="ttc" id="aqgraphicsview_html_fitInView-2"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicsview.html#fitInView-2">QGraphicsView::fitInView</a></div><div class="ttdeci">void fitInView(const QGraphicsItem *item, Qt::AspectRatioMode aspectRatioMode)</div></div>
+<div class="ttc" id="aqgraphicsview_html_resizeEvent"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicsview.html#resizeEvent">QGraphicsView::resizeEvent</a></div><div class="ttdeci">virtual void resizeEvent(QResizeEvent *event) override</div></div>
+<div class="ttc" id="aqgraphicsview_html_scene"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicsview.html#scene">QGraphicsView::scene</a></div><div class="ttdeci">QGraphicsScene * scene() const const</div></div>
+<div class="ttc" id="aqgraphicsview_html_sceneRect-prop"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicsview.html#sceneRect-prop">QGraphicsView::sceneRect</a></div><div class="ttdeci">sceneRect</div></div>
+<div class="ttc" id="aqgraphicsview_html_viewportUpdateMode-prop"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicsview.html#viewportUpdateMode-prop">QGraphicsView::setViewportUpdateMode</a></div><div class="ttdeci">void setViewportUpdateMode(QGraphicsView::ViewportUpdateMode mode)</div></div>
+<div class="ttc" id="aqpainter_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html">QPainter</a></div></div>
+<div class="ttc" id="aqpainter_html_fillRect-13"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html#fillRect-13">QPainter::fillRect</a></div><div class="ttdeci">void fillRect(const QRect &amp;rectangle, QGradient::Preset preset)</div></div>
+<div class="ttc" id="aqpainter_html_resetTransform"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html#resetTransform">QPainter::resetTransform</a></div><div class="ttdeci">void resetTransform()</div></div>
+<div class="ttc" id="aqpainter_html_restore"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html#restore">QPainter::restore</a></div><div class="ttdeci">void restore()</div></div>
+<div class="ttc" id="aqpainter_html_save"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html#save">QPainter::save</a></div><div class="ttdeci">void save()</div></div>
+<div class="ttc" id="aqrectf_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qrectf.html">QRectF</a></div></div>
+<div class="ttc" id="aqrectf_html_bottom"><div class="ttname"><a href="https://doc.qt.io/qt-6/qrectf.html#bottom">QRectF::bottom</a></div><div class="ttdeci">qreal bottom() const const</div></div>
+<div class="ttc" id="aqrectf_html_left"><div class="ttname"><a href="https://doc.qt.io/qt-6/qrectf.html#left">QRectF::left</a></div><div class="ttdeci">qreal left() const const</div></div>
+<div class="ttc" id="aqrectf_html_right"><div class="ttname"><a href="https://doc.qt.io/qt-6/qrectf.html#right">QRectF::right</a></div><div class="ttdeci">qreal right() const const</div></div>
+<div class="ttc" id="aqrectf_html_top"><div class="ttname"><a href="https://doc.qt.io/qt-6/qrectf.html#top">QRectF::top</a></div><div class="ttdeci">qreal top() const const</div></div>
+<div class="ttc" id="aqrectf_html_width"><div class="ttname"><a href="https://doc.qt.io/qt-6/qrectf.html#width">QRectF::width</a></div><div class="ttdeci">qreal width() const const</div></div>
+<div class="ttc" id="aqresizeevent_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qresizeevent.html">QResizeEvent</a></div></div>
+<div class="ttc" id="aqt_html_AlignmentFlag-enum"><div class="ttname"><a href="https://doc.qt.io/qt-6/qt.html#AlignmentFlag-enum">Qt::AlignLeft</a></div><div class="ttdeci">AlignLeft</div></div>
+<div class="ttc" id="aqt_html_AspectRatioMode-enum"><div class="ttname"><a href="https://doc.qt.io/qt-6/qt.html#AspectRatioMode-enum">Qt::KeepAspectRatio</a></div><div class="ttdeci">KeepAspectRatio</div></div>
+<div class="ttc" id="aqwidget_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qwidget.html">QWidget</a></div></div>
+<div class="ttc" id="aqwidget_html_height-prop"><div class="ttname"><a href="https://doc.qt.io/qt-6/qwidget.html#height-prop">QWidget::height</a></div><div class="ttdeci">height</div></div>
+<div class="ttc" id="aqwidget_html_rect-prop"><div class="ttname"><a href="https://doc.qt.io/qt-6/qwidget.html#rect-prop">QWidget::rect</a></div><div class="ttdeci">rect</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le <span class="timestamp"></span> pour PathOfPain par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
