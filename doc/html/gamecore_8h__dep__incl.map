@@ -1,0 +1,15 @@
+<map id="gamecore.h" name="gamecore.h">
+<area shape="rect" id="Node000001" title="Déclaration de la classe gamecore." alt="" coords="398,5,487,32"/>
+<area shape="rect" id="Node000002" href="$moc__gamecore_8cpp.html" title=" " alt="" coords="23,80,222,139"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="381,38,223,83,221,78,385,35"/>
+<area shape="rect" id="Node000004" href="$gamecanvas_8cpp.html" title="Déclaration de la classe GameCanvas." alt="" coords="246,96,367,123"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="413,40,327,98,325,93,408,42"/>
+<area shape="rect" id="Node000005" href="$gamecore_8cpp.html" title="Fichier qui contient toute la logique du jeu." alt="" coords="391,96,494,123"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="444,46,445,97,440,94,441,50"/>
+<area shape="rect" id="Node000006" href="$gamescene_8cpp.html" title="Définition de la classe GameScene." alt="" coords="518,96,631,123"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="475,38,558,95,553,95,473,44"/>
+<area shape="rect" id="Node000007" href="$level_8cpp.html" title="Définition de la classe level." alt="" coords="655,96,728,123"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="502,31,572,51,645,78,675,96,670,95,643,82,570,56,502,37"/>
+<area shape="rect" id="Node000003" href="$mocs__compilation_8cpp.html" title=" " alt="" coords="5,187,240,229"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="124,152,125,188,120,185,121,156"/>
+</map>

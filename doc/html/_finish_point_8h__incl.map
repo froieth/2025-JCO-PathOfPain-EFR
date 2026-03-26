@@ -1,0 +1,13 @@
+<map id="FinishPoint.h" name="FinishPoint.h">
+<area shape="rect" id="Node000001" title="Déclaration de la classe finishpoint." alt="" coords="217,5,315,32"/>
+<area shape="rect" id="Node000002" href="$sprite_8h.html" title="Déclaration de la classe Sprite." alt="" coords="234,80,298,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="268,30,268,66,264,63,264,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,155,159,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="237,107,129,151,127,146,231,107"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="183,155,253,181"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="260,106,236,144,233,140,255,108"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="276,155,352,181"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="276,105,300,142,295,141,273,110"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="375,155,440,181"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="291,105,372,147,366,147,290,110"/>
+</map>

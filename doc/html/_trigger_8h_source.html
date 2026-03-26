@@ -1,0 +1,137 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PathOfPain:  Fichier source de Trigger.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">PathOfPain<span id="projectnumber">&#160;0.1</span>
+   </div>
+   <div id="projectbrief">PathOfPain</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Trigger.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_trigger_8h.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#ifndef PATHOFPAIN_TRIGGER_H</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define PATHOFPAIN_TRIGGER_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;QRectF&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;functional&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="};">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="_trigger_8h.html#a59b7f49353f2a99b6c22d2eaae0fe9e9">   15</a></span><span class="keyword">enum</span> <a class="code hl_enumeration" href="_trigger_8h.html#a59b7f49353f2a99b6c22d2eaae0fe9e9">TriggerType</a> {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="_trigger_8h.html#a59b7f49353f2a99b6c22d2eaae0fe9e9a4c775f01785801b0b11ec0cd5bdd7230">   16</a></span>    <a class="code hl_enumvalue" href="_trigger_8h.html#a59b7f49353f2a99b6c22d2eaae0fe9e9a4c775f01785801b0b11ec0cd5bdd7230">DIALOG</a>,</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="_trigger_8h.html#a59b7f49353f2a99b6c22d2eaae0fe9e9a7371ba9fb2a9eea09946b6b8834cf2c1">   17</a></span>    <a class="code hl_enumvalue" href="_trigger_8h.html#a59b7f49353f2a99b6c22d2eaae0fe9e9a7371ba9fb2a9eea09946b6b8834cf2c1">SPAWN_ENEMIES</a></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>};</div>
+</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="class_trigger.html">   23</a></span><span class="keyword">class </span><a class="code hl_function" href="class_trigger.html#a94737addeb8306a36231e3f31c75a3a3">Trigger</a> {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00025" data-start="{" data-end="}">
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="class_trigger.html#a94737addeb8306a36231e3f31c75a3a3">   25</a></span>    <a class="code hl_function" href="class_trigger.html#a94737addeb8306a36231e3f31c75a3a3">Trigger</a>(<a class="code hl_classRef" href="https://doc.qt.io/qt-6/qrectf.html">QRectF</a> zone, <a class="code hl_enumeration" href="_trigger_8h.html#a59b7f49353f2a99b6c22d2eaae0fe9e9">TriggerType</a> type, std::function&lt;<span class="keywordtype">void</span>()&gt; callback, <span class="keywordtype">bool</span> oneTime = <span class="keyword">true</span>)</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        : <a class="code hl_variable" href="class_trigger.html#abd869dc106ff3d811c76e552c69a3d1b">m_zone</a>(zone), <a class="code hl_variable" href="class_trigger.html#aee608aa86d684e6339e11bd9a20bd5a4">m_type</a>(type), <a class="code hl_variable" href="class_trigger.html#a02880fdc18d0dad1d73a6157a19ca8a0">m_callback</a>(callback), <a class="code hl_variable" href="class_trigger.html#aa397ee634ceceea63120fd385f0d1f8c">m_oneTime</a>(oneTime), <a class="code hl_variable" href="class_trigger.html#ab4a2c6c07ab6cbf7f9d51fa53eae016c">m_triggered</a>(false) {}</div>
+</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_trigger.html#aee2301ccb84387beb5b25df5aab41a45">checkTrigger</a>(<a class="code hl_classRef" href="https://doc.qt.io/qt-6/qrectf.html">QRectF</a> playerRect);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_trigger.html#a465a643de1ace6e23b5d4e0f8c94d5a0">reset</a>();</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_trigger.html#af3f3b717e88b71bad84745d1c55c2d4f">isTriggered</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="class_trigger.html#abd869dc106ff3d811c76e552c69a3d1b">   34</a></span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qrectf.html">QRectF</a> <a class="code hl_variable" href="class_trigger.html#abd869dc106ff3d811c76e552c69a3d1b">m_zone</a>;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="class_trigger.html#aee608aa86d684e6339e11bd9a20bd5a4">   35</a></span>    <a class="code hl_enumeration" href="_trigger_8h.html#a59b7f49353f2a99b6c22d2eaae0fe9e9">TriggerType</a> <a class="code hl_variable" href="class_trigger.html#aee608aa86d684e6339e11bd9a20bd5a4">m_type</a>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="class_trigger.html#a02880fdc18d0dad1d73a6157a19ca8a0">   36</a></span>    std::function&lt;void()&gt; <a class="code hl_variable" href="class_trigger.html#a02880fdc18d0dad1d73a6157a19ca8a0">m_callback</a>;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="class_trigger.html#aa397ee634ceceea63120fd385f0d1f8c">   37</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="class_trigger.html#aa397ee634ceceea63120fd385f0d1f8c">m_oneTime</a>;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="class_trigger.html#ab4a2c6c07ab6cbf7f9d51fa53eae016c">   38</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="class_trigger.html#ab4a2c6c07ab6cbf7f9d51fa53eae016c">m_triggered</a>;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>};</div>
+</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="a_trigger_8h_html_a59b7f49353f2a99b6c22d2eaae0fe9e9"><div class="ttname"><a href="_trigger_8h.html#a59b7f49353f2a99b6c22d2eaae0fe9e9">TriggerType</a></div><div class="ttdeci">TriggerType</div><div class="ttdef"><b>Definition</b> <a href="#l00015">Trigger.h:15</a></div></div>
+<div class="ttc" id="a_trigger_8h_html_a59b7f49353f2a99b6c22d2eaae0fe9e9a4c775f01785801b0b11ec0cd5bdd7230"><div class="ttname"><a href="_trigger_8h.html#a59b7f49353f2a99b6c22d2eaae0fe9e9a4c775f01785801b0b11ec0cd5bdd7230">DIALOG</a></div><div class="ttdeci">@ DIALOG</div><div class="ttdef"><b>Definition</b> <a href="#l00016">Trigger.h:16</a></div></div>
+<div class="ttc" id="a_trigger_8h_html_a59b7f49353f2a99b6c22d2eaae0fe9e9a7371ba9fb2a9eea09946b6b8834cf2c1"><div class="ttname"><a href="_trigger_8h.html#a59b7f49353f2a99b6c22d2eaae0fe9e9a7371ba9fb2a9eea09946b6b8834cf2c1">SPAWN_ENEMIES</a></div><div class="ttdeci">@ SPAWN_ENEMIES</div><div class="ttdef"><b>Definition</b> <a href="#l00017">Trigger.h:17</a></div></div>
+<div class="ttc" id="aclass_trigger_html_a02880fdc18d0dad1d73a6157a19ca8a0"><div class="ttname"><a href="class_trigger.html#a02880fdc18d0dad1d73a6157a19ca8a0">Trigger::m_callback</a></div><div class="ttdeci">std::function&lt; void()&gt; m_callback</div><div class="ttdef"><b>Definition</b> <a href="#l00036">Trigger.h:36</a></div></div>
+<div class="ttc" id="aclass_trigger_html_a465a643de1ace6e23b5d4e0f8c94d5a0"><div class="ttname"><a href="class_trigger.html#a465a643de1ace6e23b5d4e0f8c94d5a0">Trigger::reset</a></div><div class="ttdeci">void reset()</div><div class="ttdoc">Réinitialise les triggers.</div><div class="ttdef"><b>Definition</b> <a href="_trigger_8cpp_source.html#l00039">Trigger.cpp:39</a></div></div>
+<div class="ttc" id="aclass_trigger_html_a94737addeb8306a36231e3f31c75a3a3"><div class="ttname"><a href="class_trigger.html#a94737addeb8306a36231e3f31c75a3a3">Trigger::Trigger</a></div><div class="ttdeci">Trigger(QRectF zone, TriggerType type, std::function&lt; void()&gt; callback, bool oneTime=true)</div><div class="ttdef"><b>Definition</b> <a href="#l00025">Trigger.h:25</a></div></div>
+<div class="ttc" id="aclass_trigger_html_aa397ee634ceceea63120fd385f0d1f8c"><div class="ttname"><a href="class_trigger.html#aa397ee634ceceea63120fd385f0d1f8c">Trigger::m_oneTime</a></div><div class="ttdeci">bool m_oneTime</div><div class="ttdef"><b>Definition</b> <a href="#l00037">Trigger.h:37</a></div></div>
+<div class="ttc" id="aclass_trigger_html_ab4a2c6c07ab6cbf7f9d51fa53eae016c"><div class="ttname"><a href="class_trigger.html#ab4a2c6c07ab6cbf7f9d51fa53eae016c">Trigger::m_triggered</a></div><div class="ttdeci">bool m_triggered</div><div class="ttdef"><b>Definition</b> <a href="#l00038">Trigger.h:38</a></div></div>
+<div class="ttc" id="aclass_trigger_html_abd869dc106ff3d811c76e552c69a3d1b"><div class="ttname"><a href="class_trigger.html#abd869dc106ff3d811c76e552c69a3d1b">Trigger::m_zone</a></div><div class="ttdeci">QRectF m_zone</div><div class="ttdef"><b>Definition</b> <a href="#l00034">Trigger.h:34</a></div></div>
+<div class="ttc" id="aclass_trigger_html_aee2301ccb84387beb5b25df5aab41a45"><div class="ttname"><a href="class_trigger.html#aee2301ccb84387beb5b25df5aab41a45">Trigger::checkTrigger</a></div><div class="ttdeci">bool checkTrigger(QRectF playerRect)</div><div class="ttdoc">Vérifie si un trigger est touché</div><div class="ttdef"><b>Definition</b> <a href="_trigger_8cpp_source.html#l00015">Trigger.cpp:15</a></div></div>
+<div class="ttc" id="aclass_trigger_html_aee608aa86d684e6339e11bd9a20bd5a4"><div class="ttname"><a href="class_trigger.html#aee608aa86d684e6339e11bd9a20bd5a4">Trigger::m_type</a></div><div class="ttdeci">TriggerType m_type</div><div class="ttdef"><b>Definition</b> <a href="#l00035">Trigger.h:35</a></div></div>
+<div class="ttc" id="aclass_trigger_html_af3f3b717e88b71bad84745d1c55c2d4f"><div class="ttname"><a href="class_trigger.html#af3f3b717e88b71bad84745d1c55c2d4f">Trigger::isTriggered</a></div><div class="ttdeci">bool isTriggered() const</div><div class="ttdoc">Vérifie le trigger.</div><div class="ttdef"><b>Definition</b> <a href="_trigger_8cpp_source.html#l00032">Trigger.cpp:32</a></div></div>
+<div class="ttc" id="aqrectf_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qrectf.html">QRectF</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le <span class="timestamp"></span> pour PathOfPain par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

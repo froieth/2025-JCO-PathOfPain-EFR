@@ -1,0 +1,610 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PathOfPain:  Fichier source de sprite.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">PathOfPain<span id="projectnumber">&#160;0.1</span>
+   </div>
+   <div id="projectbrief">PathOfPain</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">sprite.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="sprite_8cpp.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="sprite_8h.html">sprite.h</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;QDebug&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;QPainter&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &quot;<a class="code" href="gamescene_8h.html">gamescene.h</a>&quot;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &quot;<a class="code" href="spritetickhandler_8h.html">spritetickhandler.h</a>&quot;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keywordtype">int</span> <a class="code hl_variable" href="class_sprite.html#ab707f08eeff19b012494272af3f4cfb9">Sprite::s_spriteCount</a> = 0;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="sprite_8cpp.html#a72ec1145a0194739969f767652a3e52f">   17</a></span><span class="keyword">const</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="sprite_8cpp.html#a72ec1145a0194739969f767652a3e52f">NO_CURRENT_FRAME</a> = -1;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="}">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="class_sprite.html#ada1c078eb2f8d53a21cf1546570bb95b">   23</a></span><a class="code hl_function" href="class_sprite.html#ada1c078eb2f8d53a21cf1546570bb95b">Sprite::Sprite</a>(<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsitem.html#QGraphicsItem">QGraphicsItem</a>* pParent) : <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#QGraphicsPixmapItem">QGraphicsPixmapItem</a>(pParent) {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <a class="code hl_function" href="class_sprite.html#afa08551e158b1a0ab7768f221f5b560d">init</a>();</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>}</div>
+</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="}">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="class_sprite.html#a3105c58966f9b1ef45b0efa8742b4e80">   31</a></span><a class="code hl_function" href="class_sprite.html#ada1c078eb2f8d53a21cf1546570bb95b">Sprite::Sprite</a>(<span class="keyword">const</span> <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qpixmap.html">QPixmap</a>&amp; rPixmap, <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsitem.html#QGraphicsItem">QGraphicsItem</a>* pParent) : <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#QGraphicsPixmapItem">QGraphicsPixmapItem</a>(pParent) {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <a class="code hl_function" href="class_sprite.html#afa08551e158b1a0ab7768f221f5b560d">init</a>();</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <a class="code hl_function" href="class_sprite.html#ad382222eee275aa4bf98bdbeb6b0fc66">addAnimationFrame</a>(rPixmap);</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>}</div>
+</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
+<div class="foldopen" id="foldopen00040" data-start="{" data-end="}">
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="class_sprite.html#a2afada1b578e5ae78cbc93607b966197">   40</a></span><a class="code hl_function" href="class_sprite.html#ada1c078eb2f8d53a21cf1546570bb95b">Sprite::Sprite</a>(<span class="keyword">const</span> <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a>&amp; rImagePath, <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsitem.html#QGraphicsItem">QGraphicsItem</a>* pParent) : <a class="code hl_function" href="class_sprite.html#ada1c078eb2f8d53a21cf1546570bb95b">Sprite</a>(<a class="code hl_classRef" href="https://doc.qt.io/qt-6/qpixmap.html">QPixmap</a>(rImagePath), pParent) {</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>}</div>
+</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
+<div class="foldopen" id="foldopen00045" data-start="{" data-end="}">
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="class_sprite.html#a3c755f9671770919be9eb24f48d52067">   45</a></span><a class="code hl_function" href="class_sprite.html#a3c755f9671770919be9eb24f48d52067">Sprite::~Sprite</a>() {</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    emit <a class="code hl_signal" href="class_sprite.html#ab0ea57d51a0c26ea5fa06f2ac060b0b8">spriteDestroyed</a>(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="preprocessor">#ifdef DEBUG_SPRITE_COUNT</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_variable" href="class_sprite.html#ab707f08eeff19b012494272af3f4cfb9">s_spriteCount</a>--;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <a class="code hl_function" href="class_sprite.html#a9b4447727f3df1f2bd581c88e99759be">displaySpriteCount</a>();</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_sprite.html#aad06681db40b2841ae0d0bbdaee9a3b5">m_pTickHandler</a> != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keyword">delete</span> <a class="code hl_variable" href="class_sprite.html#aad06681db40b2841ae0d0bbdaee9a3b5">m_pTickHandler</a>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <a class="code hl_variable" href="class_sprite.html#aad06681db40b2841ae0d0bbdaee9a3b5">m_pTickHandler</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    }</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>}</div>
+</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="foldopen" id="foldopen00060" data-start="{" data-end="}">
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="class_sprite.html#ad382222eee275aa4bf98bdbeb6b0fc66">   60</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#ad382222eee275aa4bf98bdbeb6b0fc66">Sprite::addAnimationFrame</a>(<span class="keyword">const</span> <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qpixmap.html">QPixmap</a>&amp; rPixmap) {</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <a class="code hl_variable" href="class_sprite.html#abb9990a8d2d59868e1f6ef4afc0f7fbd">m_animationList</a>[<a class="code hl_variable" href="class_sprite.html#af37128f5026a18933d9397be8a91a244">m_currentAnimationIndex</a>] &lt;&lt; rPixmap;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <a class="code hl_slot" href="class_sprite.html#a9140b3d3b841f975c8e898e4638b12c8">onNextAnimationFrame</a>();</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>}</div>
+</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
+<div class="foldopen" id="foldopen00068" data-start="{" data-end="}">
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="class_sprite.html#a7dc5279506894215965f386b01e4dd2b">   68</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#a7dc5279506894215965f386b01e4dd2b">Sprite::setCurrentAnimationFrame</a>(<span class="keywordtype">int</span> frameIndex) {</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_sprite.html#abb9990a8d2d59868e1f6ef4afc0f7fbd">m_animationList</a>[<a class="code hl_variable" href="class_sprite.html#af37128f5026a18933d9397be8a91a244">m_currentAnimationIndex</a>].isEmpty())</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    <span class="keywordflow">if</span> (frameIndex &lt; 0 || frameIndex &gt;= <a class="code hl_variable" href="class_sprite.html#abb9990a8d2d59868e1f6ef4afc0f7fbd">m_animationList</a>[<a class="code hl_variable" href="class_sprite.html#af37128f5026a18933d9397be8a91a244">m_currentAnimationIndex</a>].count())</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        frameIndex = 0;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <a class="code hl_variable" href="class_sprite.html#ae099aa0d7f66c401a262584f733664f4">m_currentAnimationFrame</a> = frameIndex;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#setPixmap">setPixmap</a>(<a class="code hl_variable" href="class_sprite.html#abb9990a8d2d59868e1f6ef4afc0f7fbd">m_animationList</a>[<a class="code hl_variable" href="class_sprite.html#af37128f5026a18933d9397be8a91a244">m_currentAnimationIndex</a>][frameIndex]);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>}</div>
+</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="foldopen" id="foldopen00080" data-start="{" data-end="}">
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="class_sprite.html#a397441ca13e0b34e406ba606d6dcc4ad">   80</a></span><span class="keywordtype">int</span> <a class="code hl_property" href="class_sprite.html#a387d94e8a0d3bc5478684a33d7503bde">Sprite::currentAnimationFrame</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="class_sprite.html#ae099aa0d7f66c401a262584f733664f4">m_currentAnimationFrame</a>;</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>}</div>
+</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
+<div class="foldopen" id="foldopen00086" data-start="{" data-end="}">
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="class_sprite.html#a469d5c309dbd48895b4b98dfdb7e1917">   86</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#a469d5c309dbd48895b4b98dfdb7e1917">Sprite::clearAnimationFrames</a>() {</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <a class="code hl_variable" href="class_sprite.html#abb9990a8d2d59868e1f6ef4afc0f7fbd">m_animationList</a>[<a class="code hl_variable" href="class_sprite.html#af37128f5026a18933d9397be8a91a244">m_currentAnimationIndex</a>].clear();</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <a class="code hl_variable" href="class_sprite.html#ae099aa0d7f66c401a262584f733664f4">m_currentAnimationFrame</a> = <a class="code hl_variable" href="sprite_8cpp.html#a72ec1145a0194739969f767652a3e52f">NO_CURRENT_FRAME</a>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#setPixmap">setPixmap</a>(<a class="code hl_classRef" href="https://doc.qt.io/qt-6/qpixmap.html">QPixmap</a>()); <span class="comment">// On enlève l&#39;image du sprite afin d&#39;éviter toute confusion.</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>}</div>
+</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="foldopen" id="foldopen00093" data-start="{" data-end="}">
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="class_sprite.html#ad9817e2be70640236e55aaa83ade0dbf">   93</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#ad9817e2be70640236e55aaa83ade0dbf">Sprite::showNextAnimationFrame</a>() {</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <a class="code hl_slot" href="class_sprite.html#a9140b3d3b841f975c8e898e4638b12c8">onNextAnimationFrame</a>();</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>}</div>
+</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span></div>
+<div class="foldopen" id="foldopen00099" data-start="{" data-end="}">
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="class_sprite.html#aa27e28e0a1ed0153f4fcc9a9a3402e0f">   99</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#aa27e28e0a1ed0153f4fcc9a9a3402e0f">Sprite::setAnimationSpeed</a>(<span class="keywordtype">int</span> frameDuration) {</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    <span class="keywordflow">if</span> (frameDuration &lt;= 0)</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        <a class="code hl_variable" href="class_sprite.html#a899fec6a95727c80b9c5352326f5f12e">m_animationTimer</a>.stop();</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (frameDuration != <a class="code hl_variable" href="class_sprite.html#acc55ec74879cdbf0bbd3e3663d2e523f">m_frameDuration</a>) {</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        <a class="code hl_variable" href="class_sprite.html#acc55ec74879cdbf0bbd3e3663d2e523f">m_frameDuration</a> = frameDuration;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        <a class="code hl_variable" href="class_sprite.html#a899fec6a95727c80b9c5352326f5f12e">m_animationTimer</a>.setInterval(frameDuration);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    }</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>}</div>
+</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span></div>
+<div class="foldopen" id="foldopen00113" data-start="{" data-end="}">
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="class_sprite.html#a074145ffaab392784ffdac6264a8f92e">  113</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#a074145ffaab392784ffdac6264a8f92e">Sprite::stopAnimation</a>(<a class="code hl_enumeration" href="class_sprite.html#a4d99346e8d2a496efce98c9e07f189c4">AnimationStopMode</a> stopMode) {</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keywordflow">if</span> (!<a class="code hl_function" href="class_sprite.html#a08c30dd5ac15ec2b9366afff46cc64c4">isAnimationRunning</a>())</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <span class="keywordflow">if</span> (stopMode == <a class="code hl_enumvalue" href="class_sprite.html#a4d99346e8d2a496efce98c9e07f189c4a7d4e4236caf9f3c136fd73dfda09b925">Sprite::AnimationStopMode::IMMEDIATE_STOP</a>)</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        <a class="code hl_variable" href="class_sprite.html#a899fec6a95727c80b9c5352326f5f12e">m_animationTimer</a>.stop();</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (stopMode == <a class="code hl_enumvalue" href="class_sprite.html#a4d99346e8d2a496efce98c9e07f189c4a1bb2e8f896011a38b1b143d284235076">AnimationStopMode::END_OF_CYCLE_STOP</a>)</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <a class="code hl_variable" href="class_sprite.html#a7f24a7049219808e69f5feeb8430cf9e">m_animationStopLater</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>}</div>
+</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
+<div class="foldopen" id="foldopen00126" data-start="{" data-end="}">
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno"><a class="line" href="class_sprite.html#ac7d053af8f5cf1221d3cf016a4c65874">  126</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#ac7d053af8f5cf1221d3cf016a4c65874">Sprite::startAnimation</a>() {</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>    <a class="code hl_variable" href="class_sprite.html#ae099aa0d7f66c401a262584f733664f4">m_currentAnimationFrame</a> = <a class="code hl_variable" href="sprite_8cpp.html#a72ec1145a0194739969f767652a3e52f">NO_CURRENT_FRAME</a>;</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <a class="code hl_slot" href="class_sprite.html#a9140b3d3b841f975c8e898e4638b12c8">onNextAnimationFrame</a>();</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <a class="code hl_variable" href="class_sprite.html#a899fec6a95727c80b9c5352326f5f12e">m_animationTimer</a>.start();</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>}</div>
+</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span></div>
+<div class="foldopen" id="foldopen00135" data-start="{" data-end="}">
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="class_sprite.html#ab849becd99cd93e39fe78a3ab7659905">  135</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#ac7d053af8f5cf1221d3cf016a4c65874">Sprite::startAnimation</a>(<span class="keywordtype">int</span> frameDuration)  {</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <a class="code hl_function" href="class_sprite.html#aa27e28e0a1ed0153f4fcc9a9a3402e0f">setAnimationSpeed</a>(frameDuration);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <a class="code hl_function" href="class_sprite.html#ac7d053af8f5cf1221d3cf016a4c65874">startAnimation</a>();</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>}</div>
+</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span></div>
+<div class="foldopen" id="foldopen00142" data-start="{" data-end="}">
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno"><a class="line" href="class_sprite.html#ade32b29f4e79c5913aeba4c27ff8c13c">  142</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#ade32b29f4e79c5913aeba4c27ff8c13c">Sprite::startAnimationOnce</a>(<span class="keywordtype">int</span> frameDuration) {</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <a class="code hl_variable" href="class_sprite.html#aff6a877f4a0392384d40fc67c9894499">m_animateOnceOnly</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <a class="code hl_function" href="class_sprite.html#aa27e28e0a1ed0153f4fcc9a9a3402e0f">setAnimationSpeed</a>(frameDuration);</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <a class="code hl_function" href="class_sprite.html#ac7d053af8f5cf1221d3cf016a4c65874">startAnimation</a>();</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>}</div>
+</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span></div>
+<div class="foldopen" id="foldopen00149" data-start="{" data-end="}">
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno"><a class="line" href="class_sprite.html#a08c30dd5ac15ec2b9366afff46cc64c4">  149</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="class_sprite.html#a08c30dd5ac15ec2b9366afff46cc64c4">Sprite::isAnimationRunning</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="class_sprite.html#a899fec6a95727c80b9c5352326f5f12e">m_animationTimer</a>.isActive();</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>}</div>
+</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span></div>
+<div class="foldopen" id="foldopen00157" data-start="{" data-end="}">
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="class_sprite.html#a4047b63d33642d0f04d7856b12ad873e">  157</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#a4047b63d33642d0f04d7856b12ad873e">Sprite::addAnimation</a>() {</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    <a class="code hl_variable" href="class_sprite.html#abb9990a8d2d59868e1f6ef4afc0f7fbd">m_animationList</a>.append(<a class="code hl_classRef" href="https://doc.qt.io/qt-6/qlist.html">QList&lt;QPixmap&gt;</a>());</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span> </div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>}</div>
+</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span></div>
+<div class="foldopen" id="foldopen00163" data-start="{" data-end="}">
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno"><a class="line" href="class_sprite.html#a38a5549e535c3250db75f66bd32cdb3c">  163</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#a38a5549e535c3250db75f66bd32cdb3c">Sprite::clearAnimations</a>() {</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <a class="code hl_variable" href="class_sprite.html#abb9990a8d2d59868e1f6ef4afc0f7fbd">m_animationList</a>.clear();</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <a class="code hl_function" href="class_sprite.html#a4047b63d33642d0f04d7856b12ad873e">addAnimation</a>();</div>
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <a class="code hl_variable" href="class_sprite.html#af37128f5026a18933d9397be8a91a244">m_currentAnimationIndex</a> = 0;</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>}</div>
+</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span></div>
+<div class="foldopen" id="foldopen00170" data-start="{" data-end="}">
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="class_sprite.html#afe18f94d14e60caf9d3e463e584fc786">  170</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="class_sprite.html#afe18f94d14e60caf9d3e463e584fc786">Sprite::animationCount</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="class_sprite.html#abb9990a8d2d59868e1f6ef4afc0f7fbd">m_animationList</a>.count();</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>}</div>
+</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span></div>
+<div class="foldopen" id="foldopen00180" data-start="{" data-end="}">
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno"><a class="line" href="class_sprite.html#a4559f867e583934a097cca9ace923785">  180</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#a4559f867e583934a097cca9ace923785">Sprite::setActiveAnimation</a>(<span class="keywordtype">int</span> index) {</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>    <span class="keywordflow">if</span> (index &lt; 0 || index &gt;= <a class="code hl_variable" href="class_sprite.html#abb9990a8d2d59868e1f6ef4afc0f7fbd">m_animationList</a>.count())</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>        index = 0;</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <a class="code hl_variable" href="class_sprite.html#af37128f5026a18933d9397be8a91a244">m_currentAnimationIndex</a> = index;</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    <a class="code hl_function" href="class_sprite.html#a7dc5279506894215965f386b01e4dd2b">setCurrentAnimationFrame</a>(0);</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>}</div>
+</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span></div>
+<div class="foldopen" id="foldopen00189" data-start="{" data-end="}">
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="class_sprite.html#acdb488d8c15aff7a5e9ac76491b7ea0e">  189</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="class_sprite.html#acdb488d8c15aff7a5e9ac76491b7ea0e">Sprite::activeAnimationIndex</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="class_sprite.html#af37128f5026a18933d9397be8a91a244">m_currentAnimationIndex</a>;</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>}</div>
+</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span></div>
+<div class="foldopen" id="foldopen00196" data-start="{" data-end="}">
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno"><a class="line" href="class_sprite.html#a93d7b808a1bcb070fa0b484a9f0ab35b">  196</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#a93d7b808a1bcb070fa0b484a9f0ab35b">Sprite::setEmitSignalEndOfAnimationEnabled</a>(<span class="keywordtype">bool</span> <a class="code hl_property" href="class_sprite.html#a8befe765354d0ff4ab22a6a541c46c2f">enabled</a>) {</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <a class="code hl_variable" href="class_sprite.html#af5722837321483deb443861197b21cef">m_emitSignalEOA</a> = <a class="code hl_property" href="class_sprite.html#a8befe765354d0ff4ab22a6a541c46c2f">enabled</a>;</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>}</div>
+</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span></div>
+<div class="foldopen" id="foldopen00202" data-start="{" data-end="}">
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno"><a class="line" href="class_sprite.html#a8161492c75be0a4c785a77c9ca52e112">  202</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="class_sprite.html#a8161492c75be0a4c785a77c9ca52e112">Sprite::isEmitSignalEndOfAnimationEnabled</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="class_sprite.html#af5722837321483deb443861197b21cef">m_emitSignalEOA</a>;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>}</div>
+</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span></div>
+<div class="foldopen" id="foldopen00208" data-start="{" data-end="}">
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno"><a class="line" href="class_sprite.html#aac03f276e13a568726b6d4f4419326f2">  208</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#aac03f276e13a568726b6d4f4419326f2">Sprite::setParentScene</a>(<a class="code hl_class" href="class_game_scene.html">GameScene</a>* pScene) {</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>    <a class="code hl_variable" href="class_sprite.html#a63424f84c8bd5be97aeaadb6281d4a43">m_pParentScene</a> = pScene;</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>}</div>
+</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span> </div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span><span class="preprocessor">#ifdef QT_DEBUG</span></div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span><span class="keywordtype">void</span> <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsitem.html#paint">Sprite::paint</a>(<a class="code hl_classRef" href="https://doc.qt.io/qt-6/qpainter.html">QPainter</a>* pPainter, <span class="keyword">const</span> <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qstyleoptiongraphicsitem.html">QStyleOptionGraphicsItem</a>* pOption, <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qwidget.html">QWidget</a>* pWidget) {</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#paint">QGraphicsPixmapItem::paint</a>(pPainter, pOption, pWidget);</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span> </div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><span class="preprocessor">#ifdef DEBUG_BRECT</span></div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#setPen-2">setPen</a>(<a class="code hl_variableRef" href="https://doc.qt.io/qt-6/qt.html#GlobalColor-enum">Qt::cyan</a>);</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#drawRect-2">drawRect</a>(this-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#boundingRect">boundingRect</a>());</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span><span class="preprocessor">#ifdef DEBUG_SHAPE</span></div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#setPen-2">setPen</a>(<a class="code hl_variableRef" href="https://doc.qt.io/qt-6/qt.html#GlobalColor-enum">Qt::magenta</a>);</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>    pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#drawPath">drawPath</a>(this-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#shape">shape</a>());</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span> </div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_sprite.html#a82c42c8f09c30395c081cf8a4f048ebe">m_debugMode</a>) {</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>        <span class="comment">//pPainter-&gt;setClipRect(this-&gt;boundingRect()); // Pour ne pas dessiner en dehors du sprite</span></div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span> </div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#setPen-2">setPen</a>(<a class="code hl_variableRef" href="https://doc.qt.io/qt-6/qt.html#GlobalColor-enum">Qt::cyan</a>);</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#drawRect-2">drawRect</a>(this-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#boundingRect">boundingRect</a>());</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span> </div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#setPen-2">setPen</a>(<a class="code hl_variableRef" href="https://doc.qt.io/qt-6/qt.html#GlobalColor-enum">Qt::magenta</a>);</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#drawPath">drawPath</a>(this-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#shape">shape</a>());</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span> </div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>        <span class="comment">// Afficher la position x,y selon le système de coordonnées global</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>        <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qfont.html">QFont</a> font = pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#font">font</a>();</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>        font.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qfont.html#setPixelSize">setPixelSize</a>(<span class="keyword">static_cast&lt;</span><span class="keywordtype">int</span><span class="keyword">&gt;</span>(10.0/<a class="code hl_property" href="class_sprite.html#aba3aae8c80e39d45a913b9fcef6bbd50">scale</a>()));</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span>        font.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qfont.html#setStyleStrategy">setStyleStrategy</a>(<a class="code hl_variableRef" href="https://doc.qt.io/qt-6/qfont.html#StyleStrategy-enum">QFont::NoAntialias</a>);</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#setFont">setFont</a>(font);</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#setPen-2">setPen</a>(<a class="code hl_variableRef" href="https://doc.qt.io/qt-6/qt.html#GlobalColor-enum">Qt::white</a>);</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#drawText-1">drawText</a>(<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#boundingRect">boundingRect</a>().bottomLeft(), <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a>(<span class="stringliteral">&quot; X %0   Y %1&quot;</span>).arg(this-&gt;<a class="code hl_function" href="class_sprite.html#ab2564ed84a9b2630dff8dd2a4fe7258f">left</a>()).arg(this-&gt;<a class="code hl_function" href="class_sprite.html#ac0723be5ca8b27e4102faa182b712069">top</a>()));</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span> </div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span>        <span class="comment">// Suppression de la mise à l&#39;échelle</span></div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#save">save</a>();</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#scale">scale</a>(1.0/this-&gt;<a class="code hl_property" href="class_sprite.html#aba3aae8c80e39d45a913b9fcef6bbd50">scale</a>(), 1.0/this-&gt;<a class="code hl_property" href="class_sprite.html#aba3aae8c80e39d45a913b9fcef6bbd50">scale</a>());</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span> </div>
+<div class="line"><a id="l00247" name="l00247"></a><span class="lineno">  247</span>        <span class="comment">// Afficher le point chaud</span></div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno">  248</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#setPen-2">setPen</a>(<a class="code hl_variableRef" href="https://doc.qt.io/qt-6/qt.html#GlobalColor-enum">Qt::yellow</a>);</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#drawPoint-1">drawPoint</a>(0,0);</div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#drawEllipse-4">drawEllipse</a>(<a class="code hl_classRef" href="https://doc.qt.io/qt-6/qpoint.html">QPoint</a>(0,0), 5,5);</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span> </div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span>        <span class="comment">// Rétablissement de la mise à l&#39;échelle</span></div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span>        pPainter-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qpainter.html#restore">restore</a>();</div>
+<div class="line"><a id="l00254" name="l00254"></a><span class="lineno">  254</span>    }</div>
+<div class="line"><a id="l00255" name="l00255"></a><span class="lineno">  255</span>}</div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno">  256</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span></div>
+<div class="foldopen" id="foldopen00260" data-start="{" data-end="}">
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno"><a class="line" href="class_sprite.html#ad7b9cb1b2fea3a130b3ceb322d46f8e1">  260</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#ad7b9cb1b2fea3a130b3ceb322d46f8e1">Sprite::registerForTick</a>() {</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span>    Q_ASSERT(<a class="code hl_variable" href="class_sprite.html#a63424f84c8bd5be97aeaadb6281d4a43">m_pParentScene</a> != <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00262" name="l00262"></a><span class="lineno">  262</span>    <a class="code hl_variable" href="class_sprite.html#a63424f84c8bd5be97aeaadb6281d4a43">m_pParentScene</a>-&gt;registerSpriteForTick(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno">  263</span>}</div>
+</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span></div>
+<div class="foldopen" id="foldopen00266" data-start="{" data-end="}">
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno"><a class="line" href="class_sprite.html#ab8ad9166332d3552b4be37416b6eb6f4">  266</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#ab8ad9166332d3552b4be37416b6eb6f4">Sprite::unregisterFromTick</a>() {</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>    Q_ASSERT(<a class="code hl_variable" href="class_sprite.html#a63424f84c8bd5be97aeaadb6281d4a43">m_pParentScene</a> != <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>    <a class="code hl_variable" href="class_sprite.html#a63424f84c8bd5be97aeaadb6281d4a43">m_pParentScene</a>-&gt;unregisterSpriteFromTick(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>}</div>
+</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span></div>
+<div class="foldopen" id="foldopen00276" data-start="{" data-end="}">
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno"><a class="line" href="class_sprite.html#a613ffe7e1cfea09977d5985104a94d46">  276</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#a613ffe7e1cfea09977d5985104a94d46">Sprite::tick</a>(<span class="keywordtype">long</span> <span class="keywordtype">long</span> elapsedTimeInMilliseconds) {</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_sprite.html#aad06681db40b2841ae0d0bbdaee9a3b5">m_pTickHandler</a>)</div>
+<div class="line"><a id="l00278" name="l00278"></a><span class="lineno">  278</span>        <a class="code hl_variable" href="class_sprite.html#aad06681db40b2841ae0d0bbdaee9a3b5">m_pTickHandler</a>-&gt;tick(elapsedTimeInMilliseconds);</div>
+<div class="line"><a id="l00279" name="l00279"></a><span class="lineno">  279</span>}</div>
+</div>
+<div class="line"><a id="l00280" name="l00280"></a><span class="lineno">  280</span></div>
+<div class="foldopen" id="foldopen00285" data-start="{" data-end="}">
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno"><a class="line" href="class_sprite.html#a824c82dee03274adfee1287bda73ff66">  285</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#a824c82dee03274adfee1287bda73ff66">Sprite::setTickHandler</a>(<a class="code hl_class" href="class_sprite_tick_handler.html">SpriteTickHandler</a>* pTickHandler) {</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>    <a class="code hl_function" href="class_sprite.html#aa4f515244ff52da72e5fb58a9042ea84">removeTickHandler</a>();</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>    <a class="code hl_variable" href="class_sprite.html#aad06681db40b2841ae0d0bbdaee9a3b5">m_pTickHandler</a> = pTickHandler;</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>    pTickHandler-&gt;<a class="code hl_function" href="class_sprite_tick_handler.html#a107a84168474e213cc06cdc77e4d7b86">setParentSprite</a>(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    pTickHandler-&gt;<a class="code hl_function" href="class_sprite_tick_handler.html#a2c1c5399a6d61d6489d926acf6349622">init</a>();</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>}</div>
+</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span></div>
+<div class="foldopen" id="foldopen00293" data-start="{" data-end="}">
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno"><a class="line" href="class_sprite.html#aef81d20c2b5b6d307eb56c0679f2b4fd">  293</a></span><a class="code hl_class" href="class_sprite_tick_handler.html">SpriteTickHandler</a>*<a class="code hl_function" href="class_sprite.html#aef81d20c2b5b6d307eb56c0679f2b4fd">Sprite::tickHandler</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="class_sprite.html#aad06681db40b2841ae0d0bbdaee9a3b5">m_pTickHandler</a>;</div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>}</div>
+</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span></div>
+<div class="foldopen" id="foldopen00298" data-start="{" data-end="}">
+<div class="line"><a id="l00298" name="l00298"></a><span class="lineno"><a class="line" href="class_sprite.html#aa4f515244ff52da72e5fb58a9042ea84">  298</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#aa4f515244ff52da72e5fb58a9042ea84">Sprite::removeTickHandler</a>() {</div>
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_sprite.html#aad06681db40b2841ae0d0bbdaee9a3b5">m_pTickHandler</a> != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>        <span class="keyword">delete</span> <a class="code hl_variable" href="class_sprite.html#aad06681db40b2841ae0d0bbdaee9a3b5">m_pTickHandler</a>;</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>        <a class="code hl_variable" href="class_sprite.html#aad06681db40b2841ae0d0bbdaee9a3b5">m_pTickHandler</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    }</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>}</div>
+</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span></div>
+<div class="foldopen" id="foldopen00306" data-start="{" data-end="}">
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno"><a class="line" href="class_sprite.html#a62f3d63b0ce906fa1caa71efd847ffec">  306</a></span><a class="code hl_class" href="class_game_scene.html">GameScene</a>* <a class="code hl_function" href="class_sprite.html#a62f3d63b0ce906fa1caa71efd847ffec">Sprite::parentScene</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="class_sprite.html#a63424f84c8bd5be97aeaadb6281d4a43">m_pParentScene</a>;</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span>}</div>
+</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span></div>
+<div class="foldopen" id="foldopen00312" data-start="{" data-end="}">
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno"><a class="line" href="class_sprite.html#a233879816c4ce6ef543ef0f099980e19">  312</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#a233879816c4ce6ef543ef0f099980e19">Sprite::setDebugModeEnabled</a>(<span class="keywordtype">bool</span> <a class="code hl_property" href="class_sprite.html#a8befe765354d0ff4ab22a6a541c46c2f">enabled</a>) {</div>
+<div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span>    <a class="code hl_variable" href="class_sprite.html#a82c42c8f09c30395c081cf8a4f048ebe">m_debugMode</a> = <a class="code hl_property" href="class_sprite.html#a8befe765354d0ff4ab22a6a541c46c2f">enabled</a>;</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span>    this-&gt;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsitem.html#update">update</a>();</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>}</div>
+</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span></div>
+<div class="foldopen" id="foldopen00318" data-start="{" data-end="}">
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno"><a class="line" href="class_sprite.html#a9b4447727f3df1f2bd581c88e99759be">  318</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#a9b4447727f3df1f2bd581c88e99759be">Sprite::displaySpriteCount</a>() {</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    qDebug() &lt;&lt; <span class="stringliteral">&quot;Nombre de sprites : &quot;</span> &lt;&lt; <a class="code hl_variable" href="class_sprite.html#ab707f08eeff19b012494272af3f4cfb9">s_spriteCount</a>;</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>}</div>
+</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span></div>
+<div class="foldopen" id="foldopen00326" data-start="{" data-end="}">
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno"><a class="line" href="class_sprite.html#aaf606dfaaf05fba692b467ade8db69c9">  326</a></span><a class="code hl_classRef" href="https://doc.qt.io/qt-6/qlist.html">QList&lt;Sprite*&gt;</a> <a class="code hl_function" href="class_sprite.html#aaf606dfaaf05fba692b467ade8db69c9">Sprite::collidingSprites</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qlist.html">QList&lt;Sprite*&gt;</a> collidingSpriteList;</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span> </div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_sprite.html#a63424f84c8bd5be97aeaadb6281d4a43">m_pParentScene</a> != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>        collidingSpriteList = <a class="code hl_variable" href="class_sprite.html#a63424f84c8bd5be97aeaadb6281d4a43">m_pParentScene</a>-&gt;collidingSprites(<span class="keyword">this</span>);</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>        qDebug() &lt;&lt; <span class="stringliteral">&quot;Le sprite ne fait pas partie d&#39;une scène.&quot;</span>;</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span>    }</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>    <span class="keywordflow">return</span> collidingSpriteList;</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>}</div>
+</div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span></div>
+<div class="foldopen" id="foldopen00342" data-start="{" data-end="}">
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno"><a class="line" href="class_sprite.html#aee974358c719cd67af3d1f9c7afbf98f">  342</a></span><a class="code hl_classRef" href="https://doc.qt.io/qt-6/qlist.html">QList&lt;Sprite*&gt;</a> <a class="code hl_function" href="class_sprite.html#aaf606dfaaf05fba692b467ade8db69c9">Sprite::collidingSprites</a>(<span class="keyword">const</span> <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qrectf.html">QRectF</a>&amp; rRect)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qlist.html">QList&lt;Sprite*&gt;</a> collidingSpriteList;</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span> </div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_sprite.html#a63424f84c8bd5be97aeaadb6281d4a43">m_pParentScene</a> != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>        collidingSpriteList = <a class="code hl_variable" href="class_sprite.html#a63424f84c8bd5be97aeaadb6281d4a43">m_pParentScene</a>-&gt;collidingSprites(rRect);</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span> </div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>        <span class="comment">// Ce sprite lui-même collisionne avec le rectangle donné. Il faut donc l&#39;ignorer.</span></div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>        collidingSpriteList.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qlist.html#removeAll">removeAll</a>(<span class="keyword">const_cast&lt;</span><a class="code hl_function" href="class_sprite.html#ada1c078eb2f8d53a21cf1546570bb95b">Sprite</a>*<span class="keyword">&gt;</span>(<span class="keyword">this</span>));</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        qDebug() &lt;&lt; <span class="stringliteral">&quot;Le sprite ne fait pas partie d&#39;une scène.&quot;</span>;</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>    }</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    <span class="keywordflow">return</span> collidingSpriteList;</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>}</div>
+</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span></div>
+<div class="foldopen" id="foldopen00361" data-start="{" data-end="}">
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno"><a class="line" href="class_sprite.html#a81cce6d62f74f36080906542a19e3219">  361</a></span><a class="code hl_classRef" href="https://doc.qt.io/qt-6/qlist.html">QList&lt;Sprite*&gt;</a> <a class="code hl_function" href="class_sprite.html#aaf606dfaaf05fba692b467ade8db69c9">Sprite::collidingSprites</a>(<span class="keyword">const</span> <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qpainterpath.html">QPainterPath</a>&amp; rShape)<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qlist.html">QList&lt;Sprite*&gt;</a> collidingSpriteList;</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span> </div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_sprite.html#a63424f84c8bd5be97aeaadb6281d4a43">m_pParentScene</a> != <span class="keyword">nullptr</span>) {</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>        collidingSpriteList = <a class="code hl_variable" href="class_sprite.html#a63424f84c8bd5be97aeaadb6281d4a43">m_pParentScene</a>-&gt;collidingSprites(rShape);</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span> </div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        <span class="comment">// Ce sprite lui-même collisionne avec le rectangle donné. Il faut donc l&#39;ignorer.</span></div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>        collidingSpriteList.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qlist.html#removeAll">removeAll</a>(<span class="keyword">const_cast&lt;</span><a class="code hl_function" href="class_sprite.html#ada1c078eb2f8d53a21cf1546570bb95b">Sprite</a>*<span class="keyword">&gt;</span>(<span class="keyword">this</span>));</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>        qDebug() &lt;&lt; <span class="stringliteral">&quot;Le sprite ne fait pas partie d&#39;une scène.&quot;</span>;</div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>    }</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>    <span class="keywordflow">return</span> collidingSpriteList;</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>}</div>
+</div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span></div>
+<div class="foldopen" id="foldopen00376" data-start="{" data-end="}">
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno"><a class="line" href="class_sprite.html#afa08551e158b1a0ab7768f221f5b560d">  376</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_sprite.html#afa08551e158b1a0ab7768f221f5b560d">Sprite::init</a>() {</div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>    <a class="code hl_variable" href="class_sprite.html#aad06681db40b2841ae0d0bbdaee9a3b5">m_pTickHandler</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>    <a class="code hl_variable" href="class_sprite.html#a63424f84c8bd5be97aeaadb6281d4a43">m_pParentScene</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>    <a class="code hl_variable" href="class_sprite.html#af5722837321483deb443861197b21cef">m_emitSignalEOA</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>    <a class="code hl_variable" href="class_sprite.html#acc55ec74879cdbf0bbd3e3663d2e523f">m_frameDuration</a> = 0;</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>    <a class="code hl_variable" href="class_sprite.html#ae099aa0d7f66c401a262584f733664f4">m_currentAnimationFrame</a> = <a class="code hl_variable" href="sprite_8cpp.html#a72ec1145a0194739969f767652a3e52f">NO_CURRENT_FRAME</a>;</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>    <a class="code hl_variable" href="class_sprite.html#af37128f5026a18933d9397be8a91a244">m_currentAnimationIndex</a> = 0;</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span> </div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>    <span class="comment">// Par défaut, le sprite possède une (unique) liste d&#39;animation</span></div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>    <a class="code hl_function" href="class_sprite.html#a4047b63d33642d0f04d7856b12ad873e">addAnimation</a>();</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span> </div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>    <a class="code hl_variable" href="class_sprite.html#a1f89c13b8d0791952589d94030cb251e">m_customType</a> = -1;</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>    <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qobject.html#connect-4">connect</a>(&amp;<a class="code hl_variable" href="class_sprite.html#a899fec6a95727c80b9c5352326f5f12e">m_animationTimer</a>, &amp;<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qtimer.html#timeout">QTimer::timeout</a>, <span class="keyword">this</span>, &amp;<a class="code hl_slot" href="class_sprite.html#a9140b3d3b841f975c8e898e4638b12c8">Sprite::onNextAnimationFrame</a>);</div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span> </div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span><span class="preprocessor">#ifdef DEBUG_SPRITE_COUNT</span></div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>    <a class="code hl_variable" href="class_sprite.html#ab707f08eeff19b012494272af3f4cfb9">s_spriteCount</a>++;</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>    <a class="code hl_function" href="class_sprite.html#a9b4447727f3df1f2bd581c88e99759be">displaySpriteCount</a>();</div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>}</div>
+</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span></div>
+<div class="foldopen" id="foldopen00399" data-start="{" data-end="}">
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno"><a class="line" href="class_sprite.html#a9140b3d3b841f975c8e898e4638b12c8">  399</a></span><span class="keywordtype">void</span> <a class="code hl_slot" href="class_sprite.html#a9140b3d3b841f975c8e898e4638b12c8">Sprite::onNextAnimationFrame</a>() {</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_sprite.html#abb9990a8d2d59868e1f6ef4afc0f7fbd">m_animationList</a>[<a class="code hl_variable" href="class_sprite.html#af37128f5026a18933d9397be8a91a244">m_currentAnimationIndex</a>].isEmpty()) {</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>        <a class="code hl_variable" href="class_sprite.html#ae099aa0d7f66c401a262584f733664f4">m_currentAnimationFrame</a> = <a class="code hl_variable" href="sprite_8cpp.html#a72ec1145a0194739969f767652a3e52f">NO_CURRENT_FRAME</a>;</div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>    }</div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span> </div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    <span class="keywordtype">int</span> PreviousAnimationFrame = <a class="code hl_variable" href="class_sprite.html#ae099aa0d7f66c401a262584f733664f4">m_currentAnimationFrame</a>;</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    ++<a class="code hl_variable" href="class_sprite.html#ae099aa0d7f66c401a262584f733664f4">m_currentAnimationFrame</a>;</div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_sprite.html#ae099aa0d7f66c401a262584f733664f4">m_currentAnimationFrame</a> &gt;= <a class="code hl_variable" href="class_sprite.html#abb9990a8d2d59868e1f6ef4afc0f7fbd">m_animationList</a>[<a class="code hl_variable" href="class_sprite.html#af37128f5026a18933d9397be8a91a244">m_currentAnimationIndex</a>].count()) {</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>        <a class="code hl_variable" href="class_sprite.html#ae099aa0d7f66c401a262584f733664f4">m_currentAnimationFrame</a> = 0;</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_sprite.html#af5722837321483deb443861197b21cef">m_emitSignalEOA</a>)</div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span>            emit <a class="code hl_signal" href="class_sprite.html#a795fd87ba5a11956ddd7d504babb0c58">animationFinished</a>();</div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_sprite.html#aff6a877f4a0392384d40fc67c9894499">m_animateOnceOnly</a>) {</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>            <a class="code hl_variable" href="class_sprite.html#aff6a877f4a0392384d40fc67c9894499">m_animateOnceOnly</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>            <a class="code hl_function" href="class_sprite.html#a074145ffaab392784ffdac6264a8f92e">stopAnimation</a>(<a class="code hl_enumvalue" href="class_sprite.html#a4d99346e8d2a496efce98c9e07f189c4a7d4e4236caf9f3c136fd73dfda09b925">AnimationStopMode::IMMEDIATE_STOP</a>);</div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>        }</div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span>        <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_sprite.html#a7f24a7049219808e69f5feeb8430cf9e">m_animationStopLater</a>) {</div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>            <a class="code hl_variable" href="class_sprite.html#a7f24a7049219808e69f5feeb8430cf9e">m_animationStopLater</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span>            <a class="code hl_function" href="class_sprite.html#a074145ffaab392784ffdac6264a8f92e">stopAnimation</a>(<a class="code hl_enumvalue" href="class_sprite.html#a4d99346e8d2a496efce98c9e07f189c4a7d4e4236caf9f3c136fd73dfda09b925">AnimationStopMode::IMMEDIATE_STOP</a>);</div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>        }</div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>    }</div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>    <span class="keywordflow">if</span> (PreviousAnimationFrame != <a class="code hl_variable" href="class_sprite.html#ae099aa0d7f66c401a262584f733664f4">m_currentAnimationFrame</a>) {</div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>        <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#setPixmap">setPixmap</a>(<a class="code hl_variable" href="class_sprite.html#abb9990a8d2d59868e1f6ef4afc0f7fbd">m_animationList</a>[<a class="code hl_variable" href="class_sprite.html#af37128f5026a18933d9397be8a91a244">m_currentAnimationIndex</a>][<a class="code hl_variable" href="class_sprite.html#ae099aa0d7f66c401a262584f733664f4">m_currentAnimationFrame</a>]);</div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>        <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicsitem.html#update">update</a>();</div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span>    }</div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>}</div>
+</div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span> </div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span><span class="preprocessor">#ifdef QT_DEBUG</span></div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span><a class="code hl_classRef" href="https://doc.qt.io/qt-6/qdebug.html">QDebug</a> operator&lt;&lt;(<a class="code hl_classRef" href="https://doc.qt.io/qt-6/qdebug.html">QDebug</a> dbg, <span class="keyword">const</span> <a class="code hl_class" href="class_sprite.html">Sprite</a>&amp; sprite) {</div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qdebugstatesaver.html">QDebugStateSaver</a> saver(dbg);</div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span> </div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>    dbg &lt;&lt; <span class="stringliteral">&quot;Sprite(brect : &quot;</span> &lt;&lt; sprite.<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#boundingRect">boundingRect</a>();</div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>    dbg &lt;&lt; <span class="stringliteral">&quot; global brect : &quot;</span> &lt;&lt; sprite.<a class="code hl_function" href="class_sprite.html#ad33022eec2e1a4ed897fe523af940856">globalBoundingRect</a>();</div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>    dbg &lt;&lt; <span class="stringliteral">&quot; x : &quot;</span> &lt;&lt; sprite.<a class="code hl_property" href="class_sprite.html#a51090ee6576ba2c6aa421f7bdf44aceb">x</a>();</div>
+<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>    dbg &lt;&lt; <span class="stringliteral">&quot; y : &quot;</span> &lt;&lt; sprite.<a class="code hl_property" href="class_sprite.html#afe352316b4e023697edd1e6199f43fc1">y</a>();</div>
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>    dbg &lt;&lt; <span class="stringliteral">&quot; left : &quot;</span> &lt;&lt; sprite.<a class="code hl_function" href="class_sprite.html#ab2564ed84a9b2630dff8dd2a4fe7258f">left</a>();</div>
+<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>    dbg &lt;&lt; <span class="stringliteral">&quot; right : &quot;</span> &lt;&lt; sprite.<a class="code hl_function" href="class_sprite.html#ac9e9f23530aadc2cae96dac83345915c">right</a>();</div>
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>    dbg &lt;&lt; <span class="stringliteral">&quot; top : &quot;</span> &lt;&lt; sprite.<a class="code hl_function" href="class_sprite.html#ac0723be5ca8b27e4102faa182b712069">top</a>();</div>
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>    dbg &lt;&lt; <span class="stringliteral">&quot; bottom : &quot;</span> &lt;&lt; sprite.<a class="code hl_function" href="class_sprite.html#aca35bb258132ac260b9df44df98ea53e">bottom</a>();</div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>    dbg &lt;&lt; <span class="stringliteral">&quot; width : &quot;</span> &lt;&lt; sprite.<a class="code hl_function" href="class_sprite.html#ae54fdccd78b9b3c0e7698e31bc52d369">width</a>();</div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>    dbg &lt;&lt; <span class="stringliteral">&quot; height : &quot;</span> &lt;&lt; sprite.<a class="code hl_function" href="class_sprite.html#ab4754e16f1e56e9ce1795ae2233e2653">height</a>();</div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>    dbg &lt;&lt; <span class="stringliteral">&quot;)&quot;</span>;</div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>    <span class="keywordflow">return</span> dbg;</div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>}</div>
+<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclass_game_scene_html"><div class="ttname"><a href="class_game_scene.html">GameScene</a></div><div class="ttdoc">Représente l&#39;espace 2D du jeu.</div><div class="ttdef"><b>Definition</b> <a href="gamescene_8h_source.html#l00047">gamescene.h:48</a></div></div>
+<div class="ttc" id="aclass_sprite_html"><div class="ttname"><a href="class_sprite.html">Sprite</a></div><div class="ttdoc">Classe qui représente un élément d&#39;animation graphique 2D.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00161">sprite.h:162</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a074145ffaab392784ffdac6264a8f92e"><div class="ttname"><a href="class_sprite.html#a074145ffaab392784ffdac6264a8f92e">Sprite::stopAnimation</a></div><div class="ttdeci">void stopAnimation(AnimationStopMode stopMode=AnimationStopMode::IMMEDIATE_STOP)</div><div class="ttdef"><b>Definition</b> <a href="#l00113">sprite.cpp:113</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a08c30dd5ac15ec2b9366afff46cc64c4"><div class="ttname"><a href="class_sprite.html#a08c30dd5ac15ec2b9366afff46cc64c4">Sprite::isAnimationRunning</a></div><div class="ttdeci">bool isAnimationRunning() const</div><div class="ttdef"><b>Definition</b> <a href="#l00149">sprite.cpp:149</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a1f89c13b8d0791952589d94030cb251e"><div class="ttname"><a href="class_sprite.html#a1f89c13b8d0791952589d94030cb251e">Sprite::m_customType</a></div><div class="ttdeci">int m_customType</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00275">sprite.h:275</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a233879816c4ce6ef543ef0f099980e19"><div class="ttname"><a href="class_sprite.html#a233879816c4ce6ef543ef0f099980e19">Sprite::setDebugModeEnabled</a></div><div class="ttdeci">void setDebugModeEnabled(bool enabled)</div><div class="ttdef"><b>Definition</b> <a href="#l00312">sprite.cpp:312</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a387d94e8a0d3bc5478684a33d7503bde"><div class="ttname"><a href="class_sprite.html#a387d94e8a0d3bc5478684a33d7503bde">Sprite::currentAnimationFrame</a></div><div class="ttdeci">int currentAnimationFrame</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00174">sprite.h:174</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a38a5549e535c3250db75f66bd32cdb3c"><div class="ttname"><a href="class_sprite.html#a38a5549e535c3250db75f66bd32cdb3c">Sprite::clearAnimations</a></div><div class="ttdeci">void clearAnimations()</div><div class="ttdoc">Efface toutes les animations d&#39;un sprite mais en préserve une vide.</div><div class="ttdef"><b>Definition</b> <a href="#l00163">sprite.cpp:163</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a3c755f9671770919be9eb24f48d52067"><div class="ttname"><a href="class_sprite.html#a3c755f9671770919be9eb24f48d52067">Sprite::~Sprite</a></div><div class="ttdeci">virtual ~Sprite() override</div><div class="ttdoc">Destructeur.</div><div class="ttdef"><b>Definition</b> <a href="#l00045">sprite.cpp:45</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a4047b63d33642d0f04d7856b12ad873e"><div class="ttname"><a href="class_sprite.html#a4047b63d33642d0f04d7856b12ad873e">Sprite::addAnimation</a></div><div class="ttdeci">void addAnimation()</div><div class="ttdef"><b>Definition</b> <a href="#l00157">sprite.cpp:157</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a4559f867e583934a097cca9ace923785"><div class="ttname"><a href="class_sprite.html#a4559f867e583934a097cca9ace923785">Sprite::setActiveAnimation</a></div><div class="ttdeci">void setActiveAnimation(int index)</div><div class="ttdef"><b>Definition</b> <a href="#l00180">sprite.cpp:180</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a469d5c309dbd48895b4b98dfdb7e1917"><div class="ttname"><a href="class_sprite.html#a469d5c309dbd48895b4b98dfdb7e1917">Sprite::clearAnimationFrames</a></div><div class="ttdeci">void clearAnimationFrames()</div><div class="ttdef"><b>Definition</b> <a href="#l00086">sprite.cpp:86</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a4d99346e8d2a496efce98c9e07f189c4"><div class="ttname"><a href="class_sprite.html#a4d99346e8d2a496efce98c9e07f189c4">Sprite::AnimationStopMode</a></div><div class="ttdeci">AnimationStopMode</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00177">sprite.h:177</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a4d99346e8d2a496efce98c9e07f189c4a1bb2e8f896011a38b1b143d284235076"><div class="ttname"><a href="class_sprite.html#a4d99346e8d2a496efce98c9e07f189c4a1bb2e8f896011a38b1b143d284235076">Sprite::AnimationStopMode::END_OF_CYCLE_STOP</a></div><div class="ttdeci">@ END_OF_CYCLE_STOP</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00179">sprite.h:179</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a4d99346e8d2a496efce98c9e07f189c4a7d4e4236caf9f3c136fd73dfda09b925"><div class="ttname"><a href="class_sprite.html#a4d99346e8d2a496efce98c9e07f189c4a7d4e4236caf9f3c136fd73dfda09b925">Sprite::AnimationStopMode::IMMEDIATE_STOP</a></div><div class="ttdeci">@ IMMEDIATE_STOP</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00178">sprite.h:178</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a51090ee6576ba2c6aa421f7bdf44aceb"><div class="ttname"><a href="class_sprite.html#a51090ee6576ba2c6aa421f7bdf44aceb">Sprite::x</a></div><div class="ttdeci">qreal x</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00168">sprite.h:168</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a613ffe7e1cfea09977d5985104a94d46"><div class="ttname"><a href="class_sprite.html#a613ffe7e1cfea09977d5985104a94d46">Sprite::tick</a></div><div class="ttdeci">virtual void tick(long long elapsedTimeInMilliseconds)</div><div class="ttdef"><b>Definition</b> <a href="#l00276">sprite.cpp:276</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a62f3d63b0ce906fa1caa71efd847ffec"><div class="ttname"><a href="class_sprite.html#a62f3d63b0ce906fa1caa71efd847ffec">Sprite::parentScene</a></div><div class="ttdeci">GameScene * parentScene() const</div><div class="ttdef"><b>Definition</b> <a href="#l00306">sprite.cpp:306</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a63424f84c8bd5be97aeaadb6281d4a43"><div class="ttname"><a href="class_sprite.html#a63424f84c8bd5be97aeaadb6281d4a43">Sprite::m_pParentScene</a></div><div class="ttdeci">GameScene * m_pParentScene</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00254">sprite.h:254</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a795fd87ba5a11956ddd7d504babb0c58"><div class="ttname"><a href="class_sprite.html#a795fd87ba5a11956ddd7d504babb0c58">Sprite::animationFinished</a></div><div class="ttdeci">void animationFinished()</div><div class="ttdef"><b>Definition</b> <a href="moc__sprite_8cpp_source.html#l00263">moc_sprite.cpp:263</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a7dc5279506894215965f386b01e4dd2b"><div class="ttname"><a href="class_sprite.html#a7dc5279506894215965f386b01e4dd2b">Sprite::setCurrentAnimationFrame</a></div><div class="ttdeci">void setCurrentAnimationFrame(int frameIndex)</div><div class="ttdef"><b>Definition</b> <a href="#l00068">sprite.cpp:68</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a7f24a7049219808e69f5feeb8430cf9e"><div class="ttname"><a href="class_sprite.html#a7f24a7049219808e69f5feeb8430cf9e">Sprite::m_animationStopLater</a></div><div class="ttdeci">bool m_animationStopLater</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00268">sprite.h:268</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a8161492c75be0a4c785a77c9ca52e112"><div class="ttname"><a href="class_sprite.html#a8161492c75be0a4c785a77c9ca52e112">Sprite::isEmitSignalEndOfAnimationEnabled</a></div><div class="ttdeci">bool isEmitSignalEndOfAnimationEnabled() const</div><div class="ttdef"><b>Definition</b> <a href="#l00202">sprite.cpp:202</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a824c82dee03274adfee1287bda73ff66"><div class="ttname"><a href="class_sprite.html#a824c82dee03274adfee1287bda73ff66">Sprite::setTickHandler</a></div><div class="ttdeci">void setTickHandler(SpriteTickHandler *pTickHandler)</div><div class="ttdef"><b>Definition</b> <a href="#l00285">sprite.cpp:285</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a82c42c8f09c30395c081cf8a4f048ebe"><div class="ttname"><a href="class_sprite.html#a82c42c8f09c30395c081cf8a4f048ebe">Sprite::m_debugMode</a></div><div class="ttdeci">bool m_debugMode</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00277">sprite.h:277</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a899fec6a95727c80b9c5352326f5f12e"><div class="ttname"><a href="class_sprite.html#a899fec6a95727c80b9c5352326f5f12e">Sprite::m_animationTimer</a></div><div class="ttdeci">QTimer m_animationTimer</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00264">sprite.h:264</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a8befe765354d0ff4ab22a6a541c46c2f"><div class="ttname"><a href="class_sprite.html#a8befe765354d0ff4ab22a6a541c46c2f">Sprite::enabled</a></div><div class="ttdeci">bool enabled</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00165">sprite.h:165</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a9140b3d3b841f975c8e898e4638b12c8"><div class="ttname"><a href="class_sprite.html#a9140b3d3b841f975c8e898e4638b12c8">Sprite::onNextAnimationFrame</a></div><div class="ttdeci">void onNextAnimationFrame()</div><div class="ttdef"><b>Definition</b> <a href="#l00399">sprite.cpp:399</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a93d7b808a1bcb070fa0b484a9f0ab35b"><div class="ttname"><a href="class_sprite.html#a93d7b808a1bcb070fa0b484a9f0ab35b">Sprite::setEmitSignalEndOfAnimationEnabled</a></div><div class="ttdeci">void setEmitSignalEndOfAnimationEnabled(bool enabled)</div><div class="ttdef"><b>Definition</b> <a href="#l00196">sprite.cpp:196</a></div></div>
+<div class="ttc" id="aclass_sprite_html_a9b4447727f3df1f2bd581c88e99759be"><div class="ttname"><a href="class_sprite.html#a9b4447727f3df1f2bd581c88e99759be">Sprite::displaySpriteCount</a></div><div class="ttdeci">static void displaySpriteCount()</div><div class="ttdoc">Affiche dans la sortie de debug le nombre de sprites existants.</div><div class="ttdef"><b>Definition</b> <a href="#l00318">sprite.cpp:318</a></div></div>
+<div class="ttc" id="aclass_sprite_html_aa27e28e0a1ed0153f4fcc9a9a3402e0f"><div class="ttname"><a href="class_sprite.html#aa27e28e0a1ed0153f4fcc9a9a3402e0f">Sprite::setAnimationSpeed</a></div><div class="ttdeci">void setAnimationSpeed(int frameDuration)</div><div class="ttdef"><b>Definition</b> <a href="#l00099">sprite.cpp:99</a></div></div>
+<div class="ttc" id="aclass_sprite_html_aa4f515244ff52da72e5fb58a9042ea84"><div class="ttname"><a href="class_sprite.html#aa4f515244ff52da72e5fb58a9042ea84">Sprite::removeTickHandler</a></div><div class="ttdeci">void removeTickHandler()</div><div class="ttdoc">Supprime (et efface) le gestionnaire de tick actuel.</div><div class="ttdef"><b>Definition</b> <a href="#l00298">sprite.cpp:298</a></div></div>
+<div class="ttc" id="aclass_sprite_html_aac03f276e13a568726b6d4f4419326f2"><div class="ttname"><a href="class_sprite.html#aac03f276e13a568726b6d4f4419326f2">Sprite::setParentScene</a></div><div class="ttdeci">void setParentScene(GameScene *pScene)</div><div class="ttdef"><b>Definition</b> <a href="#l00208">sprite.cpp:208</a></div></div>
+<div class="ttc" id="aclass_sprite_html_aad06681db40b2841ae0d0bbdaee9a3b5"><div class="ttname"><a href="class_sprite.html#aad06681db40b2841ae0d0bbdaee9a3b5">Sprite::m_pTickHandler</a></div><div class="ttdeci">SpriteTickHandler * m_pTickHandler</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00262">sprite.h:262</a></div></div>
+<div class="ttc" id="aclass_sprite_html_aaf606dfaaf05fba692b467ade8db69c9"><div class="ttname"><a href="class_sprite.html#aaf606dfaaf05fba692b467ade8db69c9">Sprite::collidingSprites</a></div><div class="ttdeci">QList&lt; Sprite * &gt; collidingSprites() const</div><div class="ttdef"><b>Definition</b> <a href="#l00326">sprite.cpp:326</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ab0ea57d51a0c26ea5fa06f2ac060b0b8"><div class="ttname"><a href="class_sprite.html#ab0ea57d51a0c26ea5fa06f2ac060b0b8">Sprite::spriteDestroyed</a></div><div class="ttdeci">void spriteDestroyed(Sprite *)</div><div class="ttdef"><b>Definition</b> <a href="moc__sprite_8cpp_source.html#l00317">moc_sprite.cpp:317</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ab2564ed84a9b2630dff8dd2a4fe7258f"><div class="ttname"><a href="class_sprite.html#ab2564ed84a9b2630dff8dd2a4fe7258f">Sprite::left</a></div><div class="ttdeci">int left() const</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00212">sprite.h:212</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ab4754e16f1e56e9ce1795ae2233e2653"><div class="ttname"><a href="class_sprite.html#ab4754e16f1e56e9ce1795ae2233e2653">Sprite::height</a></div><div class="ttdeci">int height() const</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00211">sprite.h:211</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ab707f08eeff19b012494272af3f4cfb9"><div class="ttname"><a href="class_sprite.html#ab707f08eeff19b012494272af3f4cfb9">Sprite::s_spriteCount</a></div><div class="ttdeci">static int s_spriteCount</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00257">sprite.h:257</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ab8ad9166332d3552b4be37416b6eb6f4"><div class="ttname"><a href="class_sprite.html#ab8ad9166332d3552b4be37416b6eb6f4">Sprite::unregisterFromTick</a></div><div class="ttdeci">void unregisterFromTick()</div><div class="ttdoc">Désolidarise ce sprite de la cadence.</div><div class="ttdef"><b>Definition</b> <a href="#l00266">sprite.cpp:266</a></div></div>
+<div class="ttc" id="aclass_sprite_html_aba3aae8c80e39d45a913b9fcef6bbd50"><div class="ttname"><a href="class_sprite.html#aba3aae8c80e39d45a913b9fcef6bbd50">Sprite::scale</a></div><div class="ttdeci">qreal scale</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00172">sprite.h:172</a></div></div>
+<div class="ttc" id="aclass_sprite_html_abb9990a8d2d59868e1f6ef4afc0f7fbd"><div class="ttname"><a href="class_sprite.html#abb9990a8d2d59868e1f6ef4afc0f7fbd">Sprite::m_animationList</a></div><div class="ttdeci">QList&lt; QList&lt; QPixmap &gt; &gt; m_animationList</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00270">sprite.h:270</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ac0723be5ca8b27e4102faa182b712069"><div class="ttname"><a href="class_sprite.html#ac0723be5ca8b27e4102faa182b712069">Sprite::top</a></div><div class="ttdeci">int top() const</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00213">sprite.h:213</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ac7d053af8f5cf1221d3cf016a4c65874"><div class="ttname"><a href="class_sprite.html#ac7d053af8f5cf1221d3cf016a4c65874">Sprite::startAnimation</a></div><div class="ttdeci">void startAnimation()</div><div class="ttdef"><b>Definition</b> <a href="#l00126">sprite.cpp:126</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ac9e9f23530aadc2cae96dac83345915c"><div class="ttname"><a href="class_sprite.html#ac9e9f23530aadc2cae96dac83345915c">Sprite::right</a></div><div class="ttdeci">int right() const</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00214">sprite.h:214</a></div></div>
+<div class="ttc" id="aclass_sprite_html_aca35bb258132ac260b9df44df98ea53e"><div class="ttname"><a href="class_sprite.html#aca35bb258132ac260b9df44df98ea53e">Sprite::bottom</a></div><div class="ttdeci">int bottom() const</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00215">sprite.h:215</a></div></div>
+<div class="ttc" id="aclass_sprite_html_acc55ec74879cdbf0bbd3e3663d2e523f"><div class="ttname"><a href="class_sprite.html#acc55ec74879cdbf0bbd3e3663d2e523f">Sprite::m_frameDuration</a></div><div class="ttdeci">int m_frameDuration</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00271">sprite.h:271</a></div></div>
+<div class="ttc" id="aclass_sprite_html_acdb488d8c15aff7a5e9ac76491b7ea0e"><div class="ttname"><a href="class_sprite.html#acdb488d8c15aff7a5e9ac76491b7ea0e">Sprite::activeAnimationIndex</a></div><div class="ttdeci">int activeAnimationIndex() const</div><div class="ttdef"><b>Definition</b> <a href="#l00189">sprite.cpp:189</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ad33022eec2e1a4ed897fe523af940856"><div class="ttname"><a href="class_sprite.html#ad33022eec2e1a4ed897fe523af940856">Sprite::globalBoundingRect</a></div><div class="ttdeci">QRectF globalBoundingRect() const</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00208">sprite.h:208</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ad382222eee275aa4bf98bdbeb6b0fc66"><div class="ttname"><a href="class_sprite.html#ad382222eee275aa4bf98bdbeb6b0fc66">Sprite::addAnimationFrame</a></div><div class="ttdeci">void addAnimationFrame(const QPixmap &amp;rPixmap)</div><div class="ttdef"><b>Definition</b> <a href="#l00060">sprite.cpp:60</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ad7b9cb1b2fea3a130b3ceb322d46f8e1"><div class="ttname"><a href="class_sprite.html#ad7b9cb1b2fea3a130b3ceb322d46f8e1">Sprite::registerForTick</a></div><div class="ttdeci">void registerForTick()</div><div class="ttdef"><b>Definition</b> <a href="#l00260">sprite.cpp:260</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ad9817e2be70640236e55aaa83ade0dbf"><div class="ttname"><a href="class_sprite.html#ad9817e2be70640236e55aaa83ade0dbf">Sprite::showNextAnimationFrame</a></div><div class="ttdeci">void showNextAnimationFrame()</div><div class="ttdoc">Affiche l&#39;image suivante.</div><div class="ttdef"><b>Definition</b> <a href="#l00093">sprite.cpp:93</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ada1c078eb2f8d53a21cf1546570bb95b"><div class="ttname"><a href="class_sprite.html#ada1c078eb2f8d53a21cf1546570bb95b">Sprite::Sprite</a></div><div class="ttdeci">Sprite(QGraphicsItem *pParent=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="#l00023">sprite.cpp:23</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ade32b29f4e79c5913aeba4c27ff8c13c"><div class="ttname"><a href="class_sprite.html#ade32b29f4e79c5913aeba4c27ff8c13c">Sprite::startAnimationOnce</a></div><div class="ttdeci">void startAnimationOnce(int frameDuration)</div><div class="ttdef"><b>Definition</b> <a href="#l00142">sprite.cpp:142</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ae099aa0d7f66c401a262584f733664f4"><div class="ttname"><a href="class_sprite.html#ae099aa0d7f66c401a262584f733664f4">Sprite::m_currentAnimationFrame</a></div><div class="ttdeci">int m_currentAnimationFrame</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00272">sprite.h:272</a></div></div>
+<div class="ttc" id="aclass_sprite_html_ae54fdccd78b9b3c0e7698e31bc52d369"><div class="ttname"><a href="class_sprite.html#ae54fdccd78b9b3c0e7698e31bc52d369">Sprite::width</a></div><div class="ttdeci">int width() const</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00210">sprite.h:210</a></div></div>
+<div class="ttc" id="aclass_sprite_html_aef81d20c2b5b6d307eb56c0679f2b4fd"><div class="ttname"><a href="class_sprite.html#aef81d20c2b5b6d307eb56c0679f2b4fd">Sprite::tickHandler</a></div><div class="ttdeci">SpriteTickHandler * tickHandler() const</div><div class="ttdef"><b>Definition</b> <a href="#l00293">sprite.cpp:293</a></div></div>
+<div class="ttc" id="aclass_sprite_html_af37128f5026a18933d9397be8a91a244"><div class="ttname"><a href="class_sprite.html#af37128f5026a18933d9397be8a91a244">Sprite::m_currentAnimationIndex</a></div><div class="ttdeci">int m_currentAnimationIndex</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00273">sprite.h:273</a></div></div>
+<div class="ttc" id="aclass_sprite_html_af5722837321483deb443861197b21cef"><div class="ttname"><a href="class_sprite.html#af5722837321483deb443861197b21cef">Sprite::m_emitSignalEOA</a></div><div class="ttdeci">bool m_emitSignalEOA</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00267">sprite.h:267</a></div></div>
+<div class="ttc" id="aclass_sprite_html_afa08551e158b1a0ab7768f221f5b560d"><div class="ttname"><a href="class_sprite.html#afa08551e158b1a0ab7768f221f5b560d">Sprite::init</a></div><div class="ttdeci">void init()</div><div class="ttdoc">Initialise le sprite.</div><div class="ttdef"><b>Definition</b> <a href="#l00376">sprite.cpp:376</a></div></div>
+<div class="ttc" id="aclass_sprite_html_afe18f94d14e60caf9d3e463e584fc786"><div class="ttname"><a href="class_sprite.html#afe18f94d14e60caf9d3e463e584fc786">Sprite::animationCount</a></div><div class="ttdeci">int animationCount() const</div><div class="ttdef"><b>Definition</b> <a href="#l00170">sprite.cpp:170</a></div></div>
+<div class="ttc" id="aclass_sprite_html_afe352316b4e023697edd1e6199f43fc1"><div class="ttname"><a href="class_sprite.html#afe352316b4e023697edd1e6199f43fc1">Sprite::y</a></div><div class="ttdeci">qreal y</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00169">sprite.h:169</a></div></div>
+<div class="ttc" id="aclass_sprite_html_aff6a877f4a0392384d40fc67c9894499"><div class="ttname"><a href="class_sprite.html#aff6a877f4a0392384d40fc67c9894499">Sprite::m_animateOnceOnly</a></div><div class="ttdeci">bool m_animateOnceOnly</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00266">sprite.h:266</a></div></div>
+<div class="ttc" id="aclass_sprite_tick_handler_html"><div class="ttname"><a href="class_sprite_tick_handler.html">SpriteTickHandler</a></div><div class="ttdoc">Classe abstraite qui représente un gestionnaire de tick pour un sprite.</div><div class="ttdef"><b>Definition</b> <a href="spritetickhandler_8h_source.html#l00025">spritetickhandler.h:26</a></div></div>
+<div class="ttc" id="aclass_sprite_tick_handler_html_a107a84168474e213cc06cdc77e4d7b86"><div class="ttname"><a href="class_sprite_tick_handler.html#a107a84168474e213cc06cdc77e4d7b86">SpriteTickHandler::setParentSprite</a></div><div class="ttdeci">virtual void setParentSprite(Sprite *pParentSprite)</div><div class="ttdoc">Indique quel sprite sera géré par ce gestionnaire.</div><div class="ttdef"><b>Definition</b> <a href="spritetickhandler_8cpp_source.html#l00023">spritetickhandler.cpp:23</a></div></div>
+<div class="ttc" id="aclass_sprite_tick_handler_html_a2c1c5399a6d61d6489d926acf6349622"><div class="ttname"><a href="class_sprite_tick_handler.html#a2c1c5399a6d61d6489d926acf6349622">SpriteTickHandler::init</a></div><div class="ttdeci">virtual void init()</div><div class="ttdef"><b>Definition</b> <a href="spritetickhandler_8h_source.html#l00034">spritetickhandler.h:34</a></div></div>
+<div class="ttc" id="agamescene_8h_html"><div class="ttname"><a href="gamescene_8h.html">gamescene.h</a></div><div class="ttdoc">Déclaration de la classe GameScene.</div></div>
+<div class="ttc" id="aqdebug_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qdebug.html">QDebug</a></div></div>
+<div class="ttc" id="aqdebugstatesaver_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qdebugstatesaver.html">QDebugStateSaver</a></div></div>
+<div class="ttc" id="aqfont_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qfont.html">QFont</a></div></div>
+<div class="ttc" id="aqfont_html_StyleStrategy-enum"><div class="ttname"><a href="https://doc.qt.io/qt-6/qfont.html#StyleStrategy-enum">QFont::NoAntialias</a></div><div class="ttdeci">NoAntialias</div></div>
+<div class="ttc" id="aqfont_html_setPixelSize"><div class="ttname"><a href="https://doc.qt.io/qt-6/qfont.html#setPixelSize">QFont::setPixelSize</a></div><div class="ttdeci">void setPixelSize(int pixelSize)</div></div>
+<div class="ttc" id="aqfont_html_setStyleStrategy"><div class="ttname"><a href="https://doc.qt.io/qt-6/qfont.html#setStyleStrategy">QFont::setStyleStrategy</a></div><div class="ttdeci">void setStyleStrategy(QFont::StyleStrategy s)</div></div>
+<div class="ttc" id="aqgraphicsitem_html_QGraphicsItem"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicsitem.html#QGraphicsItem">QGraphicsItem::QGraphicsItem</a></div><div class="ttdeci">QGraphicsItem(QGraphicsItem *parent)</div></div>
+<div class="ttc" id="aqgraphicsitem_html_paint"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicsitem.html#paint">QGraphicsItem::paint</a></div><div class="ttdeci">virtual void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget)=0</div></div>
+<div class="ttc" id="aqgraphicsitem_html_update"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicsitem.html#update">QGraphicsItem::update</a></div><div class="ttdeci">void update(const QRectF &amp;rect)</div></div>
+<div class="ttc" id="aqgraphicspixmapitem_html_QGraphicsPixmapItem"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#QGraphicsPixmapItem">QGraphicsPixmapItem::QGraphicsPixmapItem</a></div><div class="ttdeci">QGraphicsPixmapItem(QGraphicsItem *parent)</div></div>
+<div class="ttc" id="aqgraphicspixmapitem_html_boundingRect"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#boundingRect">QGraphicsPixmapItem::boundingRect</a></div><div class="ttdeci">virtual QRectF boundingRect() const const override</div></div>
+<div class="ttc" id="aqgraphicspixmapitem_html_paint"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#paint">QGraphicsPixmapItem::paint</a></div><div class="ttdeci">virtual void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override</div></div>
+<div class="ttc" id="aqgraphicspixmapitem_html_setPixmap"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#setPixmap">QGraphicsPixmapItem::setPixmap</a></div><div class="ttdeci">void setPixmap(const QPixmap &amp;pixmap)</div></div>
+<div class="ttc" id="aqgraphicspixmapitem_html_shape"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html#shape">QGraphicsPixmapItem::shape</a></div><div class="ttdeci">virtual QPainterPath shape() const const override</div></div>
+<div class="ttc" id="aqlist_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qlist.html">QList</a></div></div>
+<div class="ttc" id="aqlist_html_removeAll"><div class="ttname"><a href="https://doc.qt.io/qt-6/qlist.html#removeAll">QList::removeAll</a></div><div class="ttdeci">qsizetype removeAll(const AT &amp;t)</div></div>
+<div class="ttc" id="aqobject_html_connect-4"><div class="ttname"><a href="https://doc.qt.io/qt-6/qobject.html#connect-4">QObject::connect</a></div><div class="ttdeci">QMetaObject::Connection connect(const QObject *sender, PointerToMemberFunction signal, Functor functor)</div></div>
+<div class="ttc" id="aqpainter_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html">QPainter</a></div></div>
+<div class="ttc" id="aqpainter_html_drawEllipse-4"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html#drawEllipse-4">QPainter::drawEllipse</a></div><div class="ttdeci">void drawEllipse(const QPoint &amp;center, int rx, int ry)</div></div>
+<div class="ttc" id="aqpainter_html_drawPath"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html#drawPath">QPainter::drawPath</a></div><div class="ttdeci">void drawPath(const QPainterPath &amp;path)</div></div>
+<div class="ttc" id="aqpainter_html_drawPoint-1"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html#drawPoint-1">QPainter::drawPoint</a></div><div class="ttdeci">void drawPoint(const QPoint &amp;position)</div></div>
+<div class="ttc" id="aqpainter_html_drawRect-2"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html#drawRect-2">QPainter::drawRect</a></div><div class="ttdeci">void drawRect(const QRect &amp;rectangle)</div></div>
+<div class="ttc" id="aqpainter_html_drawText-1"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html#drawText-1">QPainter::drawText</a></div><div class="ttdeci">void drawText(const QPoint &amp;position, const QString &amp;text)</div></div>
+<div class="ttc" id="aqpainter_html_font"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html#font">QPainter::font</a></div><div class="ttdeci">const QFont &amp; font() const const</div></div>
+<div class="ttc" id="aqpainter_html_restore"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html#restore">QPainter::restore</a></div><div class="ttdeci">void restore()</div></div>
+<div class="ttc" id="aqpainter_html_save"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html#save">QPainter::save</a></div><div class="ttdeci">void save()</div></div>
+<div class="ttc" id="aqpainter_html_scale"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html#scale">QPainter::scale</a></div><div class="ttdeci">void scale(qreal sx, qreal sy)</div></div>
+<div class="ttc" id="aqpainter_html_setFont"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html#setFont">QPainter::setFont</a></div><div class="ttdeci">void setFont(const QFont &amp;font)</div></div>
+<div class="ttc" id="aqpainter_html_setPen-2"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainter.html#setPen-2">QPainter::setPen</a></div><div class="ttdeci">void setPen(Qt::PenStyle style)</div></div>
+<div class="ttc" id="aqpainterpath_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpainterpath.html">QPainterPath</a></div></div>
+<div class="ttc" id="aqpixmap_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpixmap.html">QPixmap</a></div></div>
+<div class="ttc" id="aqpoint_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpoint.html">QPoint</a></div></div>
+<div class="ttc" id="aqrectf_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qrectf.html">QRectF</a></div></div>
+<div class="ttc" id="aqstring_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qstring.html">QString</a></div></div>
+<div class="ttc" id="aqstyleoptiongraphicsitem_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qstyleoptiongraphicsitem.html">QStyleOptionGraphicsItem</a></div></div>
+<div class="ttc" id="aqt_html_GlobalColor-enum"><div class="ttname"><a href="https://doc.qt.io/qt-6/qt.html#GlobalColor-enum">Qt::cyan</a></div><div class="ttdeci">cyan</div></div>
+<div class="ttc" id="aqtimer_html_timeout"><div class="ttname"><a href="https://doc.qt.io/qt-6/qtimer.html#timeout">QTimer::timeout</a></div><div class="ttdeci">void timeout()</div></div>
+<div class="ttc" id="aqwidget_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qwidget.html">QWidget</a></div></div>
+<div class="ttc" id="asprite_8cpp_html_a72ec1145a0194739969f767652a3e52f"><div class="ttname"><a href="sprite_8cpp.html#a72ec1145a0194739969f767652a3e52f">NO_CURRENT_FRAME</a></div><div class="ttdeci">const int NO_CURRENT_FRAME</div><div class="ttdef"><b>Definition</b> <a href="#l00017">sprite.cpp:17</a></div></div>
+<div class="ttc" id="asprite_8h_html"><div class="ttname"><a href="sprite_8h.html">sprite.h</a></div><div class="ttdoc">Déclaration de la classe Sprite.</div></div>
+<div class="ttc" id="aspritetickhandler_8h_html"><div class="ttname"><a href="spritetickhandler_8h.html">spritetickhandler.h</a></div><div class="ttdoc">Déclaration de la classe SpriteTickHandler.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le <span class="timestamp"></span> pour PathOfPain par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

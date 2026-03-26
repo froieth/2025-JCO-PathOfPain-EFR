@@ -1,0 +1,122 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PathOfPain:  Fichier source de rigidfollowertickhandler.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">PathOfPain<span id="projectnumber">&#160;0.1</span>
+   </div>
+   <div id="projectbrief">PathOfPain</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">rigidfollowertickhandler.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="rigidfollowertickhandler_8cpp.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &quot;<a class="code" href="rigidfollowertickhandler_8h.html">rigidfollowertickhandler.h</a>&quot;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;<a class="code" href="sprite_8h.html">sprite.h</a>&quot;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span></div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="}">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="class_rigid_follower_tick_handler.html#aab0a1e550697daed81b77527f457d379">   15</a></span><a class="code hl_function" href="class_rigid_follower_tick_handler.html#aab0a1e550697daed81b77527f457d379">RigidFollowerTickHandler::RigidFollowerTickHandler</a>(<a class="code hl_class" href="class_sprite.html">Sprite</a> *pSpriteToFollow, <span class="keywordtype">int</span> delay, <a class="code hl_class" href="class_sprite.html">Sprite</a> *pParentSprite) :</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <a class="code hl_function" href="class_follower_tick_handler.html#a37e4986500116ae3dcc1e447ab46a9a6">FollowerTickHandler</a>(pSpriteToFollow, pParentSprite)</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>{</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <a class="code hl_variable" href="class_rigid_follower_tick_handler.html#a00c0896cc937ea09649c4dbd97453385">m_delayMillisecs</a> = delay;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>}</div>
+</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span></div>
+<div class="foldopen" id="foldopen00022" data-start="{" data-end="}">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="class_rigid_follower_tick_handler.html#a25b35207805598b601ed754eaa377b1e">   22</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="class_rigid_follower_tick_handler.html#a25b35207805598b601ed754eaa377b1e">RigidFollowerTickHandler::tick</a>(<span class="keywordtype">long</span> <span class="keywordtype">long</span> elapsedTimeInMilliseconds)</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>{</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="comment">// Calcul approximativement le décalage de position selon le décalage temporel souhaité.</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keywordtype">int</span> shiftAmount = <a class="code hl_variable" href="class_rigid_follower_tick_handler.html#a00c0896cc937ea09649c4dbd97453385">m_delayMillisecs</a> / elapsedTimeInMilliseconds;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <a class="code hl_variable" href="class_rigid_follower_tick_handler.html#a16ebf14c0462f50314d970f5bbc36c67">m_posQueue</a>.enqueue(<a class="code hl_variable" href="class_follower_tick_handler.html#a0d1d205a7a84af0c3e4d930bb94ba417">m_pSpriteToFollow</a>-&gt;pos());</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="class_rigid_follower_tick_handler.html#a16ebf14c0462f50314d970f5bbc36c67">m_posQueue</a>.count() &gt;= shiftAmount) {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <a class="code hl_variable" href="class_sprite_tick_handler.html#a4d7b77faf3fc09ca63767f5cb1afcc90">m_pParentSprite</a>-&gt;setPos(<a class="code hl_variable" href="class_rigid_follower_tick_handler.html#a16ebf14c0462f50314d970f5bbc36c67">m_posQueue</a>.dequeue());</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    }</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>}</div>
+</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="ttc" id="aclass_follower_tick_handler_html_a0d1d205a7a84af0c3e4d930bb94ba417"><div class="ttname"><a href="class_follower_tick_handler.html#a0d1d205a7a84af0c3e4d930bb94ba417">FollowerTickHandler::m_pSpriteToFollow</a></div><div class="ttdeci">Sprite * m_pSpriteToFollow</div><div class="ttdef"><b>Definition</b> <a href="followertickhandler_8h_source.html#l00034">followertickhandler.h:34</a></div></div>
+<div class="ttc" id="aclass_follower_tick_handler_html_a37e4986500116ae3dcc1e447ab46a9a6"><div class="ttname"><a href="class_follower_tick_handler.html#a37e4986500116ae3dcc1e447ab46a9a6">FollowerTickHandler::FollowerTickHandler</a></div><div class="ttdeci">FollowerTickHandler(Sprite *pSpriteToFollow, Sprite *pParentSprite=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="followertickhandler_8cpp_source.html#l00013">followertickhandler.cpp:13</a></div></div>
+<div class="ttc" id="aclass_rigid_follower_tick_handler_html_a00c0896cc937ea09649c4dbd97453385"><div class="ttname"><a href="class_rigid_follower_tick_handler.html#a00c0896cc937ea09649c4dbd97453385">RigidFollowerTickHandler::m_delayMillisecs</a></div><div class="ttdeci">int m_delayMillisecs</div><div class="ttdef"><b>Definition</b> <a href="rigidfollowertickhandler_8h_source.html#l00021">rigidfollowertickhandler.h:21</a></div></div>
+<div class="ttc" id="aclass_rigid_follower_tick_handler_html_a16ebf14c0462f50314d970f5bbc36c67"><div class="ttname"><a href="class_rigid_follower_tick_handler.html#a16ebf14c0462f50314d970f5bbc36c67">RigidFollowerTickHandler::m_posQueue</a></div><div class="ttdeci">QQueue&lt; QPointF &gt; m_posQueue</div><div class="ttdef"><b>Definition</b> <a href="rigidfollowertickhandler_8h_source.html#l00020">rigidfollowertickhandler.h:20</a></div></div>
+<div class="ttc" id="aclass_rigid_follower_tick_handler_html_a25b35207805598b601ed754eaa377b1e"><div class="ttname"><a href="class_rigid_follower_tick_handler.html#a25b35207805598b601ed754eaa377b1e">RigidFollowerTickHandler::tick</a></div><div class="ttdeci">void tick(long long elapsedTimeInMilliseconds) override</div><div class="ttdoc">Cadence de déplacement.</div><div class="ttdef"><b>Definition</b> <a href="#l00022">rigidfollowertickhandler.cpp:22</a></div></div>
+<div class="ttc" id="aclass_rigid_follower_tick_handler_html_aab0a1e550697daed81b77527f457d379"><div class="ttname"><a href="class_rigid_follower_tick_handler.html#aab0a1e550697daed81b77527f457d379">RigidFollowerTickHandler::RigidFollowerTickHandler</a></div><div class="ttdeci">RigidFollowerTickHandler(Sprite *pSpriteToFollow, int delay=20, Sprite *pParentSprite=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="#l00015">rigidfollowertickhandler.cpp:15</a></div></div>
+<div class="ttc" id="aclass_sprite_html"><div class="ttname"><a href="class_sprite.html">Sprite</a></div><div class="ttdoc">Classe qui représente un élément d&#39;animation graphique 2D.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00161">sprite.h:162</a></div></div>
+<div class="ttc" id="aclass_sprite_tick_handler_html_a4d7b77faf3fc09ca63767f5cb1afcc90"><div class="ttname"><a href="class_sprite_tick_handler.html#a4d7b77faf3fc09ca63767f5cb1afcc90">SpriteTickHandler::m_pParentSprite</a></div><div class="ttdeci">Sprite * m_pParentSprite</div><div class="ttdef"><b>Definition</b> <a href="spritetickhandler_8h_source.html#l00040">spritetickhandler.h:40</a></div></div>
+<div class="ttc" id="arigidfollowertickhandler_8h_html"><div class="ttname"><a href="rigidfollowertickhandler_8h.html">rigidfollowertickhandler.h</a></div><div class="ttdoc">Déclaration de la classe RigidFollowerTickHandler.</div></div>
+<div class="ttc" id="asprite_8h_html"><div class="ttname"><a href="sprite_8h.html">sprite.h</a></div><div class="ttdoc">Déclaration de la classe Sprite.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le <span class="timestamp"></span> pour PathOfPain par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

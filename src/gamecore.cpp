@@ -254,12 +254,13 @@ void GameCore::keyPressed(int key) {
     // Gérer les crédits
     if (m_etatPersonnage == END) {
         if (key == Qt::Key_Space) {
-            // Recommence le jeu au niveau
+            // Recommence le jeu au niveau 1
             m_stats->reset();
             levelActuel = 0;
             fadeToNextLevel();
             m_musicBackground->play();
             m_musicBackgroundCredits->stop();
+            m_stats->startTimer();
             return;
         }
 
@@ -269,6 +270,7 @@ void GameCore::keyPressed(int key) {
             fadeToNextLevel();
             m_musicBackground->play();
             m_musicBackgroundCredits->stop();
+            m_stats->startTimer();
             return;
         }
 
@@ -281,6 +283,7 @@ void GameCore::keyPressed(int key) {
             m_etatPersonnage = PAUSE;
             m_pGameMenu->show();
             pLevel->pauseTimers();
+            m_stats->stopTimer();
             return;
 
     }
@@ -442,7 +445,10 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
     }
 
     // Mouvement des sols qui bougent
-    pLevel->updateMovingFloor();
+    if (pLevel->updateMovingFloor() && !m_screenShakeFloor) {
+        m_screenShakeFloor = true;
+        startScreenShake(800);
+    }
     // Mouvement des platformes qui bougent
     pLevel->updateMovingPlatforms();
     // Mouvement des bosses qui bougent
@@ -652,6 +658,7 @@ void GameCore::resetLevel() {
     enabledToPassLevel = false;
     m_deathSoundPlayed = false;
     bossAnimationChanged = false;
+    m_screenShakeFloor = false;
 
 
     // Réinitialiser les variables physiques
@@ -825,6 +832,7 @@ void GameCore::onResumeGame() {
     m_etatPersonnage = RUNNING;
     m_pGameMenu->hide();
     pLevel->resumeTimers();
+    m_stats->startTimer();
 }
 
 /**

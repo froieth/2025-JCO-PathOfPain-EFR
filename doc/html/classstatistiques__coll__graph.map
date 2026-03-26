@@ -1,0 +1,16 @@
+<map id="statistiques" name="statistiques">
+<area shape="rect" id="Node000001" title="Cette classe permet de calculer les statistiques du joueur." alt="" coords="238,2968,367,3165"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="53,2229,78,2299"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="55,2301,31,2414,18,2493,10,2580,9,2673,19,2767,29,2813,42,2858,60,2901,82,2943,110,2977,145,3004,184,3026,225,3044,220,3045,182,3031,142,3009,106,2981,77,2945,55,2904,37,2860,24,2815,14,2768,4,2673,5,2580,13,2492,25,2413,55,2296"/>
+<area shape="rect" id="Node000003" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtcore.tags$qlist.html" title=" " alt="" coords="181,1653,297,2875"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="235,2872,250,2943,252,2953,247,2951,245,2945,233,2877"/>
+<area shape="rect" id="Node000004" href="$classtypedef.html" title=" " alt="" coords="165,5,219,75"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="191,72,186,360,174,971,175,1238,186,1581,188,1637,183,1636,180,1581,170,1238,169,971,180,360,190,77"/>
+<area shape="rect" id="Node000005" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtcore.tags$qlist.html" title=" " alt="" coords="339,360,455,1581"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="208,72,267,197,298,277,324,359,338,421,333,421,319,361,293,279,262,199,209,77"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="338,1464,324,1582,312,1654,299,1748,294,1747,307,1653,319,1581,337,1470"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="321,2229,391,2299"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="357,2296,355,2566,346,2753,329,2944,328,2952,323,2950,324,2944,341,2753,350,2565,355,2301"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="416,2229,451,2299"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="436,2296,440,2396,439,2540,430,2706,420,2792,406,2875,395,2917,377,2958,373,2954,390,2915,401,2874,415,2791,424,2706,434,2539,435,2396,434,2301"/>
+</map>

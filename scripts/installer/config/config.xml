@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Installer>
+    <Name>Path of Pain</Name>
+    <Version>0.1</Version>
+    <Title>Installeur Path of Pain</Title>
+    <Publisher>Froidevaux Ethan</Publisher>
+    <StartMenuDir>Path of Pain</StartMenuDir>
+    <TargetDir>@HomeDir@/PathOfPain</TargetDir>
+</Installer>

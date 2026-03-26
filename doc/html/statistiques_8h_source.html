@@ -1,0 +1,131 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PathOfPain:  Fichier source de statistiques.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">PathOfPain<span id="projectnumber">&#160;0.1</span>
+   </div>
+   <div id="projectbrief">PathOfPain</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">statistiques.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="statistiques_8h.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#ifndef PATHOFPAIN_STATISTIQUES_H</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define PATHOFPAIN_STATISTIQUES_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;chrono&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;QList&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
+<div class="foldopen" id="foldopen00016" data-start="{" data-end="};">
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="classstatistiques.html">   16</a></span><span class="keyword">class </span><a class="code hl_function" href="classstatistiques.html#a581de6af2e06bc9879867f03268ddfa3">statistiques</a> {</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classstatistiques.html#a581de6af2e06bc9879867f03268ddfa3">statistiques</a>(<span class="keywordtype">int</span> nbreLVL);</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classstatistiques.html#a2d8d823cbe125577f213772811fdb598">levelComplete</a>(<span class="keywordtype">int</span> levelAtteint);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classstatistiques.html#a72fae724e1264b78c424aade4fb93129">startTimer</a>();</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classstatistiques.html#a1ddf6ac746a80b4efbaa2e5553f44e98">stopTimer</a>();</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classstatistiques.html#a5b9a397b0c6aabd7f47cac6dac385d7d">reset</a>();</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keywordtype">int</span> <a class="code hl_function" href="classstatistiques.html#afce51b40d7010918142ec415e37164f9">getTotalSeconds</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qlist.html">QList&lt;int&gt;</a> <a class="code hl_function" href="classstatistiques.html#ab505cfd3f7a40f021582529d8d420ea7">getTotalTime</a>(<span class="keywordtype">int</span> seconds);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classstatistiques.html#a6d4c9b8ceaccf94f5d9190eed6382256">   26</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="classstatistiques.html#a6d4c9b8ceaccf94f5d9190eed6382256">nbreMort</a> = 0;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">   27</a></span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qlist.html">QList&lt;bool&gt;</a> <a class="code hl_variable" href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">LVLatteint</a>;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="classstatistiques.html#ad28b5578788788aed5fada0f27e8da94">   30</a></span>    std::chrono::steady_clock::time_point <a class="code hl_variable" href="classstatistiques.html#ad28b5578788788aed5fada0f27e8da94">debut</a>;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classstatistiques.html#a7d0fb2aa86f9cb0e322c8c27a58efb48">   31</a></span>    std::chrono::steady_clock::time_point <a class="code hl_variable" href="classstatistiques.html#a7d0fb2aa86f9cb0e322c8c27a58efb48">fin</a>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classstatistiques.html#a8f5254694c18fb74aa36783c6f2535e9">   32</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="classstatistiques.html#a8f5254694c18fb74aa36783c6f2535e9">timerEnCours</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classstatistiques.html#a2c5da082c7f677e8ce28aafa8cbdc076">   33</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="classstatistiques.html#a2c5da082c7f677e8ce28aafa8cbdc076">m_accumulatedSeconds</a> = 0;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>};</div>
+</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span> </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="preprocessor">#endif </span><span class="comment">//PATHOFPAIN_STATISTIQUES_H</span></div>
+<div class="ttc" id="aclassstatistiques_html_a1ddf6ac746a80b4efbaa2e5553f44e98"><div class="ttname"><a href="classstatistiques.html#a1ddf6ac746a80b4efbaa2e5553f44e98">statistiques::stopTimer</a></div><div class="ttdeci">void stopTimer()</div><div class="ttdoc">Arrete le chronomètre.</div><div class="ttdef"><b>Definition</b> <a href="statistiques_8cpp_source.html#l00062">statistiques.cpp:62</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a2c5da082c7f677e8ce28aafa8cbdc076"><div class="ttname"><a href="classstatistiques.html#a2c5da082c7f677e8ce28aafa8cbdc076">statistiques::m_accumulatedSeconds</a></div><div class="ttdeci">int m_accumulatedSeconds</div><div class="ttdef"><b>Definition</b> <a href="#l00033">statistiques.h:33</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a2d8d823cbe125577f213772811fdb598"><div class="ttname"><a href="classstatistiques.html#a2d8d823cbe125577f213772811fdb598">statistiques::levelComplete</a></div><div class="ttdeci">void levelComplete(int levelAtteint)</div><div class="ttdoc">Change la valeur du level associé</div><div class="ttdef"><b>Definition</b> <a href="statistiques_8cpp_source.html#l00113">statistiques.cpp:113</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a581de6af2e06bc9879867f03268ddfa3"><div class="ttname"><a href="classstatistiques.html#a581de6af2e06bc9879867f03268ddfa3">statistiques::statistiques</a></div><div class="ttdeci">statistiques(int nbreLVL)</div><div class="ttdoc">Initialise les statistiques.</div><div class="ttdef"><b>Definition</b> <a href="statistiques_8cpp_source.html#l00016">statistiques.cpp:16</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a5b9a397b0c6aabd7f47cac6dac385d7d"><div class="ttname"><a href="classstatistiques.html#a5b9a397b0c6aabd7f47cac6dac385d7d">statistiques::reset</a></div><div class="ttdeci">void reset()</div><div class="ttdoc">Réinitialise les statistiques du joueur.</div><div class="ttdef"><b>Definition</b> <a href="statistiques_8cpp_source.html#l00132">statistiques.cpp:132</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a6d4c9b8ceaccf94f5d9190eed6382256"><div class="ttname"><a href="classstatistiques.html#a6d4c9b8ceaccf94f5d9190eed6382256">statistiques::nbreMort</a></div><div class="ttdeci">int nbreMort</div><div class="ttdef"><b>Definition</b> <a href="#l00026">statistiques.h:26</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a72fae724e1264b78c424aade4fb93129"><div class="ttname"><a href="classstatistiques.html#a72fae724e1264b78c424aade4fb93129">statistiques::startTimer</a></div><div class="ttdeci">void startTimer()</div><div class="ttdoc">Démarre le chronomètre.</div><div class="ttdef"><b>Definition</b> <a href="statistiques_8cpp_source.html#l00054">statistiques.cpp:54</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a7d0fb2aa86f9cb0e322c8c27a58efb48"><div class="ttname"><a href="classstatistiques.html#a7d0fb2aa86f9cb0e322c8c27a58efb48">statistiques::fin</a></div><div class="ttdeci">std::chrono::steady_clock::time_point fin</div><div class="ttdef"><b>Definition</b> <a href="#l00031">statistiques.h:31</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a8f5254694c18fb74aa36783c6f2535e9"><div class="ttname"><a href="classstatistiques.html#a8f5254694c18fb74aa36783c6f2535e9">statistiques::timerEnCours</a></div><div class="ttdeci">bool timerEnCours</div><div class="ttdef"><b>Definition</b> <a href="#l00032">statistiques.h:32</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_ab1b5af9e63b7bc8652be976089d1ee28"><div class="ttname"><a href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">statistiques::LVLatteint</a></div><div class="ttdeci">QList&lt; bool &gt; LVLatteint</div><div class="ttdef"><b>Definition</b> <a href="#l00027">statistiques.h:27</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_ab505cfd3f7a40f021582529d8d420ea7"><div class="ttname"><a href="classstatistiques.html#ab505cfd3f7a40f021582529d8d420ea7">statistiques::getTotalTime</a></div><div class="ttdeci">QList&lt; int &gt; getTotalTime(int seconds)</div><div class="ttdef"><b>Definition</b> <a href="statistiques_8cpp_source.html#l00088">statistiques.cpp:88</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_ad28b5578788788aed5fada0f27e8da94"><div class="ttname"><a href="classstatistiques.html#ad28b5578788788aed5fada0f27e8da94">statistiques::debut</a></div><div class="ttdeci">std::chrono::steady_clock::time_point debut</div><div class="ttdef"><b>Definition</b> <a href="#l00030">statistiques.h:30</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_afce51b40d7010918142ec415e37164f9"><div class="ttname"><a href="classstatistiques.html#afce51b40d7010918142ec415e37164f9">statistiques::getTotalSeconds</a></div><div class="ttdeci">int getTotalSeconds() const</div><div class="ttdoc">Calcule le temps du chronomètre.</div><div class="ttdef"><b>Definition</b> <a href="statistiques_8cpp_source.html#l00074">statistiques.cpp:74</a></div></div>
+<div class="ttc" id="aqlist_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qlist.html">QList</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le <span class="timestamp"></span> pour PathOfPain par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

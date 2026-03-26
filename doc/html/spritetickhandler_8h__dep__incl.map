@@ -1,0 +1,19 @@
+<map id="spritetickhandler.h" name="spritetickhandler.h">
+<area shape="rect" id="Node000001" title="Déclaration de la classe SpriteTickHandler." alt="" coords="362,5,489,32"/>
+<area shape="rect" id="Node000002" href="$followertickhandler_8h.html" title="Déclaration de la classe FollowerTickHandler." alt="" coords="222,80,362,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="387,41,317,82,314,77,392,38"/>
+<area shape="rect" id="Node000008" href="$sprite_8cpp.html" title="Définition de la classe Sprite." alt="" coords="386,80,465,107"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="427,46,428,81,423,78,424,50"/>
+<area shape="rect" id="Node000009" href="$spritetickhandler_8cpp.html" title="Définition de la classe SpriteTickHandler." alt="" coords="488,80,630,107"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="462,37,538,79,533,79,461,42"/>
+<area shape="rect" id="Node000003" href="$elasticfollowertickhandler_8h.html" title="Déclaration de la classe FollowerTickHandler." alt="" coords="12,155,191,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="243,115,136,156,134,152,246,111"/>
+<area shape="rect" id="Node000005" href="$followertickhandler_8cpp.html" title="Définition de la classe FollowerTickHandler." alt="" coords="215,155,369,181"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="294,120,294,156,290,153,291,125"/>
+<area shape="rect" id="Node000006" href="$rigidfollowertickhandler_8h.html" title="Déclaration de la classe RigidFollowerTickHandler." alt="" coords="394,155,558,181"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="339,110,447,154,441,154,338,115"/>
+<area shape="rect" id="Node000004" href="$elasticfollowertickhandler_8cpp.html" title="Définition de la classe ElasticFollowerTickHandler." alt="" coords="5,229,198,256"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="103,195,104,230,99,228,100,199"/>
+<area shape="rect" id="Node000007" href="$rigidfollowertickhandler_8cpp.html" title="Définition de la classe RigidFollowerTickHandler." alt="" coords="387,229,565,256"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="478,195,478,231,474,227,474,199"/>
+</map>

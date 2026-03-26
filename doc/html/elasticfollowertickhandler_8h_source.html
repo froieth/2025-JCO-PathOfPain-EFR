@@ -1,0 +1,129 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PathOfPain:  Fichier source de elasticfollowertickhandler.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">PathOfPain<span id="projectnumber">&#160;0.1</span>
+   </div>
+   <div id="projectbrief">PathOfPain</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">elasticfollowertickhandler.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="elasticfollowertickhandler_8h.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#ifndef ELASTICFOLLOWERTICKHANDLER_H</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#define ELASTICFOLLOWERTICKHANDLER_H</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="followertickhandler_8h.html">followertickhandler.h</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span></div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="class_elastic_follower_tick_handler.html">   23</a></span><span class="keyword">class </span><a class="code hl_function" href="class_elastic_follower_tick_handler.html#acd87e0f1cfb869c1eb9d20136d07ba7a">ElasticFollowerTickHandler</a> : <span class="keyword">public</span> <a class="code hl_function" href="class_follower_tick_handler.html#a37e4986500116ae3dcc1e447ab46a9a6">FollowerTickHandler</a></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>{</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <a class="code hl_function" href="class_elastic_follower_tick_handler.html#acd87e0f1cfb869c1eb9d20136d07ba7a">ElasticFollowerTickHandler</a>(<a class="code hl_class" href="class_sprite.html">Sprite</a>* pSpriteToFollow, <span class="keywordtype">float</span> <a class="code hl_function" href="class_elastic_follower_tick_handler.html#ae8b45b561385909ad573fefb98176ac3">elasticity</a> = 5.F, <a class="code hl_class" href="class_sprite.html">Sprite</a>* pParentSprite = <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_elastic_follower_tick_handler.html#a413b1b8b4bbaa47bf5fc228e790afa8c">init</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_elastic_follower_tick_handler.html#a0c732a6bdeb9b13b4eef685b26a9f4a1">tick</a>(<span class="keywordtype">long</span> <span class="keywordtype">long</span> elapsedTimeInMilliseconds) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="class_elastic_follower_tick_handler.html#ae8b45b561385909ad573fefb98176ac3">elasticity</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_elastic_follower_tick_handler.html#afea04d155ab4579566a1856ab4092aa8">setElasticity</a>(<span class="keywordtype">float</span> newElasticity);</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span> </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="class_elastic_follower_tick_handler.html#a04cabe85fcecb53c31a63e427fa0dc4d">   35</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_elastic_follower_tick_handler.html#a04cabe85fcecb53c31a63e427fa0dc4d">m_initialDistance</a> = 0;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="class_elastic_follower_tick_handler.html#ad5b21f8843b68ad8835c965cb9c347a8">   36</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="class_elastic_follower_tick_handler.html#ad5b21f8843b68ad8835c965cb9c347a8">m_elasticTension</a> = 0.0f;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="class_elastic_follower_tick_handler.html#a65d08875e09ac287a7775f60c71e0e59">   37</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="class_elastic_follower_tick_handler.html#a65d08875e09ac287a7775f60c71e0e59">m_elasticity</a> = 0;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qlinef.html">QLineF</a> <a class="code hl_function" href="class_elastic_follower_tick_handler.html#af8ea201550dbd3ec92a4b3991115468c">lineToSpriteToFollow</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordtype">float</span> <a class="code hl_function" href="class_elastic_follower_tick_handler.html#a7471dcb7b46db9bc6d5e156a2354ab0b">distanceToSpriteToFollow</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>};</div>
+</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="preprocessor">#endif </span><span class="comment">// ELASTICFOLLOWERTICKHANDLER_H</span></div>
+<div class="ttc" id="aclass_elastic_follower_tick_handler_html_a04cabe85fcecb53c31a63e427fa0dc4d"><div class="ttname"><a href="class_elastic_follower_tick_handler.html#a04cabe85fcecb53c31a63e427fa0dc4d">ElasticFollowerTickHandler::m_initialDistance</a></div><div class="ttdeci">int m_initialDistance</div><div class="ttdef"><b>Definition</b> <a href="#l00035">elasticfollowertickhandler.h:35</a></div></div>
+<div class="ttc" id="aclass_elastic_follower_tick_handler_html_a0c732a6bdeb9b13b4eef685b26a9f4a1"><div class="ttname"><a href="class_elastic_follower_tick_handler.html#a0c732a6bdeb9b13b4eef685b26a9f4a1">ElasticFollowerTickHandler::tick</a></div><div class="ttdeci">void tick(long long elapsedTimeInMilliseconds) override</div><div class="ttdoc">Cadence de déplacement.</div><div class="ttdef"><b>Definition</b> <a href="elasticfollowertickhandler_8cpp_source.html#l00034">elasticfollowertickhandler.cpp:34</a></div></div>
+<div class="ttc" id="aclass_elastic_follower_tick_handler_html_a413b1b8b4bbaa47bf5fc228e790afa8c"><div class="ttname"><a href="class_elastic_follower_tick_handler.html#a413b1b8b4bbaa47bf5fc228e790afa8c">ElasticFollowerTickHandler::init</a></div><div class="ttdeci">void init() override</div><div class="ttdef"><b>Definition</b> <a href="elasticfollowertickhandler_8cpp_source.html#l00028">elasticfollowertickhandler.cpp:28</a></div></div>
+<div class="ttc" id="aclass_elastic_follower_tick_handler_html_a65d08875e09ac287a7775f60c71e0e59"><div class="ttname"><a href="class_elastic_follower_tick_handler.html#a65d08875e09ac287a7775f60c71e0e59">ElasticFollowerTickHandler::m_elasticity</a></div><div class="ttdeci">float m_elasticity</div><div class="ttdef"><b>Definition</b> <a href="#l00037">elasticfollowertickhandler.h:37</a></div></div>
+<div class="ttc" id="aclass_elastic_follower_tick_handler_html_a7471dcb7b46db9bc6d5e156a2354ab0b"><div class="ttname"><a href="class_elastic_follower_tick_handler.html#a7471dcb7b46db9bc6d5e156a2354ab0b">ElasticFollowerTickHandler::distanceToSpriteToFollow</a></div><div class="ttdeci">float distanceToSpriteToFollow() const</div><div class="ttdef"><b>Definition</b> <a href="elasticfollowertickhandler_8cpp_source.html#l00088">elasticfollowertickhandler.cpp:88</a></div></div>
+<div class="ttc" id="aclass_elastic_follower_tick_handler_html_acd87e0f1cfb869c1eb9d20136d07ba7a"><div class="ttname"><a href="class_elastic_follower_tick_handler.html#acd87e0f1cfb869c1eb9d20136d07ba7a">ElasticFollowerTickHandler::ElasticFollowerTickHandler</a></div><div class="ttdeci">ElasticFollowerTickHandler(Sprite *pSpriteToFollow, float elasticity=5.F, Sprite *pParentSprite=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="elasticfollowertickhandler_8cpp_source.html#l00018">elasticfollowertickhandler.cpp:18</a></div></div>
+<div class="ttc" id="aclass_elastic_follower_tick_handler_html_ad5b21f8843b68ad8835c965cb9c347a8"><div class="ttname"><a href="class_elastic_follower_tick_handler.html#ad5b21f8843b68ad8835c965cb9c347a8">ElasticFollowerTickHandler::m_elasticTension</a></div><div class="ttdeci">float m_elasticTension</div><div class="ttdef"><b>Definition</b> <a href="#l00036">elasticfollowertickhandler.h:36</a></div></div>
+<div class="ttc" id="aclass_elastic_follower_tick_handler_html_ae8b45b561385909ad573fefb98176ac3"><div class="ttname"><a href="class_elastic_follower_tick_handler.html#ae8b45b561385909ad573fefb98176ac3">ElasticFollowerTickHandler::elasticity</a></div><div class="ttdeci">float elasticity() const</div><div class="ttdef"><b>Definition</b> <a href="elasticfollowertickhandler_8cpp_source.html#l00067">elasticfollowertickhandler.cpp:67</a></div></div>
+<div class="ttc" id="aclass_elastic_follower_tick_handler_html_af8ea201550dbd3ec92a4b3991115468c"><div class="ttname"><a href="class_elastic_follower_tick_handler.html#af8ea201550dbd3ec92a4b3991115468c">ElasticFollowerTickHandler::lineToSpriteToFollow</a></div><div class="ttdeci">QLineF lineToSpriteToFollow() const</div><div class="ttdef"><b>Definition</b> <a href="elasticfollowertickhandler_8cpp_source.html#l00080">elasticfollowertickhandler.cpp:80</a></div></div>
+<div class="ttc" id="aclass_elastic_follower_tick_handler_html_afea04d155ab4579566a1856ab4092aa8"><div class="ttname"><a href="class_elastic_follower_tick_handler.html#afea04d155ab4579566a1856ab4092aa8">ElasticFollowerTickHandler::setElasticity</a></div><div class="ttdeci">void setElasticity(float newElasticity)</div><div class="ttdef"><b>Definition</b> <a href="elasticfollowertickhandler_8cpp_source.html#l00074">elasticfollowertickhandler.cpp:74</a></div></div>
+<div class="ttc" id="aclass_follower_tick_handler_html_a37e4986500116ae3dcc1e447ab46a9a6"><div class="ttname"><a href="class_follower_tick_handler.html#a37e4986500116ae3dcc1e447ab46a9a6">FollowerTickHandler::FollowerTickHandler</a></div><div class="ttdeci">FollowerTickHandler(Sprite *pSpriteToFollow, Sprite *pParentSprite=nullptr)</div><div class="ttdef"><b>Definition</b> <a href="followertickhandler_8cpp_source.html#l00013">followertickhandler.cpp:13</a></div></div>
+<div class="ttc" id="aclass_sprite_html"><div class="ttname"><a href="class_sprite.html">Sprite</a></div><div class="ttdoc">Classe qui représente un élément d&#39;animation graphique 2D.</div><div class="ttdef"><b>Definition</b> <a href="sprite_8h_source.html#l00161">sprite.h:162</a></div></div>
+<div class="ttc" id="afollowertickhandler_8h_html"><div class="ttname"><a href="followertickhandler_8h.html">followertickhandler.h</a></div><div class="ttdoc">Déclaration de la classe FollowerTickHandler.</div></div>
+<div class="ttc" id="aqlinef_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qlinef.html">QLineF</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le <span class="timestamp"></span> pour PathOfPain par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

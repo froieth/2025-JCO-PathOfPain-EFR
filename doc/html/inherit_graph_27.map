@@ -1,0 +1,9 @@
+<map id="Graphe hiérarchique des classes" name="Graphe hiérarchique des classes">
+<area shape="rect" id="Node000000" href="$class_sprite_tick_handler.html" title="Classe abstraite qui représente un gestionnaire de tick pour un sprite." alt="" coords="5,31,131,57"/>
+<area shape="rect" id="Node000001" href="$class_follower_tick_handler.html" title="Gestionnaire de déplacement qui suit un sprite cible." alt="" coords="179,31,319,57"/>
+<area shape="poly" id="edge18_Node000000_Node000001" title=" " alt="" coords="146,41,181,44,176,44,147,47"/>
+<area shape="rect" id="Node000002" href="$class_elastic_follower_tick_handler.html" title="Gestionnaire de déplacement qui suit un autre sprite de façon élastique." alt="" coords="367,5,547,32"/>
+<area shape="poly" id="edge19_Node000001_Node000002" title=" " alt="" coords="334,31,369,29,364,30,335,36"/>
+<area shape="rect" id="Node000003" href="$class_rigid_follower_tick_handler.html" title=" " alt="" coords="372,56,542,83"/>
+<area shape="poly" id="edge20_Node000001_Node000003" title=" " alt="" coords="334,52,374,59,369,59,334,57"/>
+</map>

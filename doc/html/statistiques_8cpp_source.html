@@ -1,0 +1,218 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PathOfPain:  Fichier source de statistiques.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">PathOfPain<span id="projectnumber">&#160;0.1</span>
+   </div>
+   <div id="projectbrief">PathOfPain</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">statistiques.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="statistiques_8cpp.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;fstream&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;filesystem&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="statistiques_8h.html">statistiques.h</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span></div>
+<div class="foldopen" id="foldopen00016" data-start="{" data-end="}">
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="classstatistiques.html#a581de6af2e06bc9879867f03268ddfa3">   16</a></span><a class="code hl_function" href="classstatistiques.html#a581de6af2e06bc9879867f03268ddfa3">statistiques::statistiques</a>(<span class="keywordtype">int</span> nbreLVL) {</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    std::ifstream fileIn(<span class="stringliteral">&quot;../levels/progressionLevel.txt&quot;</span>);</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keywordflow">if</span> (!fileIn.good() || fileIn.peek() == std::ifstream::traits_type::eof()) {</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>        <span class="comment">// Fichier vide ou inexistant</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>        <a class="code hl_variable" href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">LVLatteint</a>.clear();</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; nbreLVL; i++) {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>            <a class="code hl_variable" href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">LVLatteint</a>.append(i == 0);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        }</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        <span class="comment">// Fichier existant</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        <a class="code hl_variable" href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">LVLatteint</a>.clear();</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        <span class="keywordtype">int</span> value;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>        <span class="keywordflow">while</span> (fileIn &gt;&gt; value) {</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>            <a class="code hl_variable" href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">LVLatteint</a>.append(value == 1);</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>        }</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="comment">// Ajuster si le nombre de niveaux a changé</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        <span class="keywordflow">while</span> (<a class="code hl_variable" href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">LVLatteint</a>.size() &lt; nbreLVL) {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>            <a class="code hl_variable" href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">LVLatteint</a>.append(<span class="keyword">false</span>);  <span class="comment">// Ajouter de nouveaux niveaux verrouillés</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        }</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keywordflow">while</span> (<a class="code hl_variable" href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">LVLatteint</a>.size() &gt; nbreLVL) {</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>            <a class="code hl_variable" href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">LVLatteint</a>.removeLast();  <span class="comment">// Supprimer les niveaux en trop</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        }</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    }</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    fileIn.close();</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    <span class="comment">// Sauvegarder l&#39;état mis à jour</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    std::ofstream fileOut(<span class="stringliteral">&quot;../levels/progressionLevel.txt&quot;</span>, std::ios::trunc);</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">for</span> (<span class="keywordtype">bool</span> lvl : <a class="code hl_variable" href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">LVLatteint</a>) {</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        fileOut &lt;&lt; (lvl ? 1 : 0) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    }</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    fileOut.close();</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>}</div>
+</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span></div>
+<div class="foldopen" id="foldopen00054" data-start="{" data-end="}">
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classstatistiques.html#a72fae724e1264b78c424aade4fb93129">   54</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classstatistiques.html#a72fae724e1264b78c424aade4fb93129">statistiques::startTimer</a>() {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <a class="code hl_variable" href="classstatistiques.html#ad28b5578788788aed5fada0f27e8da94">debut</a> = std::chrono::steady_clock::now();</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <a class="code hl_variable" href="classstatistiques.html#a8f5254694c18fb74aa36783c6f2535e9">timerEnCours</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>}</div>
+</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="foldopen" id="foldopen00062" data-start="{" data-end="}">
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="classstatistiques.html#a1ddf6ac746a80b4efbaa2e5553f44e98">   62</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classstatistiques.html#a1ddf6ac746a80b4efbaa2e5553f44e98">statistiques::stopTimer</a>() {</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classstatistiques.html#a8f5254694c18fb74aa36783c6f2535e9">timerEnCours</a>) {</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <a class="code hl_variable" href="classstatistiques.html#a7d0fb2aa86f9cb0e322c8c27a58efb48">fin</a> = std::chrono::steady_clock::now();</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <a class="code hl_variable" href="classstatistiques.html#a2c5da082c7f677e8ce28aafa8cbdc076">m_accumulatedSeconds</a> += std::chrono::duration_cast&lt;std::chrono::seconds&gt;(<a class="code hl_variable" href="classstatistiques.html#a7d0fb2aa86f9cb0e322c8c27a58efb48">fin</a> - <a class="code hl_variable" href="classstatistiques.html#ad28b5578788788aed5fada0f27e8da94">debut</a>).count();</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <a class="code hl_variable" href="classstatistiques.html#a8f5254694c18fb74aa36783c6f2535e9">timerEnCours</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    }</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>}</div>
+</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="foldopen" id="foldopen00074" data-start="{" data-end="}">
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="classstatistiques.html#afce51b40d7010918142ec415e37164f9">   74</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="classstatistiques.html#afce51b40d7010918142ec415e37164f9">statistiques::getTotalSeconds</a>()<span class="keyword"> const </span>{</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classstatistiques.html#a8f5254694c18fb74aa36783c6f2535e9">timerEnCours</a>) {</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <span class="comment">// Si le timer tourne encore (appel en cours de jeu)</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keyword">auto</span> now = std::chrono::steady_clock::now();</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classstatistiques.html#a2c5da082c7f677e8ce28aafa8cbdc076">m_accumulatedSeconds</a> + std::chrono::duration_cast&lt;std::chrono::seconds&gt;(now - <a class="code hl_variable" href="classstatistiques.html#ad28b5578788788aed5fada0f27e8da94">debut</a>).count();</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    }</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="classstatistiques.html#a2c5da082c7f677e8ce28aafa8cbdc076">m_accumulatedSeconds</a>;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>}</div>
+</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span></div>
+<div class="foldopen" id="foldopen00088" data-start="{" data-end="}">
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classstatistiques.html#ab505cfd3f7a40f021582529d8d420ea7">   88</a></span><a class="code hl_classRef" href="https://doc.qt.io/qt-6/qlist.html">QList&lt;int&gt;</a> <a class="code hl_function" href="classstatistiques.html#ab505cfd3f7a40f021582529d8d420ea7">statistiques::getTotalTime</a>(<span class="keywordtype">int</span> seconds) {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qlist.html">QList&lt;int&gt;</a> totalTime = {0, 0, seconds};</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordtype">bool</span> finished = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span> </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="comment">// Change le format du temps</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keywordflow">do</span> {</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <span class="keywordflow">if</span> (totalTime[2] &gt;= 60) {</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>            totalTime[1] += 1;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>            totalTime[2] -= 60;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        } <span class="keywordflow">else</span> <span class="keywordflow">if</span> (totalTime[1] &gt;= 60) {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            totalTime[0] += 1;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>            totalTime[1] -= 60;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>            finished = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        }</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    } <span class="keywordflow">while</span> (!finished);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>    <span class="keywordflow">return</span> totalTime;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>}</div>
+</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span></div>
+<div class="foldopen" id="foldopen00113" data-start="{" data-end="}">
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="classstatistiques.html#a2d8d823cbe125577f213772811fdb598">  113</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classstatistiques.html#a2d8d823cbe125577f213772811fdb598">statistiques::levelComplete</a>(<span class="keywordtype">int</span> levelAtteint) {</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    <span class="keywordflow">if</span> (levelAtteint &lt;= 0 || levelAtteint &gt; <a class="code hl_variable" href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">LVLatteint</a>.size() - 1)</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <a class="code hl_variable" href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">LVLatteint</a>[levelAtteint] = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>    <span class="comment">// Réécriture complète du fichier de progression</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    std::ofstream fileOut(<span class="stringliteral">&quot;../levels/progressionLevel.txt&quot;</span>, std::ios::trunc);</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keywordflow">for</span> (<span class="keywordtype">bool</span> lvl : <a class="code hl_variable" href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">LVLatteint</a>) {</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    fileOut &lt;&lt; (lvl ? 1 : 0) &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    }</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    fileOut.close();</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>}</div>
+</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span></div>
+<div class="foldopen" id="foldopen00132" data-start="{" data-end="}">
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="classstatistiques.html#a5b9a397b0c6aabd7f47cac6dac385d7d">  132</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classstatistiques.html#a5b9a397b0c6aabd7f47cac6dac385d7d">statistiques::reset</a>() {</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <a class="code hl_variable" href="classstatistiques.html#a2c5da082c7f677e8ce28aafa8cbdc076">m_accumulatedSeconds</a> = 0;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <a class="code hl_variable" href="classstatistiques.html#a6d4c9b8ceaccf94f5d9190eed6382256">nbreMort</a> = 0;</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>}</div>
+</div>
+<div class="ttc" id="aclassstatistiques_html_a1ddf6ac746a80b4efbaa2e5553f44e98"><div class="ttname"><a href="classstatistiques.html#a1ddf6ac746a80b4efbaa2e5553f44e98">statistiques::stopTimer</a></div><div class="ttdeci">void stopTimer()</div><div class="ttdoc">Arrete le chronomètre.</div><div class="ttdef"><b>Definition</b> <a href="#l00062">statistiques.cpp:62</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a2c5da082c7f677e8ce28aafa8cbdc076"><div class="ttname"><a href="classstatistiques.html#a2c5da082c7f677e8ce28aafa8cbdc076">statistiques::m_accumulatedSeconds</a></div><div class="ttdeci">int m_accumulatedSeconds</div><div class="ttdef"><b>Definition</b> <a href="statistiques_8h_source.html#l00033">statistiques.h:33</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a2d8d823cbe125577f213772811fdb598"><div class="ttname"><a href="classstatistiques.html#a2d8d823cbe125577f213772811fdb598">statistiques::levelComplete</a></div><div class="ttdeci">void levelComplete(int levelAtteint)</div><div class="ttdoc">Change la valeur du level associé</div><div class="ttdef"><b>Definition</b> <a href="#l00113">statistiques.cpp:113</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a581de6af2e06bc9879867f03268ddfa3"><div class="ttname"><a href="classstatistiques.html#a581de6af2e06bc9879867f03268ddfa3">statistiques::statistiques</a></div><div class="ttdeci">statistiques(int nbreLVL)</div><div class="ttdoc">Initialise les statistiques.</div><div class="ttdef"><b>Definition</b> <a href="#l00016">statistiques.cpp:16</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a5b9a397b0c6aabd7f47cac6dac385d7d"><div class="ttname"><a href="classstatistiques.html#a5b9a397b0c6aabd7f47cac6dac385d7d">statistiques::reset</a></div><div class="ttdeci">void reset()</div><div class="ttdoc">Réinitialise les statistiques du joueur.</div><div class="ttdef"><b>Definition</b> <a href="#l00132">statistiques.cpp:132</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a6d4c9b8ceaccf94f5d9190eed6382256"><div class="ttname"><a href="classstatistiques.html#a6d4c9b8ceaccf94f5d9190eed6382256">statistiques::nbreMort</a></div><div class="ttdeci">int nbreMort</div><div class="ttdef"><b>Definition</b> <a href="statistiques_8h_source.html#l00026">statistiques.h:26</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a72fae724e1264b78c424aade4fb93129"><div class="ttname"><a href="classstatistiques.html#a72fae724e1264b78c424aade4fb93129">statistiques::startTimer</a></div><div class="ttdeci">void startTimer()</div><div class="ttdoc">Démarre le chronomètre.</div><div class="ttdef"><b>Definition</b> <a href="#l00054">statistiques.cpp:54</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a7d0fb2aa86f9cb0e322c8c27a58efb48"><div class="ttname"><a href="classstatistiques.html#a7d0fb2aa86f9cb0e322c8c27a58efb48">statistiques::fin</a></div><div class="ttdeci">std::chrono::steady_clock::time_point fin</div><div class="ttdef"><b>Definition</b> <a href="statistiques_8h_source.html#l00031">statistiques.h:31</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_a8f5254694c18fb74aa36783c6f2535e9"><div class="ttname"><a href="classstatistiques.html#a8f5254694c18fb74aa36783c6f2535e9">statistiques::timerEnCours</a></div><div class="ttdeci">bool timerEnCours</div><div class="ttdef"><b>Definition</b> <a href="statistiques_8h_source.html#l00032">statistiques.h:32</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_ab1b5af9e63b7bc8652be976089d1ee28"><div class="ttname"><a href="classstatistiques.html#ab1b5af9e63b7bc8652be976089d1ee28">statistiques::LVLatteint</a></div><div class="ttdeci">QList&lt; bool &gt; LVLatteint</div><div class="ttdef"><b>Definition</b> <a href="statistiques_8h_source.html#l00027">statistiques.h:27</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_ab505cfd3f7a40f021582529d8d420ea7"><div class="ttname"><a href="classstatistiques.html#ab505cfd3f7a40f021582529d8d420ea7">statistiques::getTotalTime</a></div><div class="ttdeci">QList&lt; int &gt; getTotalTime(int seconds)</div><div class="ttdef"><b>Definition</b> <a href="#l00088">statistiques.cpp:88</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_ad28b5578788788aed5fada0f27e8da94"><div class="ttname"><a href="classstatistiques.html#ad28b5578788788aed5fada0f27e8da94">statistiques::debut</a></div><div class="ttdeci">std::chrono::steady_clock::time_point debut</div><div class="ttdef"><b>Definition</b> <a href="statistiques_8h_source.html#l00030">statistiques.h:30</a></div></div>
+<div class="ttc" id="aclassstatistiques_html_afce51b40d7010918142ec415e37164f9"><div class="ttname"><a href="classstatistiques.html#afce51b40d7010918142ec415e37164f9">statistiques::getTotalSeconds</a></div><div class="ttdeci">int getTotalSeconds() const</div><div class="ttdoc">Calcule le temps du chronomètre.</div><div class="ttdef"><b>Definition</b> <a href="#l00074">statistiques.cpp:74</a></div></div>
+<div class="ttc" id="aqlist_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qlist.html">QList</a></div></div>
+<div class="ttc" id="astatistiques_8h_html"><div class="ttname"><a href="statistiques_8h.html">statistiques.h</a></div><div class="ttdoc">Déclaration de la classe statistiques.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le <span class="timestamp"></span> pour PathOfPain par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
