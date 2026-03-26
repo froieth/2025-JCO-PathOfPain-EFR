@@ -566,30 +566,42 @@ void level::deleteTraps(GameScene *scene) {
     m_traps.clear();
 }
 
-//! @brief Donne la liste de tous les piques ajoutés au level
-//! @return la liste des piques ajouterés au level
+/**
+ * @brief Donne la liste de tous les piques ajoutés au level
+ * @return la liste des piques ajouterés au level
+ */
 QList<Sprite *> level::getTraps() {
     return m_traps;
 }
 
-//! @brief Donne la liste de tous les trigger ajoutés au level
-//! @return la liste des trigger ajoutés au level
+/**
+ * @brief Donne la liste de tous les trigger ajoutés au level
+ * @return la liste des trigger ajoutés au level
+ */
 QList<Trigger *> level::getTriggers() {
     return m_triggers;
 }
 
-//! @brief Donne la liste de tous les boss ajoutés au level
-//! @return la liste des boss ajoutés au level
+/**
+ * @brief Donne la liste de tous les boss ajoutés au level
+ * @return la liste des boss ajoutés au level
+ */
 QList<Sprite*> level::getBosses() {
     return m_bosses;
 }
 
 /**
  * @brief Met à jour le sol en mouvement
+ * @return vrai si l'écran doit faire l'animation de tremblement, sinon false
  */
-void level::updateMovingFloor() {
+bool level::updateMovingFloor() {
+    bool mustShake = false;
     for (int i = 0; i < m_movingFloors.size(); i++) {
         MovingFloor &mf = m_movingFloors[i];
+
+        if (m_murs[30] == m_movingFloors[i].floor) {
+            mustShake = true;
+        }
 
         // Active le son de la brique
         if (!mf.soundPlayed) {
@@ -624,9 +636,13 @@ void level::updateMovingFloor() {
             m_movingFloors.removeAt(i);
         }
     }
+
+    return mustShake;
 }
 
-//! Met à jour la plateforme en mouvement
+/**
+ * @brief Met à jour la plateforme en mouvement
+ */
 void level::updateMovingPlatforms() {
     for (int i = 0; i < m_movingPlatforms.size(); i++) {
         MovingPlatform &mp = m_movingPlatforms[i];
@@ -660,7 +676,9 @@ void level::updateMovingPlatforms() {
     }
 }
 
-//! Met à jour les bosses en mouvement
+/**
+ * @brief Met à jour les bosses en mouvement
+ */
 void level::updateMovingBosses() {
     for (int i = 0; i < m_movingBosses.size(); i++) {
         MovingBoss &mb = m_movingBosses[i];

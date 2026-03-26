@@ -110,6 +110,7 @@ private:
 
     // Animation
     bool m_screenShake = false;
+    bool m_screenShakeFloor = false;
     int m_shakeTime = 0;
     QPoint m_windowOrigin;
     QGraphicsRectItem* m_pFadeRect = nullptr;

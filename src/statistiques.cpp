@@ -62,6 +62,7 @@ void statistiques::startTimer() {
 void statistiques::stopTimer() {
     if (timerEnCours) {
         fin = std::chrono::steady_clock::now();
+        m_accumulatedSeconds += std::chrono::duration_cast<std::chrono::seconds>(fin - debut).count();
         timerEnCours = false;
     }
 }
@@ -71,7 +72,12 @@ void statistiques::stopTimer() {
  * @return le temps calculé par le chronomètre
  */
 int statistiques::getTotalSeconds() const {
-    return std::chrono::duration_cast<std::chrono::seconds>(fin - debut).count();
+    if (timerEnCours) {
+        // Si le timer tourne encore (appel en cours de jeu)
+        auto now = std::chrono::steady_clock::now();
+        return m_accumulatedSeconds + std::chrono::duration_cast<std::chrono::seconds>(now - debut).count();
+    }
+    return m_accumulatedSeconds;
 }
 
 /**
@@ -124,5 +130,6 @@ void statistiques::levelComplete(int levelAtteint) {
  * @brief Réinitialise les statistiques du joueur
  */
 void statistiques::reset() {
+    m_accumulatedSeconds = 0;
     nbreMort = 0;
 }
