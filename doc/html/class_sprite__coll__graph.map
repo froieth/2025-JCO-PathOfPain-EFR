@@ -1,0 +1,43 @@
+<map id="Sprite" name="Sprite">
+<area shape="rect" id="Node000001" title="Classe qui représente un élément d&#39;animation graphique 2D." alt="" coords="1029,7656,1229,8931"/>
+<area shape="rect" id="Node000013" href="$class_sprite_tick_handler.html" title="Classe abstraite qui représente un gestionnaire de tick pour un sprite." alt="" coords="1057,9003,1201,9179"/>
+<area shape="poly" id="edge19_Node000013_Node000001" title=" " alt="" coords="1058,8928,1057,8955,1056,8967,1057,8978,1060,8988,1055,8986,1052,8979,1051,8967,1052,8954,1054,8932"/>
+<area shape="rect" id="Node000002" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtcore.tags$qobject.html" title=" " alt="" coords="984,1483,1253,3381"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1123,3396,1131,7656,1126,7656,1118,3397"/>
+<area shape="rect" id="Node000007" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qgraphicsscene.html" title=" " alt="" coords="523,4000,699,5925"/>
+<area shape="poly" id="edge8_Node000007_Node000002" title=" " alt="" coords="1181,3394,1155,3540,1134,3610,1110,3679,1082,3745,1049,3810,1011,3871,967,3930,951,3947,934,3958,900,3968,862,3971,816,3979,787,3983,763,3983,741,3986,721,4002,701,4026,696,4024,717,3998,739,3981,762,3977,787,3978,816,3973,861,3965,899,3963,932,3953,947,3943,963,3926,1006,3868,1044,3807,1077,3743,1105,3677,1129,3609,1149,3539,1180,3399"/>
+<area shape="rect" id="Node000014" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtcore.tags$qtimer.html" title=" " alt="" coords="905,5949,1087,6787"/>
+<area shape="poly" id="edge21_Node000014_Node000002" title=" " alt="" coords="1090,3394,1012,5950,1006,5950,1087,3398"/>
+<area shape="rect" id="Node000003" href="$classtypedef.html" title=" " alt="" coords="622,293,676,363"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="672,360,736,455,818,593,861,673,901,758,938,846,968,935,1002,1064,1031,1196,1055,1331,1075,1465,1069,1465,1050,1332,1026,1197,997,1065,963,937,933,848,897,761,856,675,813,595,732,457,673,365"/>
+<area shape="rect" id="Node000005" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qgraphicsitem.html" title=" " alt="" coords="1278,936,1501,3928"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="675,342,795,417,876,475,963,546,1052,629,1137,722,1175,772,1210,824,1242,879,1268,935,1274,951,1269,952,1263,937,1237,881,1206,827,1171,775,1133,725,1049,633,960,550,872,480,792,421,677,347"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="640,365,587,601,556,766,533,936,514,1227,503,1589,498,1998,500,2431,513,3273,533,3928,536,3983,530,3983,528,3928,508,3273,494,2431,493,1998,497,1589,509,1227,528,936,551,765,582,600,641,360"/>
+<area shape="rect" id="Node000008" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtgui.tags$qimage.html" title=" " alt="" coords="27,1384,264,3480"/>
+<area shape="poly" id="edge12_Node000008_Node000003" title=" " alt="" coords="622,355,556,413,456,491,337,576,210,653,191,660,175,661,161,665,149,676,142,700,135,748,128,902,125,1116,125,1367,120,1367,119,1116,122,902,130,748,136,699,144,673,159,660,174,656,190,654,208,648,335,571,453,487,552,408,624,350"/>
+<area shape="rect" id="Node000010" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtcore.tags$qlist.html" title=" " alt="" coords="346,4352,462,5573"/>
+<area shape="poly" id="edge14_Node000010_Node000003" title=" " alt="" coords="625,365,567,457,486,594,445,675,407,760,374,848,348,937,336,1020,326,1144,315,1493,312,1937,316,2429,334,3366,348,3928,366,4335,360,4335,343,3928,328,3366,311,2429,307,1937,309,1493,321,1144,330,1019,343,935,369,846,402,758,440,672,482,592,562,454,627,360"/>
+<area shape="rect" id="Node000011" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtcore.tags$qlist.html" title=" " alt="" coords="635,1821,751,3043"/>
+<area shape="poly" id="edge16_Node000011_Node000003" title=" " alt="" coords="649,360,654,912,675,1804,670,1804,648,912,649,365"/>
+<area shape="rect" id="Node000016" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtcore.tags$qlist.html" title=" " alt="" coords="731,4352,906,5573"/>
+<area shape="poly" id="edge24_Node000016_Node000003" title=" " alt="" coords="668,360,702,419,738,495,773,582,799,674,805,732,810,835,819,1159,827,2140,828,3304,825,4335,819,4335,822,3304,822,2140,813,1159,805,835,800,732,793,675,768,584,733,497,697,421,669,365"/>
+<area shape="rect" id="Node000004" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qgraphicspixmapitem.html" title=" " alt="" coords="1191,6109,1363,6627"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1229,6639,1208,6811,1195,6965,1182,7172,1158,7657,1152,7656,1176,7172,1190,6965,1203,6810,1227,6644"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1348,3940,1287,6110,1282,6109,1345,3945"/>
+<area shape="rect" id="Node000006" href="$class_game_scene.html" title="Représente l&#39;espace 2D du jeu." alt="" coords="419,6811,597,7499"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="597,7426,641,7531,687,7631,767,7773,854,7911,942,8039,1022,8150,1016,8150,937,8042,850,7914,762,7776,683,7633,636,7533,597,7432"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="640,5937,638,6150,630,6364,615,6578,595,6787,592,6811,586,6810,589,6786,610,6577,624,6364,633,6150,639,5943"/>
+<area shape="poly" id="edge10_Node000006_Node000008" title=" " alt="" coords="115,3477,114,4040,123,4656,133,4975,148,5295,168,5613,194,5925,218,6171,242,6361,259,6452,281,6549,348,6786,379,6874,415,6960,409,6961,374,6876,343,6787,276,6550,254,6453,237,6362,212,6171,189,5926,163,5614,142,5296,128,4975,117,4656,109,4040,114,3482"/>
+<area shape="rect" id="Node000009" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtgui.tags$qpaintdevice.html" title=" " alt="" coords="5,5,197,651"/>
+<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="108,663,126,1384,121,1384,108,668"/>
+<area shape="poly" id="edge13_Node000006_Node000010" title=" " alt="" coords="359,5570,354,5856,355,6163,361,6320,370,6477,384,6634,403,6786,418,6864,413,6864,398,6787,379,6634,365,6478,356,6320,350,6163,349,5856,359,5576"/>
+<area shape="poly" id="edge15_Node000010_Node000011" title=" " alt="" coords="753,2742,772,2871,782,3012,787,3162,781,3319,764,3477,751,3556,733,3634,711,3711,685,3786,654,3859,618,3930,597,3948,565,3966,533,3984,513,4002,471,4083,438,4170,413,4261,395,4353,390,4352,408,4260,432,4169,466,4081,509,3998,530,3980,562,3962,594,3944,614,3926,649,3857,680,3784,706,3709,728,3633,745,3555,759,3476,776,3318,781,3162,777,3012,766,2872,753,2747"/>
+<area shape="poly" id="edge25_Node000016_Node000011" title=" " alt="" coords="682,3055,672,3952,670,3965,672,3975,680,3983,691,3986,702,3989,713,3998,758,4080,794,4168,820,4259,838,4352,833,4353,815,4260,789,4170,754,4083,709,4002,700,3994,689,3991,678,3987,667,3977,665,3965,667,3952,681,3060"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="1217,7120,1242,7189"/>
+<area shape="poly" id="edge17_Node000001_Node000012" title=" " alt="" coords="1228,7186,1219,7377,1200,7632,1199,7640,1194,7638,1195,7632,1213,7377,1227,7191"/>
+<area shape="poly" id="edge18_Node000001_Node000013" title=" " alt="" coords="1164,9001,1169,8978,1169,8955,1170,8950,1173,8945,1175,8955,1175,8979,1168,9005"/>
+<area shape="poly" id="edge20_Node000001_Node000014" title=" " alt="" coords="992,6784,994,6811,990,7004,984,7155,983,7306,994,7498,1009,7636,1029,7777,1024,7776,1004,7637,989,7499,978,7306,979,7155,985,7004,989,6811,991,6789"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="1405,7120,1440,7189"/>
+<area shape="poly" id="edge22_Node000001_Node000015" title=" " alt="" coords="1423,7186,1416,7379,1402,7505,1379,7633,1350,7742,1315,7851,1238,8054,1234,8051,1310,7849,1345,7740,1373,7631,1396,7504,1410,7378,1421,7191"/>
+<area shape="poly" id="edge23_Node000001_Node000016" title=" " alt="" coords="780,5570,772,6000,772,6238,777,6485,788,6739,807,6996,834,7250,870,7498,900,7638,938,7779,982,7913,1026,8037,1021,8036,976,7915,933,7780,895,7640,865,7499,829,7251,802,6996,783,6740,772,6486,766,6238,766,6000,779,5576"/>
+</map>

@@ -472,14 +472,18 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
     }
 }
 
-//! @brief Change l'animation de la porte
-//! @param scene La scene principale
+/**
+* @brief Change l'animation de la porte
+ * @param scene La scene principale
+ */
 void level::animationEnd(GameScene *scene) {
     pFinishPoint->changeFinishPointAnimation(pFinishDoor);
 }
 
-//! @brief Supprime tout les éléments du level
-//! @param scene La scene principale
+/**
+ * @brief Supprime tout les éléments du level
+ * @param scene La scene principale
+ */
 void level::clear(GameScene *scene) {
     m_cleared = true;
 

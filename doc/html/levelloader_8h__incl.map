@@ -1,0 +1,19 @@
+<map id="levelloader.h" name="levelloader.h">
+<area shape="rect" id="Node000001" title="Déclaration de la classe levelloader." alt="" coords="374,5,469,32"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,80,129,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="374,32,144,79,143,74,373,27"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="153,80,218,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="383,32,234,80,232,75,378,33"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="242,80,294,107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="398,32,309,76,308,71,392,33"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="319,80,418,107"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="415,31,388,70,385,65,410,34"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="442,80,511,107"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="432,30,460,68,455,67,430,35"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="535,80,583,107"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="446,30,524,73,519,72,445,35"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="607,80,676,107"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="460,30,595,76,590,76,460,35"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="700,80,767,107"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="470,28,687,79,682,80,469,33"/>
+</map>

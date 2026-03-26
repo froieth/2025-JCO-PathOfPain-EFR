@@ -1,0 +1,9 @@
+<map id="MainFrm" name="MainFrm">
+<area shape="rect" id="Node000001" title="Fenêtre principale." alt="" coords="202,5376,331,5488"/>
+<area shape="rect" id="Node000002" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qwidget.html" title=" " alt="" coords="158,1973,374,5328"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="268,5340,269,5377,264,5375,265,5345"/>
+<area shape="rect" id="Node000003" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtcore.tags$qobject.html" title=" " alt="" coords="5,5,274,1925"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="186,1938,190,1973,185,1973,186,1943"/>
+<area shape="rect" id="Node000004" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtgui.tags$qpaintdevice.html" title=" " alt="" coords="298,643,490,1288"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="379,1300,349,1974,344,1973,378,1305"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="Trigger" name="Trigger">
+<area shape="rect" id="Node000001" title="Cette classe permet de gérer les triggers." alt="" coords="207,1256,314,1389"/>
+<area shape="rect" id="Node000002" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtcore.tags$qrectf.html" title=" " alt="" coords="5,5,142,1163"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,1160,166,1231,180,1252,197,1272,192,1272,176,1255,161,1233,132,1165"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="166,549,245,619"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,616,204,722,204,874,213,1052,222,1143,235,1232,236,1241,231,1239,230,1232,216,1143,207,1052,199,874,198,722,204,621"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="269,549,378,619"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="325,616,327,722,324,874,313,1052,290,1232,288,1241,284,1238,285,1232,308,1052,319,874,322,722,323,621"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="408,549,443,619"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="434,616,453,728,460,803,462,887,457,976,444,1065,418,1152,400,1194,379,1233,356,1261,329,1285,327,1280,353,1258,374,1231,396,1192,413,1151,438,1064,452,975,457,887,454,804,448,729,432,621"/>
+</map>

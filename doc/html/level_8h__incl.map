@@ -1,0 +1,44 @@
+<map id="level.h" name="level.h">
+<area shape="rect" id="Node000001" title="Déclaration de la classe level." alt="" coords="340,5,400,32"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,80,108,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="339,29,124,79,122,74,341,24"/>
+<area shape="rect" id="Node000003" href="$boss_8h.html" title="Déclaration de la class boss." alt="" coords="132,80,192,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="338,32,208,79,206,74,342,29"/>
+<area shape="rect" id="Node000004" href="$sprite_8h.html" title="Déclaration de la classe Sprite." alt="" coords="240,155,305,181"/>
+<area shape="poly" id="edge18_Node000001_Node000004" title=" " alt="" coords="390,30,411,46,429,64,438,86,438,97,433,108,416,123,387,136,320,158,319,153,385,131,413,118,429,105,433,96,433,87,424,67,407,49,390,35"/>
+<area shape="rect" id="Node000009" href="$gamescene_8h.html" title="Déclaration de la classe GameScene." alt="" coords="494,80,593,107"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="400,30,501,73,496,74,400,35"/>
+<area shape="rect" id="Node000015" href="$obstacle_8h.html" title="Déclaration de la classe obstacle." alt="" coords="216,80,297,107"/>
+<area shape="poly" id="edge16_Node000001_Node000015" title=" " alt="" coords="348,34,291,74,288,69,352,31"/>
+<area shape="rect" id="Node000016" href="$_finish_point_8h.html" title="Déclaration de la classe finishpoint." alt="" coords="321,80,418,107"/>
+<area shape="poly" id="edge19_Node000001_Node000016" title=" " alt="" coords="371,30,372,66,367,63,368,35"/>
+<area shape="rect" id="Node000017" href="$_trigger_8h.html" title="Déclaration de la classe Trigger." alt="" coords="625,80,693,107"/>
+<area shape="poly" id="edge21_Node000001_Node000017" title=" " alt="" coords="400,25,612,79,607,81,400,30"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="182,105,243,145,238,147,181,110"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="148,229,301,256"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="266,181,243,218,239,214,262,183"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="414,229,483,256"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="304,179,406,223,401,223,303,184"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="48,229,124,256"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="243,182,134,226,132,221,237,182"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="326,229,390,256"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="288,179,334,220,329,219,286,184"/>
+<area shape="rect" id="Node000010" href="$gamecanvas_8h.html" title="Déclaration de la classe GameCanvas." alt="" coords="490,155,596,181"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="545,105,545,141,541,137,541,109"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="346,155,466,181"/>
+<area shape="poly" id="edge15_Node000009_Node000014" title=" " alt="" coords="522,106,444,149,442,145,517,108"/>
+<area shape="poly" id="edge10_Node000010_Node000006" title=" " alt="" coords="529,181,478,222,476,217,524,183"/>
+<area shape="poly" id="edge13_Node000010_Node000008" title=" " alt="" coords="514,181,405,226,404,221,508,182"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="507,229,579,256"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="545,180,545,215,541,212,541,184"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="604,229,664,256"/>
+<area shape="poly" id="edge12_Node000010_Node000012" title=" " alt="" coords="560,179,609,220,604,219,558,184"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="688,229,799,256"/>
+<area shape="poly" id="edge14_Node000010_Node000013" title=" " alt="" coords="578,179,697,224,691,223,578,184"/>
+<area shape="poly" id="edge17_Node000015_Node000004" title=" " alt="" coords="261,105,269,140,264,138,258,110"/>
+<area shape="poly" id="edge20_Node000016_Node000004" title=" " alt="" coords="355,106,303,148,300,143,350,108"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="722,155,789,181"/>
+<area shape="poly" id="edge22_Node000017_Node000018" title=" " alt="" coords="677,105,729,146,724,145,675,110"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="620,155,698,181"/>
+<area shape="poly" id="edge23_Node000017_Node000019" title=" " alt="" coords="661,105,661,141,657,137,657,109"/>
+</map>

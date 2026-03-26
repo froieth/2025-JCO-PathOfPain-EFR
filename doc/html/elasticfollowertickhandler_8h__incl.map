@@ -1,0 +1,13 @@
+<map id="elasticfollowertickhandler.h" name="elasticfollowertickhandler.h">
+<area shape="rect" id="Node000001" title="Déclaration de la classe FollowerTickHandler." alt="" coords="145,5,324,32"/>
+<area shape="rect" id="Node000002" href="$followertickhandler_8h.html" title="Déclaration de la classe FollowerTickHandler." alt="" coords="164,80,304,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,30,237,66,232,63,233,35"/>
+<area shape="rect" id="Node000003" href="$spritetickhandler_8h.html" title="Déclaration de la classe SpriteTickHandler." alt="" coords="5,155,133,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="208,107,113,150,111,145,203,107"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="157,155,221,181"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="229,106,207,143,203,139,224,109"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="245,155,314,181"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="243,105,266,142,261,141,241,110"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="338,155,408,181"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="259,105,338,147,332,147,258,110"/>
+</map>

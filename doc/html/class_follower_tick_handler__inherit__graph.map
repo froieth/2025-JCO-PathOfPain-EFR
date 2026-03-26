@@ -1,0 +1,9 @@
+<map id="FollowerTickHandler" name="FollowerTickHandler">
+<area shape="rect" id="Node000001" title="Gestionnaire de déplacement qui suit un sprite cible." alt="" coords="131,229,282,299"/>
+<area shape="rect" id="Node000003" href="$class_elastic_follower_tick_handler.html" title="Gestionnaire de déplacement qui suit un autre sprite de façon élastique." alt="" coords="5,347,196,587"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="183,309,166,348,161,345,180,314"/>
+<area shape="rect" id="Node000004" href="$class_rigid_follower_tick_handler.html" title=" " alt="" coords="221,400,402,533"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="232,309,280,400,275,400,230,314"/>
+<area shape="rect" id="Node000002" href="$class_sprite_tick_handler.html" title="Classe abstraite qui représente un gestionnaire de tick pour un sprite." alt="" coords="134,5,278,181"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,194,209,230,204,229,205,199"/>
+</map>

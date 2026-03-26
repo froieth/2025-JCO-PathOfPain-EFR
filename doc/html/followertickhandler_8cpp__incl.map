@@ -1,0 +1,25 @@
+<map id="followertickhandler.cpp" name="followertickhandler.cpp">
+<area shape="rect" id="Node000001" title="Définition de la classe FollowerTickHandler." alt="" coords="568,5,722,32"/>
+<area shape="rect" id="Node000002" href="$followertickhandler_8h.html" title="Déclaration de la classe FollowerTickHandler." alt="" coords="210,80,350,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="578,33,359,79,358,74,583,32"/>
+<area shape="rect" id="Node000007" href="$sprite_8h.html" title="Déclaration de la classe Sprite." alt="" coords="613,80,677,107"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="647,31,647,66,643,63,643,35"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="701,80,810,107"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="665,30,726,72,721,71,664,35"/>
+<area shape="rect" id="Node000003" href="$spritetickhandler_8h.html" title="Déclaration de la classe SpriteTickHandler." alt="" coords="5,155,133,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="245,109,121,152,120,147,241,105"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="157,155,221,181"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="266,106,217,147,215,143,261,108"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="245,155,314,181"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="282,105,282,141,277,138,278,109"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="338,155,408,181"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="297,105,348,145,342,145,295,110"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="432,155,586,181"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="624,107,547,150,545,144,619,108"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="610,155,680,181"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="647,105,647,141,643,137,643,109"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="703,155,779,181"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="663,105,715,146,710,144,661,110"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="802,155,866,181"/>
+<area shape="poly" id="edge10_Node000007_Node000011" title=" " alt="" coords="678,104,790,149,785,149,677,110"/>
+</map>

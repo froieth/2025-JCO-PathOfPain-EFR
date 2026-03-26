@@ -1,0 +1,7 @@
+<map id="GameScene" name="GameScene">
+<area shape="rect" id="Node000001" title="Représente l&#39;espace 2D du jeu." alt="" coords="41,3968,239,4677"/>
+<area shape="rect" id="Node000002" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qgraphicsscene.html" title=" " alt="" coords="52,1973,228,3920"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,3933,142,3968,137,3968,140,3938"/>
+<area shape="rect" id="Node000003" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtcore.tags$qobject.html" title=" " alt="" coords="5,5,274,1925"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="140,1938,142,1974,137,1974,140,1943"/>
+</map>

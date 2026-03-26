@@ -1,0 +1,7 @@
+<map id="LevelData::BossData" name="LevelData::BossData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="61,787,196,856"/>
+<area shape="rect" id="Node000002" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtcore.tags$qpointf.html" title=" " alt="" coords="5,5,137,715"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,712,122,762,123,771,118,769,117,763,112,717"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="162,325,210,395"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,392,192,462,189,555,180,659,159,763,156,773,152,769,154,762,174,658,184,555,186,462,187,397"/>
+</map>
