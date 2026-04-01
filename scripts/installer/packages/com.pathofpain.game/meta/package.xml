@@ -5,4 +5,5 @@
     <Version>0.1</Version>
     <ReleaseDate>2026-03-26</ReleaseDate>
     <Default>true</Default>
+    <Script>installscript.qs</Script>
 </Package>

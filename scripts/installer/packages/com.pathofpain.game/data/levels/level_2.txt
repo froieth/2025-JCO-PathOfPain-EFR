@@ -1,0 +1,19 @@
+# Level 2 Configuration
+PLAYER_START_X=250
+PLAYER_START_Y=455
+
+# Piques (type, x, y)
+SPIKE=600,461
+# Décalage car on le retourne
+SPIKE=671,461
+SPIKE=670,461
+
+# Porte de fin
+FINISH_DOOR=1125,445
+
+# Clé de fin
+KEY=620, 390
+
+# Triggers (type, x, y, width, height, action, params)
+TRIGGER=SPAWN_SPIKE,1115,435,64,50,1123,461
+TRIGGER=MOVE_DOOR,1115,435,64,50,250,446

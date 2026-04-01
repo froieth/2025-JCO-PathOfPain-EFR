@@ -1,0 +1,13 @@
+# Level 1 Configuration
+PLAYER_START_X=250
+PLAYER_START_Y=455
+
+# Porte de fin
+FINISH_DOOR=1125,445
+
+# Clé de fin
+KEY=500, 350
+
+# Triggers (type, x, y, width, height, action, params)
+TRIGGER=SPAWN_SPIKE,1050,400,50,60,1080,461
+TRIGGER=SPAWN_SPIKE,1150,409,50,50,1170,461

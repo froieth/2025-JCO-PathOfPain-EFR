@@ -281,7 +281,7 @@ var searchData=
   ['resumehandshake_278',['resumeHandshake',['https://doc.qt.io/qt-6/qdtls.html#resumeHandshake',1,'QDtls']]],
   ['resumetimers_279',['resumeTimers',['../classlevel.html#adf0105382939f23539935cb1703e5089',1,'level']]],
   ['retainsizewhenhidden_280',['retainSizeWhenHidden',['https://doc.qt.io/qt-6/qsizepolicy.html#retainSizeWhenHidden',1,'QSizePolicy']]],
-  ['retranslateui_281',['retranslateUi',['../class_ui___main_frm.html#ac4d82317a66eade2986251e762331f13',1,'Ui_MainFrm']]],
+  ['retranslateui_281',['retranslateUi',['../class_ui___main_frm.html#ac4d82317a66eade2986251e762331f13',1,'Ui_MainFrm::retranslateUi(QWidget *MainFrm)'],['../class_ui___main_frm.html#ac4d82317a66eade2986251e762331f13',1,'Ui_MainFrm::retranslateUi(QWidget *MainFrm)']]],
   ['retrievedata_282',['retrieveData',['https://doc.qt.io/qt-6/qmimedata.html#retrieveData',1,'QMimeData']]],
   ['returnmetatype_283',['returnMetaType',['https://doc.qt.io/qt-6/qmetamethod.html#returnMetaType',1,'QMetaMethod']]],
   ['returnpressed_284',['returnPressed',['https://doc.qt.io/qt-6/qlineedit.html#returnPressed',1,'QLineEdit']]],

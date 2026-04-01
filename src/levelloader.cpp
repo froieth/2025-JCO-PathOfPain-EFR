@@ -17,15 +17,12 @@ LevelData LevelLoader::loadLevel(int levelNumber) {
 
     // Essayer plusieurs chemins possibles
     QStringList possiblePaths = {
-        QString(":/levels/level_%1.txt").arg(levelNumber), // Ressources Qt
-        QString("levels/level_%1.txt").arg(levelNumber), // Relatif
-        QString("../levels/level_%1.txt").arg(levelNumber), // Un dossier au-dessus
-        QString("src/levels/level_%1.txt").arg(levelNumber), // Depuis src
-        QString(":/levels/secret/level_%1.txt").arg(levelNumber), // Ressources Qt
-        QString("levels/secret/level_%1.txt").arg(levelNumber), // Relatif
-        QString("../levels/secret/level_%1.txt").arg(levelNumber), // Un dossier au-dessus
-        QString("src/levels/secret/level_%1.txt").arg(levelNumber), // Depuis src
-        QCoreApplication::applicationDirPath() + QString("/levels/level_%1.txt").arg(levelNumber)
+        QCoreApplication::applicationDirPath() + QString("/levels/level_%1.txt").arg(levelNumber),
+        QCoreApplication::applicationDirPath() + QString("/levels/secret/level_%1.txt").arg(levelNumber),
+        QString("levels/level_%1.txt").arg(levelNumber),
+        QString("../levels/level_%1.txt").arg(levelNumber),
+        QString("levels/secret/level_%1.txt").arg(levelNumber),
+        QString("../levels/secret/level_%1.txt").arg(levelNumber),
     };
 
     QFile file;

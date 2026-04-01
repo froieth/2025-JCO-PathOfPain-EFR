@@ -93,7 +93,7 @@ var searchData=
   ['groupswitchmodifier_90',['GroupSwitchModifier',['https://doc.qt.io/qt-6/qt.html#KeyboardModifier-enum',1,'Qt']]],
   ['growflag_91',['GrowFlag',['https://doc.qt.io/qt-6/qsizepolicy.html#PolicyFlag-enum',1,'QSizePolicy']]],
   ['grownearly_92',['GrownEarly',['https://doc.qt.io/qt-6/qgradient.html#Preset-enum',1,'QGradient']]],
-  ['grvgame_93',['grvGame',['../class_ui___main_frm.html#a790087557a3cf06265bf0938d7cdce9d',1,'Ui_MainFrm']]],
+  ['grvgame_93',['grvGame',['../class_ui___main_frm.html#a83e13fb37aaa8316de899f9e81640a8d',1,'Ui_MainFrm']]],
   ['guadeloupe_94',['Guadeloupe',['https://doc.qt.io/qt-6/qlocale.html#Country-enum',1,'QLocale']]],
   ['guam_95',['Guam',['https://doc.qt.io/qt-6/qlocale.html#Country-enum',1,'QLocale']]],
   ['guarani_96',['Guarani',['https://doc.qt.io/qt-6/qlocale.html#Language-enum',1,'QLocale']]],

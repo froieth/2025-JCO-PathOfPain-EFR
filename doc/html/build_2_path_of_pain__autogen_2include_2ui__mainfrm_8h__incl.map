@@ -1,0 +1,15 @@
+<map id="build/PathOfPain_autogen/include/ui_mainfrm.h" name="build/PathOfPain_autogen/include/ui_mainfrm.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="331,5,504,48"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,96,123,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="330,50,135,95,134,89,332,45"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="147,96,309,123"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="371,48,273,92,270,87,366,50"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="333,96,502,123"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="419,47,420,82,415,79,416,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="526,96,664,123"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="463,46,556,89,551,89,463,51"/>
+<area shape="rect" id="Node000006" href="$gameview_8h.html" title=" " alt="" coords="688,96,778,123"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="499,46,676,92,671,93,498,51"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="677,171,790,197"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="735,121,735,157,731,153,731,125"/>
+</map>

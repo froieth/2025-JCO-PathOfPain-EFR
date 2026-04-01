@@ -16,6 +16,7 @@
 #include <QMediaPlayer>
 #include <QPropertyAnimation>
 
+#include "startmenu.h"
 #include "gamemenu.h"
 #include "level.h"
 #include "resources.h"
@@ -46,7 +47,6 @@ public:
     void playAnimation(Sprite* s, const QStringList& frames, int frameDuration);
     void resetLevel();
     void createExplosion(QPointF pos);
-    void displayInformation(const QString& rMessage);
     void displayInformationAnimation(const QString &fullText);
     void clearInformation();
     void startScreenShake(int durationMs);
@@ -71,6 +71,7 @@ private:
     QString m_fullAnimatedText;
 
     GameMenu* m_pGameMenu;
+    StartMenu* m_pStartMenu = nullptr;
 
     bool cheatModEnabled = false;
 

@@ -63,7 +63,7 @@ public:
     QList<MovingBoss> m_movingBosses;
     QList<MovingFloor> m_movingFloors;
     QList<MovingPlatform> m_movingPlatforms;
-    bool updateMovingFloor();
+    bool updateMovingFloor(Sprite *pPersonnage);
     void updateMovingPlatforms();
     void updateMovingBosses();
     bool inversed = false;
@@ -86,7 +86,7 @@ private:
     Sprite* pFinishDoor = nullptr;
     Sprite* pFinishKey = nullptr;
     QList<Sprite*> m_bosses;
-    Sprite* m_pLevelNumber = nullptr;
+    QList<Sprite*> m_level_affichage;
     Sprite* m_pLevelNumberAcutal = nullptr;
     bool m_cleared = false;
     const int EPAISSEUR_MUR = 100;

@@ -43,6 +43,8 @@ set(PROJECT_SOURCES
 		statistiques.h
 		boss.cpp
 		boss.h
+		startmenu.cpp
+		startmenu.h
 )
 
 
@@ -51,6 +53,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(PathOfPain
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
+	app.rc
         gamecanvas.h
         gamecore.h
         gamescene.h

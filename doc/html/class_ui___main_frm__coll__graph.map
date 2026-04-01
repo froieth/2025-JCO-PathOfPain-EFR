@@ -1,7 +1,7 @@
 <map id="Ui_MainFrm" name="Ui_MainFrm">
-<area shape="rect" id="Node000001" title=" " alt="" coords="299,10483,405,10573"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="299,10483,405,10616"/>
 <area shape="rect" id="Node000002" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qvboxlayout.html" title=" " alt="" coords="264,7547,384,7659"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="324,7656,324,8598,327,9317,338,10061,352,10466,347,10465,332,10061,322,9317,319,8598,323,7661"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="324,7656,324,8598,328,9317,338,10061,351,10466,346,10465,332,10061,322,9317,319,8598,323,7661"/>
 <area shape="rect" id="Node000003" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qboxlayout.html" title=" " alt="" coords="220,5521,396,6423"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="313,6435,326,7547,321,7547,312,6440"/>
 <area shape="rect" id="Node000004" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qlayout.html" title=" " alt="" coords="174,3193,338,4329"/>
@@ -21,7 +21,7 @@
 <area shape="rect" id="Node000007" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qlayoutitem.html" title=" " alt="" coords="5,869,181,1323"/>
 <area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="108,1335,224,3193,219,3193,108,1341"/>
 <area shape="rect" id="Node000008" href="$class_game_view.html" title="Classe de visualisation d&#39;un espace 2D de jeu." alt="" coords="544,10085,722,10411"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="547,10336,410,10473,407,10469,542,10338"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="547,10342,419,10481,415,10477,542,10344"/>
 <area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="635,9983,636,10086,631,10085,632,9988"/>
 <area shape="rect" id="Node000010" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qabstractscrollarea.html" title=" " alt="" coords="573,6472,777,7523"/>
 <area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="663,7535,662,7683,657,7682,662,7540"/>
@@ -31,7 +31,7 @@
 <area shape="rect" id="Node000013" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtgui.tags$qpaintdevice.html" title=" " alt="" coords="777,773,969,1419"/>
 <area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="848,1431,783,2332,777,2332,848,1436"/>
 <area shape="rect" id="Node000014" title=" " alt="" coords="761,8792,796,8861"/>
-<area shape="poly" id="edge16_Node000008_Node000014" title=" " alt="" coords="783,8859,799,9032,806,9160,809,9307,808,9468,799,9636,781,9806,752,9971,741,9996,709,10071,705,10068,737,9994,747,9970,776,9805,794,9635,802,9467,804,9307,800,9160,794,9033,782,8864"/>
+<area shape="poly" id="edge16_Node000008_Node000014" title=" " alt="" coords="783,8859,799,9032,806,9160,809,9307,808,9468,799,9636,781,9806,752,9971,741,9996,710,10071,705,10068,737,9994,747,9970,776,9805,794,9635,802,9467,804,9307,800,9160,794,9033,782,8864"/>
 <area shape="rect" id="Node000015" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtcore.tags$qrectf.html" title=" " alt="" coords="861,8248,998,9405"/>
 <area shape="poly" id="edge17_Node000008_Node000015" title=" " alt="" coords="999,9146,1014,9251,1023,9362,1026,9479,1023,9598,1010,9719,987,9838,952,9953,929,10009,902,10063,870,10108,830,10147,785,10180,739,10206,737,10201,782,10175,826,10143,866,10105,898,10060,924,10007,947,9951,982,9837,1005,9718,1017,9598,1021,9479,1017,9363,1008,9252,997,9152"/>
 <area shape="poly" id="edge18_Node000008_Node000016" title=" " alt="" coords="451,4721,453,5971,453,8828,448,9152,444,9404,448,9525,461,9654,484,9800,520,9970,551,10070,546,10069,515,9971,479,9801,456,9655,443,9526,438,9404,442,9151,448,8828,448,5971,450,4727"/>
