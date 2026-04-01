@@ -1,0 +1,21 @@
+<map id="build/PathOfPain_autogen/EWIEGA46WW/moc_sprite.cpp" name="build/PathOfPain_autogen/EWIEGA46WW/moc_sprite.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="476,5,688,48"/>
+<area shape="rect" id="Node000002" href="$sprite_8h.html" title="Déclaration de la classe Sprite." alt="" coords="216,96,316,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="498,49,331,94,330,89,503,48"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="340,96,480,123"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="540,48,452,92,450,87,535,49"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="504,96,660,123"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="584,47,584,82,580,79,580,51"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="684,96,752,123"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="618,46,686,88,681,87,616,51"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="776,96,937,123"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="653,46,801,91,796,91,652,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,171,159,197"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="237,123,129,167,127,162,231,123"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="183,171,253,197"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="260,122,236,160,233,156,255,124"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="276,171,352,197"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="276,121,300,158,295,157,273,126"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="375,171,440,197"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="291,121,372,163,366,163,290,126"/>
+</map>

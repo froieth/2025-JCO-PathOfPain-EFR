@@ -2521,7 +2521,7 @@ details[open]>summary::before {
 
 
 html {
---timestamp: 'Jeudi 26 Mars 2026 14:39:55';
+--timestamp: 'Samedi 28 Mars 2026 20:47:49';
 }
 span.timestamp { content: ' '; }
 span.timestamp:before { content: var(--timestamp); }

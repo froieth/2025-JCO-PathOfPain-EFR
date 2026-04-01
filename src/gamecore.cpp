@@ -199,6 +199,8 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     // Créé la scène de base
     m_pScene = pGameCanvas->createScene(0, 0, SCENE_WIDTH, SCENE_HEIGHT);
     pGameCanvas->setCurrentScene(m_pScene);
+    QImage bgImage(GameFramework::imagesPath() + "pathOfPain/interface/background/background.png");
+    m_pScene->setBackgroundImage(bgImage.scaled(SCENE_WIDTH, SCENE_HEIGHT, Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
 
     // Créer le sprite du personnage
     Sprite *pPersonnage = new Sprite(GameFramework::imagesPath() + "pathOfPain/static/Face.png");
@@ -211,6 +213,13 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
 
     // Créer le menu
     m_pGameMenu = new GameMenu(m_pScene, getNbreLevel(), m_stats, this);
+
+    // Créer le menu de démarrage
+    m_pStartMenu = new StartMenu(m_pScene, this);
+
+    // Bloquer le jeu tant que le menu est affiché
+    m_pGameCanvas->stopTick();
+    m_pStartMenu->show();
 
     // Créer le level
     pLevel = new level();
@@ -228,13 +237,34 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     connect(m_pGameMenu, &GameMenu::restartLevel, this, &GameCore::onRestartLevel);
     connect(m_pGameMenu, &GameMenu::quitGame, this, &GameCore::onQuitGame);
     connect(m_pGameMenu, &GameMenu::changeLevel, this, &GameCore::onChangeLevel);
+    connect(m_pStartMenu, &StartMenu::startGame, this, [this]() {
+        // Créer l'animation de fade si elle n'existe pas encore
+        if (!m_pFadeAnimation) {
+            m_pFadeAnimation = new QPropertyAnimation(m_pFadeEffect, "opacity", this);
+        }
+
+        int duration = 800;
+        m_pFadeAnimation->setDuration(duration);
+        m_pFadeAnimation->setStartValue(0.0);
+        m_pFadeAnimation->setKeyValueAt(0.5, 1.0); // devient noir au milieu
+        m_pFadeAnimation->setEndValue(0.0);         // puis redevient transparent
+
+        // Au milieu du fade : cacher le menu et lancer le jeu
+        QTimer::singleShot(duration / 2, this, [this]() {
+            m_pStartMenu->hide();
+            m_pGameCanvas->startTick();
+            m_etatPersonnage = RUNNING;
+            // Lance le chronomètre pour
+            m_stats->startTimer();
+        });
+
+        m_pFadeAnimation->start();
+    });
+    connect(m_pStartMenu, &StartMenu::quitGame, this, &GameCore::onQuitGame);
 
     // Démarre le tick pour que les animations qui en dépendent fonctionnent correctement.
     m_pGameCanvas->startTick();
     resetLevel(); // Corrige le bug des trigger qui ne fonctionne pas dès qu'on lance
-
-    // Lance le chronomètre pour
-    m_stats->startTimer();
 }
 
 /**
@@ -251,6 +281,12 @@ GameCore::~GameCore() {
  */
 void GameCore::keyPressed(int key) {
     emit notifyKeyPressed(key);
+    // Gèrer le menu de démarrage
+    if (m_pStartMenu && m_pStartMenu->isVisible()) {
+        m_pStartMenu->handleKeyPress(key);
+        return;
+    }
+
     // Gérer les crédits
     if (m_etatPersonnage == END) {
         if (key == Qt::Key_Space) {
@@ -517,7 +553,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
 
         // Change l'état du personnage pour mort
-        if (deadThisTick && !cheatModEnabled) {
+        if (deadThisTick && !cheatModEnabled && m_etatPersonnage != WIN) {
             m_etatPersonnage = DEAD;
             break;
         }
@@ -607,6 +643,11 @@ void GameCore::mouseMoved(QPointF newMousePosition) {
  */
 void GameCore::mouseButtonPressed(QPointF mousePosition, Qt::MouseButtons buttons) {
     emit notifyMouseButtonPressed(mousePosition, buttons);
+    // Si le jeu est dans le menu de démarrage, gérer les clics de ce menu
+    if (m_pStartMenu && m_pStartMenu->isVisible()) {
+        m_pStartMenu->handleClick(mousePosition);
+        return;
+    }
 
     // Si en pause, gérer les clics du menu
     if (m_etatPersonnage == PAUSE) {
@@ -820,6 +861,7 @@ void GameCore::fadeToNextLevel() {
         m_stats->levelComplete(levelActuel);
         levelActuel++;
         resetLevel();
+        m_pGameMenu->hide();
     });
 
     m_pFadeAnimation->start();
@@ -868,13 +910,24 @@ void GameCore::onChangeLevel() {
  * @return le nombre de level
  */
 int GameCore::getNbreLevel() {
-    // Calcule le nombre de level
-    QDir dir("../levels");
-    if (!dir.exists()) {
-        qDebug() << "Dossier levels introuvable:" << dir.absolutePath();
+    // Cherche le dossier levels à côté du .exe en priorité
+    QStringList possiblePaths = {
+        QCoreApplication::applicationDirPath() + "/levels",
+        "../levels",
+        "levels"
+    };
+
+    QDir dir;
+    for (const QString& path : possiblePaths) {
+        dir = QDir(path);
+        if (dir.exists()) break;
     }
 
-    // Prend uniquement en compte les fichiers nommé level_XX.txt
+    if (!dir.exists()) {
+        qDebug() << "Dossier levels introuvable:" << dir.absolutePath();
+        return 0;
+    }
+
     QStringList filters;
     filters << "level_*.txt";
     QFileInfoList list = dir.entryInfoList(filters, QDir::Files);

@@ -1,9 +1,10 @@
 <map id="Ui::MainFrm" name="Ui::MainFrm">
-<area shape="rect" id="Node000001" title=" " alt="" coords="311,10623,393,10692"/>
-<area shape="rect" id="Node000002" href="$class_ui___main_frm.html" title=" " alt="" coords="299,10483,405,10573"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="354,10587,354,10624,350,10621,350,10591"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="311,10665,393,10735"/>
+<area shape="rect" id="Node000002" href="$class_ui___main_frm.html" title=" " alt="" coords="299,10483,405,10616"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="345,10629,347,10667,342,10664,341,10633"/>
+<area shape="poly" id="edge22_Node000001_Node000002" title=" " alt="" coords="363,10629,362,10667,357,10664,359,10633"/>
 <area shape="rect" id="Node000003" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qvboxlayout.html" title=" " alt="" coords="264,7547,384,7659"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="324,7656,324,8598,327,9317,338,10061,352,10466,347,10466,332,10061,322,9317,319,8598,323,7661"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="324,7656,324,8598,328,9317,338,10061,351,10466,346,10465,332,10061,322,9317,319,8598,323,7661"/>
 <area shape="rect" id="Node000004" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qboxlayout.html" title=" " alt="" coords="220,5521,396,6423"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="313,6435,326,7547,321,7547,312,6440"/>
 <area shape="rect" id="Node000005" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qlayout.html" title=" " alt="" coords="174,3193,338,4329"/>
@@ -18,15 +19,15 @@
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="582,67,572,82,561,100,549,131,543,130,557,98,567,79,584,62"/>
 <area shape="rect" id="Node000010" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qgraphicsview.html" title=" " alt="" coords="529,7683,737,9971"/>
 <area shape="poly" id="edge16_Node000010_Node000007" title=" " alt="" coords="634,43,717,55,822,76,921,106,959,124,983,145,1027,206,1059,264,1082,321,1097,375,1104,429,1106,482,1102,535,1094,588,1069,698,1042,816,1019,947,1012,1018,1009,1095,1009,6999,1007,7057,1001,7109,992,7156,979,7199,947,7276,908,7345,866,7414,823,7489,784,7577,752,7683,744,7720,738,7719,747,7682,779,7575,818,7487,861,7412,904,7343,942,7273,974,7197,987,7155,996,7108,1002,7056,1004,6999,1004,1095,1007,1018,1014,946,1036,815,1064,697,1088,587,1096,534,1100,482,1099,429,1092,376,1077,322,1054,267,1022,209,979,148,956,129,919,111,821,81,716,60,637,47"/>
-<area shape="poly" id="edge15_Node000013_Node000007" title=" " alt="" coords="633,72,647,98,652,160,656,297,663,756,671,2078,666,2077,658,756,651,298,646,160,641,99,634,77"/>
+<area shape="poly" id="edge15_Node000013_Node000007" title=" " alt="" coords="633,72,647,98,652,160,656,297,663,756,671,2078,666,2078,658,756,651,298,646,160,641,99,634,77"/>
 <area shape="poly" id="edge21_Node000017_Node000007" title=" " alt="" coords="581,47,503,60,399,81,303,111,266,129,244,148,233,181,223,249,209,467,201,761,199,1094,202,1428,211,1723,225,1942,234,2010,244,2044,255,2056,267,2063,296,2068,326,2072,340,2080,353,2093,381,2145,406,2210,426,2286,442,2372,466,2567,478,2782,473,2782,461,2568,437,2373,421,2287,401,2211,377,2147,349,2096,337,2084,324,2077,295,2073,266,2068,251,2061,239,2047,229,2011,220,1942,206,1723,197,1428,193,1094,196,761,204,466,218,249,228,180,239,145,263,124,301,106,398,76,502,55,584,43"/>
 <area shape="rect" id="Node000008" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qlayoutitem.html" title=" " alt="" coords="5,869,181,1323"/>
 <area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="108,1335,224,3193,219,3193,108,1341"/>
 <area shape="rect" id="Node000009" href="$class_game_view.html" title="Classe de visualisation d&#39;un espace 2D de jeu." alt="" coords="544,10085,722,10411"/>
-<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="547,10335,410,10473,407,10469,542,10338"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="547,10342,419,10481,415,10477,543,10345"/>
 <area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="634,9983,636,10086,631,10085,632,9988"/>
 <area shape="rect" id="Node000011" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qabstractscrollarea.html" title=" " alt="" coords="573,6472,777,7523"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="663,7535,662,7683,657,7682,662,7540"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="663,7535,662,7683,657,7683,662,7540"/>
 <area shape="rect" id="Node000012" href="C:/Users/froieth/CLionProjects/AtelierPOO/2025-JCO-PathOfPain-EFR/src/qtwidgets.tags$qframe.html" title=" " alt="" coords="606,5553,740,6391"/>
 <area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="674,6403,677,6473,671,6472,674,6408"/>
 <area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="673,5440,676,5554,670,5553,673,5446"/>

@@ -64,7 +64,6 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
 
     // Affichage du level actuel
     if (levelNum != 999) {
-        m_pLevelNumber = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Autre.png");
         m_pLevelNumberAcutal = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Actuel.png");
         // Calcule où l'affichage du level doit être affiché
         for (int i = 0; i < nbreLevel; i++) {
@@ -72,11 +71,13 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
             if (levelNum == i + 1) {
                 scene->addSpriteToScene(m_pLevelNumberAcutal);
                 m_pLevelNumberAcutal->setPos(level_number_pos);
+                m_level_affichage.append(m_pLevelNumberAcutal);
             } else {
                 Sprite *pLevelNumber = new Sprite(
                     GameFramework::imagesPath() + "pathOfPain/interface/levelNumber/Autre.png");
                 pLevelNumber->setPos(level_number_pos);
                 scene->addSpriteToScene(pLevelNumber);
+                m_level_affichage.append(pLevelNumber);
             }
         }
     }
@@ -519,6 +520,15 @@ void level::clear(GameScene *scene) {
         }
     }
     m_platforms.clear();
+
+    // Supprime les affichage du level
+    for (Sprite *affichage: m_level_affichage) {
+        if (affichage) {
+            scene->removeSpriteFromScene(affichage);
+            delete affichage;
+        }
+    }
+    m_level_affichage.clear();
 
     // Nettoyer les anciens triggers
     m_triggers.clear();

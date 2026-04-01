@@ -31,7 +31,6 @@ private:
     std::chrono::steady_clock::time_point fin;
     bool timerEnCours = false;
     int m_accumulatedSeconds = 0;
-
 };
 
 

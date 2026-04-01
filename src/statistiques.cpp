@@ -8,13 +8,26 @@
 #include <fstream>
 #include <filesystem>
 #include "statistiques.h"
+#include <QCoreApplication>
+#include <QFile>
+
+/**
+ * @brief Défini le chemin correct du fichier de la progression des levels
+ * @return le chemin du fichier progressionLevel
+ */
+static std::string getProgressionFilePath() {
+    QString path = QCoreApplication::applicationDirPath() + "/levels/progressionLevel.txt";
+    if (QFile::exists(QCoreApplication::applicationDirPath() + "/levels"))
+        return path.toStdString();
+    return "../levels/progressionLevel.txt";
+}
 
 /**
  * @brief Initialise les statistiques
  * @param nbreLVL Le nombre de level total
  */
 statistiques::statistiques(int nbreLVL) {
-    std::ifstream fileIn("../levels/progressionLevel.txt");
+    std::ifstream fileIn(getProgressionFilePath());
 
     if (!fileIn.good() || fileIn.peek() == std::ifstream::traits_type::eof()) {
         // Fichier vide ou inexistant
@@ -41,7 +54,7 @@ statistiques::statistiques(int nbreLVL) {
     fileIn.close();
 
     // Sauvegarder l'état mis à jour
-    std::ofstream fileOut("../levels/progressionLevel.txt", std::ios::trunc);
+    std::ofstream fileOut(getProgressionFilePath(), std::ios::trunc);
     for (bool lvl : LVLatteint) {
         fileOut << (lvl ? 1 : 0) << "\n";
     }
@@ -117,7 +130,7 @@ void statistiques::levelComplete(int levelAtteint) {
     LVLatteint[levelAtteint] = true;
 
     // Réécriture complète du fichier de progression
-    std::ofstream fileOut("../levels/progressionLevel.txt", std::ios::trunc);
+    std::ofstream fileOut(getProgressionFilePath(), std::ios::trunc);
 
     for (bool lvl : LVLatteint) {
     fileOut << (lvl ? 1 : 0) << "\n";

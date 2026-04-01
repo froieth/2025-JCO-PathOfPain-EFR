@@ -1,0 +1,47 @@
+# Level 3 Configuration
+PLAYER_START_X=1100
+PLAYER_START_Y=455
+
+# Porte de fin
+FINISH_DOOR=230,445
+
+# Clé de fin
+KEY=290, 420
+
+# Flamme (type, x, y)
+FIRE=400,294
+FIRE=496,294
+FIRE=592,294
+FIRE=688,294
+
+# Plateforme (type, x, y)
+PLATFORM=344,410
+PLATFORM=392,410
+PLATFORM=440,410
+PLATFORM=488,410
+PLATFORM=536,410
+PLATFORM=584,410
+PLATFORM=632,410
+PLATFORM=680,410
+PLATFORM=728,410
+
+# Laser (type, x, y)
+# LASER=400,400
+# LASER_NON_STOP=400, 435
+
+# Triggers (type, x, y, width, height, action, params)
+TRIGGER=SPAWN_SPIKE,1140,450,50,50,1150,461
+TRIGGER=SPAWN_SPIKE,200,430,80,50,230,461
+TRIGGER=MOVE_DOOR,200,430,80,50,1100,446
+
+# Triggers laser (type, x, y, width, height, action, params, nonStop)
+# nonStop = 0 pour laser normal, 1 pour laser non-stop
+TRIGGER=SPAWN_LASER,398,435,5,50,352, 435,1
+
+# Triggers spawn (type, x1, y1, width1, height1, x2, y2, width2, height2, laserX, laserY, nonStop)
+# x1,y1,width1,height1 = zone du premier trigger
+# x2,y2,width2,height2 = zone du deuxième trigger
+# laserX,laserY = position du laser qui sera spawné par le deuxième trigger
+# nonStop = 0 pour laser normal, 1 pour laser non-stop
+TRIGGER = SPAWN_TRIGGER_LASER, 200,440,64,50,       700,294,10,100,      760,294,1
+TRIGGER = SPAWN_TRIGGER_LASER, 200,440,64,50,       700,294,10,100,      760,352,1
