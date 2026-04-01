@@ -12,6 +12,8 @@
 - [Raccourcis clavier](#-raccourcis-clavier)
 - [Fonctionnalités](#-fonctionnalités)
 - [Auteur](#-auteur)
+- [Licence](#-licence)
+- [IA](#-utilisation)
 
 ---
 
@@ -64,6 +66,7 @@ Le but est de traverser chaque niveau est de récupérer une clé tout en évita
 |--------|--------|
 | `Échap` | Ouvrir / fermer le menu pause |
 | `→` / `←` / `↑` / `↓` / `D` / `A` / `W` / `S` | Parcourir le menu pause |
+| `Espace` (menu pause) | Confirmer la séléction |
 | `Espace` | Recommencer après une mort |
 | `Espace` (depuis les crédits) | Recommencer depuis le début |
 
@@ -105,10 +108,16 @@ Ce projet s’appuie sur le framework développé par *Conus Jérôme*, dont le 
 Merci aux bêta-testeurs : *Bélet Aedan*, *Fahrni Yoan*, *Sprunger Chris*.
 
 
-
 ---
 
 ## Licence
 
 Ce projet utilise des ressources (images, sons, polices) libres de droits.  
 Le code source est la propriété de l'auteur.
+
+---
+
+## Utilisation de l'intéligence artificielle
+
+Ce projet a été réalisé avec l’aide d’outils d’intelligence artificielle.  
+Certains fichiers ont été complètement générer par une intelligence artificielle comme le fichier **`generate_installer.bat`**.
