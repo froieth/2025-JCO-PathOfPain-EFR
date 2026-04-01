@@ -608,7 +608,7 @@ QList<Sprite*> level::getBosses() {
  * @brief Met à jour le sol en mouvement
  * @return vrai si l'écran doit faire l'animation de tremblement, sinon false
  */
-bool level::updateMovingFloor() {
+bool level::updateMovingFloor(Sprite *pPersonnage) {
     bool mustShake = false;
     for (int i = 0; i < m_movingFloors.size(); i++) {
         MovingFloor &mf = m_movingFloors[i];
@@ -617,7 +617,7 @@ bool level::updateMovingFloor() {
             mustShake = true;
         }
 
-        // Active le son de la brique
+        // Joue le son de la brique
         if (!mf.soundPlayed) {
             m_soundBrick->play();
             mf.soundPlayed = true;
@@ -627,24 +627,47 @@ bool level::updateMovingFloor() {
             continue;
         }
 
-        // Met à jour la position actuel
         QPointF currentPos = mf.floor->pos();
         QPointF direction = mf.targetPos - currentPos;
         double distance = qSqrt(direction.x() * direction.x() + direction.y() * direction.y());
+        QPointF delta(0, 0);
 
-        // Vérifie si les sol ont terminer de bouger
         if (distance < mf.speed) {
+            delta = mf.targetPos - currentPos;
             mf.floor->setPos(mf.targetPos);
             mf.isMoving = false;
-            qDebug() << "Sol/Plafond arrivé à destination:" << mf.targetPos;
         } else {
             direction.setX(direction.x() / distance * mf.speed);
             direction.setY(direction.y() / distance * mf.speed);
+            delta = direction;
             mf.floor->setPos(currentPos + direction);
+        }
+
+        // Vérifie si le mur touche le joueur et le pousse (uniquement pour les murs 30 et 31)
+        bool isWall30or31 = (m_murs.size() > 31 &&
+                            (mf.floor == m_murs[30] || mf.floor == m_murs[31]));
+
+        if (isWall30or31 && pPersonnage && mf.floor->collidesWithItem(pPersonnage)) {
+            QRectF perso = pPersonnage->sceneBoundingRect();
+            QRectF mur   = mf.floor->sceneBoundingRect();
+
+            // Pousse horizontalement
+            if (delta.x() > 0 && perso.left() < mur.right()) {
+                pPersonnage->setX(mur.right());
+            } else if (delta.x() < 0 && perso.right() > mur.left()) {
+                pPersonnage->setX(mur.left() - perso.width());
+            }
+
+            // Pousse verticalement
+            if (delta.y() > 0 && perso.top() < mur.bottom()) {
+                pPersonnage->setY(mur.bottom());
+            } else if (delta.y() < 0 && perso.bottom() > mur.top()) {
+                pPersonnage->setY(mur.top() - perso.height());
+            }
         }
     }
 
-    // Supprime les sols qui ont fini de bouger
+    // Supprime les sols ayant fini de bouger
     for (int i = m_movingFloors.size() - 1; i >= 0; i--) {
         if (!m_movingFloors[i].isMoving) {
             m_movingFloors.removeAt(i);

@@ -67,10 +67,10 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
         // Active ou désactive le cheat mod
         cheatModEnabled = !cheatModEnabled;
         if (cheatModEnabled) {
-            displayInformation("Cheat mode active");
+            displayInformationAnimation("Cheat mode active");
         } else {
             resetLevel();
-            displayInformation("Cheat mode desactive");
+            displayInformationAnimation("Cheat mode desactive");
         }
     });
 
@@ -460,6 +460,13 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
     m_velocityY += GRAVITY * dt;
     m_pPersonnage->setY(m_pPersonnage->y() + m_velocityY * dt);
 
+    // Empêche le personnage de tomber quand le cheat mode est activé
+    int minimum_height = m_pScene->height() - 400;
+    if (cheatModEnabled && m_pPersonnage->y() > minimum_height) {
+        m_pPersonnage->setY(minimum_height);
+        m_velocityY = 0;
+        m_isJumping = false;
+    }
 
     // Changement d'animation du personnage
     if (m_personnageDirection == 1 && m_lastDirection != 1) {
@@ -481,7 +488,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
     }
 
     // Mouvement des sols qui bougent
-    if (pLevel->updateMovingFloor() && !m_screenShakeFloor) {
+    if (pLevel->updateMovingFloor(m_pPersonnage) && !m_screenShakeFloor) {
         m_screenShakeFloor = true;
         startScreenShake(800);
     }
@@ -751,28 +758,6 @@ void GameCore::createExplosion(QPointF pos) {
     // Démarre l'animation
     m_pScene->addSpriteToScene(pExplosion);
     pExplosion->startAnimation();
-}
-
-/**
- * @brief Affiche le message d'information donné au centre de l'espace de jeu.
- * @param rMessage Message à afficher.
- */
-void GameCore::displayInformation(const QString &rMessage) {
-    // Si un message est déjà affiché, il est remplacé par ce nouveau message.
-    clearInformation();
-
-    // Affichage du message en gras
-    QGraphicsSimpleTextItem *pText = m_pScene->createText(QPointF(0, 0),
-                                                          rMessage,
-                                                          0,
-                                                          Qt::black);
-    // Applique la police personnalisé
-    QFont font(PixelArmy, 40);
-    pText->setFont(font);
-
-    // Centre le texte
-    pText->setPos((m_pScene->width() - pText->boundingRect().width()) / 2, 75);
-    m_pDisplayedInformation = pText;
 }
 
 /**

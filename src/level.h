@@ -63,7 +63,7 @@ public:
     QList<MovingBoss> m_movingBosses;
     QList<MovingFloor> m_movingFloors;
     QList<MovingPlatform> m_movingPlatforms;
-    bool updateMovingFloor();
+    bool updateMovingFloor(Sprite *pPersonnage);
     void updateMovingPlatforms();
     void updateMovingBosses();
     bool inversed = false;
