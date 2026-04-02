@@ -66,7 +66,7 @@ public:
 
 private:
     QString game_version = "1.0";
-    QDate date_modif = QDate(2026, 03, 26);
+    QDate date_modif = QDate(2026, 04, 23);
     QString m_currentAnimatedText;
     QString m_fullAnimatedText;
 

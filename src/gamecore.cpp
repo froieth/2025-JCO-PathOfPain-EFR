@@ -225,7 +225,7 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     pLevel = new level();
 
     // Rectangle de fade pour l'animation entre les niveaux
-    m_pFadeRect = m_pScene->addRect(0, 0, SCENE_WIDTH + 100, SCENE_HEIGHT + 100, QPen(Qt::NoPen), QBrush(Qt::black));
+    m_pFadeRect = m_pScene->addRect(0, 0, SCENE_WIDTH + 150, SCENE_HEIGHT + 150, QPen(Qt::NoPen), QBrush(Qt::black));
     m_pFadeEffect = new QGraphicsOpacityEffect(this);
     m_pFadeRect->setGraphicsEffect(m_pFadeEffect);
     m_pFadeEffect->setOpacity(0);

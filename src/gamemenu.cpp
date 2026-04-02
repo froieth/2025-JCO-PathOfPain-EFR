@@ -41,7 +41,7 @@ GameMenu::~GameMenu() {
  */
 void GameMenu::createMenuElements() {
     // Fond semi-transparent
-    m_pBackground = new QGraphicsRectItem(0, 0, m_pScene->width() + 10, m_pScene->height() + 10);
+    m_pBackground = new QGraphicsRectItem(0, 0, m_pScene->width() + 150, m_pScene->height() + 150);
     m_pBackground->setBrush(QBrush(QColor(0, 0, 0, 180)));
     m_pBackground->setPen(Qt::NoPen);
     m_pBackground->setZValue(1000);
