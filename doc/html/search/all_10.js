@@ -314,7 +314,7 @@ var searchData=
   ['pitcairn_311',['Pitcairn',['https://doc.qt.io/qt-6/qlocale.html#Country-enum',1,'QLocale']]],
   ['pixel_312',['pixel',['https://doc.qt.io/qt-6/qimage.html#pixel',1,'QImage::pixel(const QPoint &amp;position) const const'],['https://doc.qt.io/qt-6/qimage.html#pixel-1',1,'QImage::pixel(int x, int y) const const'],['https://doc.qt.io/qt-6/qcolormap.html#pixel',1,'QColormap::pixel()']]],
   ['pixelantialiasing_313',['PixelAntialiasing',['https://doc.qt.io/qt-6/qrawfont.html#AntialiasingType-enum',1,'QRawFont']]],
-  ['pixelarmy_314',['PixelArmy',['../class_game_core.html#a816b078f7fdc5c3df2d300df97d97f2f',1,'GameCore::PixelArmy'],['../class_game_menu.html#ad7d13ca063fcf38253810552711d73ad',1,'GameMenu::PixelArmy']]],
+  ['pixelarmy_314',['PixelArmy',['../class_game_core.html#a816b078f7fdc5c3df2d300df97d97f2f',1,'GameCore::PixelArmy'],['../class_game_menu.html#ad7d13ca063fcf38253810552711d73ad',1,'GameMenu::PixelArmy'],['../class_start_menu.html#ad6a19c9fd5c5014770964639484c5ecd',1,'StartMenu::PixelArmy']]],
   ['pixelcolor_315',['pixelColor',['https://doc.qt.io/qt-6/qimage.html#pixelColor',1,'QImage::pixelColor(const QPoint &amp;position) const const'],['https://doc.qt.io/qt-6/qimage.html#pixelColor-1',1,'QImage::pixelColor(int x, int y) const const']]],
   ['pixeldelta_316',['pixelDelta',['https://doc.qt.io/qt-6/qwheelevent.html#pixelDelta',1,'QWheelEvent::pixelDelta()'],['https://doc.qt.io/qt-6/qgraphicsscenewheelevent.html#pixelDelta',1,'QGraphicsSceneWheelEvent::pixelDelta()']]],
   ['pixelformat_317',['PixelFormat',['https://doc.qt.io/qt-6/qopengltexture.html#PixelFormat-enum',1,'QOpenGLTexture']]],

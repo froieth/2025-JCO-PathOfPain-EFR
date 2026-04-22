@@ -47,7 +47,7 @@ public:
     void playAnimation(Sprite* s, const QStringList& frames, int frameDuration);
     void resetLevel();
     void createExplosion(QPointF pos);
-    void displayInformationAnimation(const QString &fullText);
+    void displayInformation(const QString &fullText);
     void clearInformation();
     void startScreenShake(int durationMs);
     void fadeToNextLevel();

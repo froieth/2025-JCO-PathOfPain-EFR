@@ -1,44 +1,55 @@
 <map id="resources.h" name="resources.h">
-<area shape="rect" id="Node000001" title="Méthodes utilitaires permettant d&#39;accéder aux ressources." alt="" coords="591,5,680,32"/>
-<area shape="rect" id="Node000002" href="$_finish_point_8cpp.html" title="Définition de la classe finishpoint." alt="" coords="223,80,334,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="573,34,335,83,333,78,577,30"/>
-<area shape="rect" id="Node000003" href="$boss_8cpp.html" title="Définition de la classe boss." alt="" coords="358,80,433,107"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="577,38,434,83,432,78,582,36"/>
-<area shape="rect" id="Node000004" href="$gamecore_8cpp.html" title="Fichier qui contient toute la logique du jeu." alt="" coords="5,277,109,304"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="596,42,85,279,83,274,594,37"/>
-<area shape="rect" id="Node000005" href="$gamecore_8h.html" title="Déclaration de la classe gamecore." alt="" coords="508,171,598,197"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="625,44,561,172,557,169,621,47"/>
-<area shape="rect" id="Node000012" href="$level_8cpp.html" title="Définition de la classe level." alt="" coords="899,277,972,304"/>
-<area shape="poly" id="edge20_Node000001_Node000012" title=" " alt="" coords="632,45,629,84,630,128,640,173,650,193,663,212,688,233,713,245,738,249,764,249,821,246,852,249,887,259,919,277,914,276,885,264,852,255,820,252,764,255,737,255,711,250,685,238,659,215,645,196,635,175,625,129,624,84,629,49"/>
-<area shape="rect" id="Node000013" href="$gamemenu_8h.html" title="Déclaration de la class gamemenu." alt="" coords="673,80,769,107"/>
-<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="662,39,709,80,704,79,661,45"/>
-<area shape="rect" id="Node000017" href="$main_8cpp.html" title=" " alt="" coords="793,80,868,107"/>
-<area shape="poly" id="edge21_Node000001_Node000017" title=" " alt="" coords="684,35,799,79,794,80,684,40"/>
-<area shape="rect" id="Node000018" href="$obstacle_8cpp.html" title="Dénfinition de la classe obstacle." alt="" coords="892,80,987,107"/>
-<area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="695,31,894,80,889,81,695,37"/>
-<area shape="rect" id="Node000019" href="$resources_8cpp.html" title="Méthodes utilitaires permettant d&#39;accéder aux ressources." alt="" coords="1012,80,1115,107"/>
-<area shape="poly" id="edge23_Node000001_Node000019" title=" " alt="" coords="695,27,1000,77,1014,82,1009,82,999,83,696,32"/>
-<area shape="poly" id="edge10_Node000005_Node000004" title=" " alt="" coords="513,205,490,216,434,229,387,236,304,240,222,244,175,251,120,264,82,279,79,275,119,259,174,246,222,238,304,234,386,231,433,224,488,211,518,203"/>
-<area shape="rect" id="Node000006" href="$build_2_path_of_pain__autogen_2_e_w_i_e_g_a46_w_w_2moc__gamecore_8cpp.html" title=" " alt="" coords="270,269,508,312"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="523,205,423,271,420,266,518,207"/>
-<area shape="rect" id="Node000008" href="$cmake-build-debug_2_path_of_pain__autogen_2_e_w_i_e_g_a46_w_w_2moc__gamecore_8cpp.html" title=" " alt="" coords="676,261,875,320"/>
-<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="594,202,717,261,712,261,593,207"/>
-<area shape="rect" id="Node000010" href="$gamecanvas_8cpp.html" title="Déclaration de la classe GameCanvas." alt="" coords="532,277,652,304"/>
-<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="564,210,590,278,585,276,561,214"/>
-<area shape="rect" id="Node000011" href="$gamescene_8cpp.html" title="Définition de la classe GameScene." alt="" coords="132,277,246,304"/>
-<area shape="poly" id="edge11_Node000005_Node000011" title=" " alt="" coords="511,205,490,216,426,233,374,241,323,248,259,264,218,279,216,274,258,259,322,243,373,235,424,227,488,211,516,203"/>
-<area shape="poly" id="edge12_Node000005_Node000012" title=" " alt="" coords="592,201,618,211,692,227,753,232,813,239,887,259,920,277,915,276,885,264,812,244,752,238,692,233,616,216,592,207"/>
-<area shape="rect" id="Node000007" href="$build_2_path_of_pain__autogen_2mocs__compilation_8cpp.html" title=" " alt="" coords="563,368,735,411"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="459,315,596,367,591,368,458,320"/>
-<area shape="rect" id="Node000009" href="$cmake-build-debug_2_path_of_pain__autogen_2mocs__compilation_8cpp.html" title=" " alt="" coords="838,368,1073,411"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="843,325,920,368,914,367,842,330"/>
-<area shape="poly" id="edge18_Node000013_Node000005" title=" " alt="" coords="686,113,578,172,576,168,681,115"/>
-<area shape="rect" id="Node000014" href="$build_2_path_of_pain__autogen_2_e_w_i_e_g_a46_w_w_2moc__gamemenu_8cpp.html" title=" " alt="" coords="674,163,918,205"/>
-<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="742,116,781,163,776,162,741,121"/>
-<area shape="rect" id="Node000015" href="$cmake-build-debug_2_path_of_pain__autogen_2_e_w_i_e_g_a46_w_w_2moc__gamemenu_8cpp.html" title=" " alt="" coords="1076,155,1275,213"/>
-<area shape="poly" id="edge16_Node000013_Node000015" title=" " alt="" coords="784,105,926,127,1064,152,1079,157,1074,157,1063,157,925,133,784,110"/>
-<area shape="rect" id="Node000016" href="$gamemenu_8cpp.html" title="Définition de la classe gamemenu." alt="" coords="942,171,1052,197"/>
-<area shape="poly" id="edge19_Node000013_Node000016" title=" " alt="" coords="785,108,931,152,972,170,967,170,929,157,784,113"/>
-<area shape="poly" id="edge15_Node000014_Node000007" title=" " alt="" coords="922,209,958,230,987,260,996,276,999,291,997,306,987,322,975,330,953,338,890,353,736,379,735,374,889,348,952,332,972,325,983,318,992,304,994,291,991,278,983,263,955,234,921,214"/>
-<area shape="poly" id="edge17_Node000015_Node000009" title=" " alt="" coords="1136,223,979,370,977,365,1131,225"/>
+<area shape="rect" id="Node000001" title="Méthodes utilitaires permettant d&#39;accéder aux ressources." alt="" coords="895,5,984,32"/>
+<area shape="rect" id="Node000002" href="$_finish_point_8cpp.html" title="Définition de la classe finishpoint." alt="" coords="146,80,258,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="877,25,615,46,443,62,271,83,259,84,257,79,270,77,443,57,614,41,881,23"/>
+<area shape="rect" id="Node000003" href="$boss_8cpp.html" title="Définition de la classe boss." alt="" coords="282,80,357,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="877,25,657,47,517,63,376,83,358,86,356,81,375,77,516,57,657,42,882,23"/>
+<area shape="rect" id="Node000004" href="$gamecore_8cpp.html" title="Fichier qui contient toute la logique du jeu." alt="" coords="325,277,428,304"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="877,29,765,48,628,76,562,93,502,112,454,134,421,157,401,186,389,220,379,278,375,276,383,218,396,183,418,153,452,129,501,107,560,88,627,71,765,43,882,27"/>
+<area shape="rect" id="Node000005" href="$gamecore_8h.html" title="Déclaration de la classe gamecore." alt="" coords="838,171,927,197"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="932,45,889,172,885,169,928,48"/>
+<area shape="rect" id="Node000012" href="$level_8cpp.html" title="Définition de la classe level." alt="" coords="1219,277,1292,304"/>
+<area shape="poly" id="edge20_Node000001_Node000012" title=" " alt="" coords="940,45,943,85,950,129,965,174,977,194,992,211,1018,231,1042,242,1066,247,1091,247,1145,246,1175,249,1208,259,1240,277,1234,276,1207,264,1174,254,1145,251,1091,252,1066,252,1040,247,1015,236,988,215,973,197,960,176,944,130,937,85,937,50"/>
+<area shape="rect" id="Node000013" href="$gamemenu_8h.html" title="Déclaration de la class gamemenu." alt="" coords="666,80,762,107"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="884,38,755,82,753,77,888,36"/>
+<area shape="rect" id="Node000017" href="$main_8cpp.html" title=" " alt="" coords="1117,80,1191,107"/>
+<area shape="poly" id="edge21_Node000001_Node000017" title=" " alt="" coords="991,35,1119,79,1114,80,991,40"/>
+<area shape="rect" id="Node000018" href="$obstacle_8cpp.html" title="Dénfinition de la classe obstacle." alt="" coords="1216,80,1311,107"/>
+<area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="999,31,1218,81,1213,82,999,36"/>
+<area shape="rect" id="Node000019" href="$resources_8cpp.html" title="Méthodes utilitaires permettant d&#39;accéder aux ressources." alt="" coords="1336,80,1439,107"/>
+<area shape="poly" id="edge23_Node000001_Node000019" title=" " alt="" coords="999,26,1324,77,1338,82,1333,82,1323,83,999,31"/>
+<area shape="rect" id="Node000020" href="$startmenu_8h.html" title="Définition de la classe StartMenu." alt="" coords="1002,80,1093,107"/>
+<area shape="poly" id="edge24_Node000001_Node000020" title=" " alt="" coords="971,38,1031,80,1026,79,971,44"/>
+<area shape="poly" id="edge10_Node000005_Node000004" title=" " alt="" coords="850,204,826,216,768,230,719,238,633,241,548,244,499,251,442,264,402,279,400,274,440,259,498,246,547,239,633,236,718,232,767,225,824,211,845,205"/>
+<area shape="rect" id="Node000006" href="$build_2_path_of_pain__autogen_2_e_w_i_e_g_a46_w_w_2moc__gamecore_8cpp.html" title=" " alt="" coords="453,269,690,312"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="847,204,826,216,737,247,653,271,651,266,735,242,824,211,842,205"/>
+<area shape="rect" id="Node000008" href="$cmake-build-debug_2_path_of_pain__autogen_2_e_w_i_e_g_a46_w_w_2moc__gamecore_8cpp.html" title=" " alt="" coords="714,261,912,320"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="868,209,833,263,830,259,863,212"/>
+<area shape="rect" id="Node000010" href="$gamecanvas_8cpp.html" title="Déclaration de la classe GameCanvas." alt="" coords="937,277,1057,304"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="908,205,985,277,980,276,906,210"/>
+<area shape="rect" id="Node000011" href="$gamescene_8cpp.html" title="Définition de la classe GameScene." alt="" coords="1082,277,1195,304"/>
+<area shape="poly" id="edge11_Node000005_Node000011" title=" " alt="" coords="924,201,947,211,1070,259,1110,277,1104,276,1068,264,945,216,924,207"/>
+<area shape="poly" id="edge12_Node000005_Node000012" title=" " alt="" coords="921,201,947,211,1019,227,1078,232,1136,239,1208,259,1240,277,1235,276,1207,264,1135,244,1077,238,1019,232,945,216,921,207"/>
+<area shape="rect" id="Node000007" href="$build_2_path_of_pain__autogen_2mocs__compilation_8cpp.html" title=" " alt="" coords="485,368,658,411"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="573,325,574,369,569,366,570,329"/>
+<area shape="rect" id="Node000009" href="$cmake-build-debug_2_path_of_pain__autogen_2mocs__compilation_8cpp.html" title=" " alt="" coords="696,368,930,411"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="815,333,815,370,811,366,811,337"/>
+<area shape="poly" id="edge18_Node000013_Node000005" title=" " alt="" coords="752,112,861,170,855,170,751,117"/>
+<area shape="rect" id="Node000014" href="$build_2_path_of_pain__autogen_2_e_w_i_e_g_a46_w_w_2moc__gamemenu_8cpp.html" title=" " alt="" coords="5,269,250,312"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="673,112,638,134,605,157,591,172,582,187,572,202,554,216,246,271,245,266,552,211,568,198,577,184,586,169,602,153,635,130,668,115"/>
+<area shape="rect" id="Node000015" href="$cmake-build-debug_2_path_of_pain__autogen_2_e_w_i_e_g_a46_w_w_2moc__gamemenu_8cpp.html" title=" " alt="" coords="615,155,813,213"/>
+<area shape="poly" id="edge16_Node000013_Node000015" title=" " alt="" coords="716,120,716,156,712,153,713,125"/>
+<area shape="rect" id="Node000016" href="$gamemenu_8cpp.html" title="Définition de la classe gamemenu." alt="" coords="431,171,541,197"/>
+<area shape="poly" id="edge19_Node000013_Node000016" title=" " alt="" coords="665,114,520,173,518,168,670,112"/>
+<area shape="poly" id="edge15_Node000014_Node000007" title=" " alt="" coords="238,313,487,367,483,371,237,318"/>
+<area shape="poly" id="edge17_Node000015_Node000009" title=" " alt="" coords="597,213,597,216,543,224,485,230,372,241,330,251,303,266,297,276,297,287,302,301,315,318,341,337,380,349,428,356,482,360,588,362,670,365,698,372,693,371,670,371,588,367,481,365,428,361,379,354,339,341,311,322,298,304,291,288,292,274,299,262,328,246,372,236,484,224,543,219,596,211,602,212"/>
+<area shape="poly" id="edge29_Node000020_Node000005" title=" " alt="" coords="1013,113,907,173,905,168,1008,115"/>
+<area shape="rect" id="Node000021" href="$build_2_path_of_pain__autogen_2_e_w_i_e_g_a46_w_w_2moc__startmenu_8cpp.html" title=" " alt="" coords="1002,163,1240,205"/>
+<area shape="poly" id="edge25_Node000020_Node000021" title=" " alt="" coords="1068,116,1106,163,1101,162,1067,121"/>
+<area shape="rect" id="Node000022" href="$cmake-build-debug_2_path_of_pain__autogen_2_e_w_i_e_g_a46_w_w_2moc__startmenu_8cpp.html" title=" " alt="" coords="1264,155,1463,213"/>
+<area shape="poly" id="edge27_Node000020_Node000022" title=" " alt="" coords="1107,109,1267,155,1262,155,1107,114"/>
+<area shape="rect" id="Node000023" href="$startmenu_8cpp.html" title="Menu de démarrage du jeu." alt="" coords="1487,171,1592,197"/>
+<area shape="poly" id="edge30_Node000020_Node000023" title=" " alt="" coords="1108,104,1212,117,1294,122,1375,130,1475,152,1517,170,1512,170,1473,157,1374,136,1294,127,1212,122,1108,110"/>
+<area shape="poly" id="edge26_Node000021_Node000007" title=" " alt="" coords="1242,209,1278,230,1307,260,1316,276,1320,292,1317,307,1307,322,1292,331,1268,339,1198,350,1106,358,1002,362,803,367,684,371,658,374,658,369,683,365,803,361,1002,357,1106,353,1197,345,1267,334,1290,326,1303,318,1312,305,1314,292,1311,278,1303,263,1275,234,1241,214"/>
+<area shape="poly" id="edge28_Node000022_Node000009" title=" " alt="" coords="1367,227,1359,278,1348,302,1332,322,1303,340,1263,354,1160,374,1042,385,931,390,930,385,1041,380,1159,369,1262,349,1301,335,1328,318,1344,299,1354,276,1363,231"/>
 </map>

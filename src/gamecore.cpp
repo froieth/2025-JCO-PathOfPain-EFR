@@ -67,10 +67,10 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
         // Active ou désactive le cheat mod
         cheatModEnabled = !cheatModEnabled;
         if (cheatModEnabled) {
-            displayInformationAnimation("Cheat mode active");
+            displayInformation("Cheat mode active");
         } else {
             resetLevel();
-            displayInformationAnimation("Cheat mode desactive");
+            displayInformation("Cheat mode desactive");
         }
     });
 
@@ -624,7 +624,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
 
         // Affiche les informations nécessaire pour réinitialiser le niveau
-        displayInformationAnimation("Appuyez sur \"espace\" pour recommencer");
+        displayInformation("Appuyez sur \"espace\" pour recommencer");
 
         // Cache le personnage et lance l'animation de mort
         m_pPersonnage->hide();
@@ -764,7 +764,7 @@ void GameCore::createExplosion(QPointF pos) {
  * @brief Affiche le message d'information donné au centre de l'espace de jeu avec une animation.
  * @param fullText Texte à afficher.
  */
-void GameCore::displayInformationAnimation(const QString &fullText) {
+void GameCore::displayInformation(const QString &fullText) {
     // Si un message est déjà affiché, il est remplacé par ce nouveau message.
     clearInformation();
 

@@ -112,7 +112,7 @@ var searchData=
   ['tessellationevaluation_109',['TessellationEvaluation',['https://doc.qt.io/qt-6/qopenglshader.html#ShaderTypeBit-enum',1,'QOpenGLShader']]],
   ['testspath_110',['TestsPath',['https://doc.qt.io/qt-6/qlibraryinfo.html#LibraryPath-enum',1,'QLibraryInfo']]],
   ['text_111',['Text',['https://doc.qt.io/qt-6/qiodevicebase.html#OpenModeFlag-enum',1,'QIODeviceBase::Text'],['https://doc.qt.io/qt-6/qpalette.html#ColorRole-enum',1,'QPalette::Text']]],
-  ['text_112',['text',['../struct_game_menu_1_1_menu_button.html#a4ee380a382dd3530f8502530537ea0cb',1,'GameMenu::MenuButton']]],
+  ['text_112',['text',['../struct_game_menu_1_1_menu_button.html#a4ee380a382dd3530f8502530537ea0cb',1,'GameMenu::MenuButton::text'],['../struct_start_menu_1_1_menu_button.html#a3adb2f1c81630e46c890ab574834f2aa',1,'StartMenu::MenuButton::text']]],
   ['textalignmentrole_113',['TextAlignmentRole',['https://doc.qt.io/qt-6/qt.html#ItemDataRole-enum',1,'Qt']]],
   ['textantialiasing_114',['TextAntialiasing',['https://doc.qt.io/qt-6/qpainter.html#RenderHint-enum',1,'QPainter']]],
   ['textattributechanged_115',['TextAttributeChanged',['https://doc.qt.io/qt-6/qaccessible.html#Event-enum',1,'QAccessible']]],

@@ -14,3 +14,5 @@ cd ..\src
 
 :: Rétablissement du dossier d'origine
 cd %OLDDIR%
+
+pause
