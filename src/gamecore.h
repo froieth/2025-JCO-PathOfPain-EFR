@@ -66,7 +66,7 @@ public:
 
 private:
     QString game_version = "1.0";
-    QDate date_modif = QDate(2026, 04, 23);
+    QDate date_modif = QDate(2026, 04, 30);
     QString m_currentAnimatedText;
     QString m_fullAnimatedText;
 
@@ -85,6 +85,7 @@ private:
         DEAD,
         WIN,
         END,
+        RELOAD,
         PAUSE
     };
 

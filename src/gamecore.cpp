@@ -292,11 +292,13 @@ void GameCore::keyPressed(int key) {
         if (key == Qt::Key_Space) {
             // Recommence le jeu au niveau 1
             m_stats->reset();
-            levelActuel = 0;
-            fadeToNextLevel();
-            m_musicBackground->play();
+            levelActuel = 1;
+            // Arrête la musique des crédits
             m_musicBackgroundCredits->stop();
-            m_stats->startTimer();
+            m_musicBackground->play();
+
+            m_etatPersonnage = RELOAD;
+            fadeToNextLevel();
             return;
         }
 
@@ -843,10 +845,17 @@ void GameCore::fadeToNextLevel() {
 
     // Changer de niveau au milieu du fade
     QTimer::singleShot(duration/2, this, [this]() {
-        m_stats->levelComplete(levelActuel);
-        levelActuel++;
-        resetLevel();
-        m_pGameMenu->hide();
+        if (m_etatPersonnage != RELOAD) {
+            m_stats->levelComplete(levelActuel);
+            levelActuel++;
+            resetLevel();
+            m_pGameMenu->hide();
+        } else {
+            resetLevel();
+            m_pGameCanvas->stopTick();
+            m_etatPersonnage = PAUSE;
+            m_pStartMenu->show();
+        }
     });
 
     m_pFadeAnimation->start();
