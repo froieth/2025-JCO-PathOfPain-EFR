@@ -10,7 +10,8 @@
 #include <QPen>
 #include <QFont>
 #include <QGraphicsColorizeEffect>
-
+#include <QSoundEffect>
+#include <QMediaPlayer>
 #include "statistiques.h"
 
 /**
@@ -31,6 +32,12 @@ GameMenu::GameMenu(GameScene *scene, int nbreLevel, statistiques* m_stats, QObje
       , m_pTitle(nullptr) {
     createMenuElements();
     hide();
+
+    m_musicAlert = new QSoundEffect(this);
+    m_musicAlert->setSource(QUrl::fromLocalFile(
+        GameFramework::soundsPath() + "pathOfPain/nuclear-bomb-warning.wav"
+    ));
+    m_musicAlert->setVolume(0.2f);
 }
 
 GameMenu::~GameMenu() {
@@ -46,6 +53,16 @@ void GameMenu::createMenuElements() {
     m_pBackground->setPen(Qt::NoPen);
     m_pBackground->setZValue(1000);
     m_pScene->addItem(m_pBackground);
+
+    // Image de fond du menu
+    m_pMenuImage = new QGraphicsPixmapItem();
+    QPixmap menuPixmap(GameFramework::imagesPath() + "pathOfPain/menu/Face-normale.png");
+    m_pMenuImage->setPixmap(menuPixmap.scaled(400, 400, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    m_pMenuImage->setZValue(1001); // Entre le fond noir (1000) et les boutons (1003)
+    qreal imageX = (m_pScene->width() - m_pMenuImage->boundingRect().width()) / 2;
+    qreal imageY = (m_pScene->height() - m_pMenuImage->boundingRect().height()) / 2;
+    m_pMenuImage->setPos(imageX, imageY - 70);
+    m_pScene->addItem(m_pMenuImage);
 
     // Titre du menu
     m_pTitle = new QGraphicsSimpleTextItem("PAUSE");
@@ -198,6 +215,7 @@ void GameMenu::show() {
 
     if (m_pBackground) m_pBackground->show();
     if (m_pTitle) m_pTitle->show();
+    m_pMenuImage->show();
 
     // Vérifie si des niveaux ont été completés
     for (int i = 0; i < m_stats->LVLatteint.size(); i++) {
@@ -243,11 +261,16 @@ void GameMenu::hide() {
     // Cache les éléments du menu un par un
     if (m_pBackground) m_pBackground->hide();
     if (m_pTitle) m_pTitle->hide();
+    if (m_pMenuImage) m_pMenuImage->hide();
     if (m_buttons[m_selectedButtonIndex].icon) m_buttons[m_selectedButtonIndex].icon->setPixmap(m_buttons[m_selectedButtonIndex].iconWhite);
     for (const MenuButton &button: m_buttons) {
         button.background->hide();
         if (button.text) button.text->hide();
         if (button.icon) button.icon->hide();
+    }
+    if (isMusicAlertPlaying) {
+        m_musicAlert->stop();
+        isMusicAlertPlaying = false;
     }
 }
 
@@ -300,6 +323,30 @@ void GameMenu::updateButtonSelection(int direction) {
     // Mettre l'icône en noir
     if (m_buttons[m_selectedButtonIndex].icon && !m_buttons[m_selectedButtonIndex].iconBlack.isNull()) {
         m_buttons[m_selectedButtonIndex].icon->setPixmap(m_buttons[m_selectedButtonIndex].iconBlack);
+    }
+
+    // Changer l'image de fond selon le bouton sélectionné
+    if (m_pMenuImage) {
+        QString imagePath;
+        if (m_buttons[m_selectedButtonIndex].action == "quit") {
+            imagePath = GameFramework::imagesPath() + "pathOfPain/menu/Face-enervé";
+            m_pMenuImage->setOpacity(1);
+            m_pMenuImage->setZValue(1100);
+            if (!isMusicAlertPlaying) {
+                m_musicAlert->play();
+                isMusicAlertPlaying = true;
+            }
+        } else {
+            imagePath = GameFramework::imagesPath() + "pathOfPain/menu/Face-normale.png";
+            m_pMenuImage->setOpacity(0.5);
+            m_pMenuImage->setZValue(1001);
+            if (isMusicAlertPlaying) {
+                m_musicAlert->stop();
+                isMusicAlertPlaying = false;
+            }
+        }
+        QPixmap newPixmap(imagePath);
+        m_pMenuImage->setPixmap(newPixmap.scaled(400, 400, Qt::KeepAspectRatio, Qt::SmoothTransformation));
     }
 }
 

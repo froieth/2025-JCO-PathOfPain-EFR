@@ -78,7 +78,7 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     m_musicBackground = new QMediaPlayer(this);
     QAudioOutput *audioOutput = new QAudioOutput(this);
     m_musicBackground->setAudioOutput(audioOutput);
-    audioOutput->setVolume(0.4);
+    audioOutput->setVolume(0.6);
     m_musicBackground->setSource(QUrl::fromLocalFile(
         GameFramework::soundsPath() + "pathOfPain/background.mp3"
     ));
