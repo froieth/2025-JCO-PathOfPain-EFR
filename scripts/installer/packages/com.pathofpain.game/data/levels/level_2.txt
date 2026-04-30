@@ -1,4 +1,3 @@
-# Level 2 Configuration
 PLAYER_START_X=250
 PLAYER_START_Y=455
 

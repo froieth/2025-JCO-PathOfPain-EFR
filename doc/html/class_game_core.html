@@ -219,6 +219,7 @@ Types privés</h2></td></tr>
 , <a class="el" href="#a559c154d0a09ddb064f095c57d322042af36ffb32264278d6572134eaf001f447">WIN</a>
 , <br />
 &#160;&#160;<a class="el" href="#a559c154d0a09ddb064f095c57d322042a05ea3131d7fb3e9cd947e9aa8191e383">END</a>
+, <a class="el" href="#a559c154d0a09ddb064f095c57d322042a48f15304c91eb934a904556e3911e86d">RELOAD</a>
 , <a class="el" href="#a559c154d0a09ddb064f095c57d322042a048275018b834ab536d1684cb0d6b04b">PAUSE</a>
 <br />
  }</td></tr>
@@ -239,7 +240,7 @@ Connecteurs privés</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributs privés</h2></td></tr>
 <tr class="memitem:adf93b1d4c9162567568bfb2a4db46286" id="r_adf93b1d4c9162567568bfb2a4db46286"><td class="memItemLeft"><a class="elRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a>&#160;</td><td class="memItemRight"><a class="el" href="#adf93b1d4c9162567568bfb2a4db46286">game_version</a> = &quot;1.0&quot;</td></tr>
-<tr class="memitem:a5c77f37b82a5acb6be77dbfde7163d02" id="r_a5c77f37b82a5acb6be77dbfde7163d02"><td class="memItemLeft"><a class="elRef" href="https://doc.qt.io/qt-6/qdate.html">QDate</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5c77f37b82a5acb6be77dbfde7163d02">date_modif</a> = <a class="elRef" href="https://doc.qt.io/qt-6/qdate.html">QDate</a>(2026, 04, 23)</td></tr>
+<tr class="memitem:a5c77f37b82a5acb6be77dbfde7163d02" id="r_a5c77f37b82a5acb6be77dbfde7163d02"><td class="memItemLeft"><a class="elRef" href="https://doc.qt.io/qt-6/qdate.html">QDate</a>&#160;</td><td class="memItemRight"><a class="el" href="#a5c77f37b82a5acb6be77dbfde7163d02">date_modif</a> = <a class="elRef" href="https://doc.qt.io/qt-6/qdate.html">QDate</a>(2026, 04, 30)</td></tr>
 <tr class="memitem:ab89f30c1835eeb477051767e2923a3fb" id="r_ab89f30c1835eeb477051767e2923a3fb"><td class="memItemLeft"><a class="elRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab89f30c1835eeb477051767e2923a3fb">m_currentAnimatedText</a></td></tr>
 <tr class="memitem:af08cd218b8aa9e898d4546fdd084bd57" id="r_af08cd218b8aa9e898d4546fdd084bd57"><td class="memItemLeft"><a class="elRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a>&#160;</td><td class="memItemRight"><a class="el" href="#af08cd218b8aa9e898d4546fdd084bd57">m_fullAnimatedText</a></td></tr>
 <tr class="memitem:abc0c6d767500b7dbc70a9197c31c3a99" id="r_abc0c6d767500b7dbc70a9197c31c3a99"><td class="memItemLeft"><a class="el" href="class_game_menu.html">GameMenu</a> *&#160;</td><td class="memItemRight"><a class="el" href="#abc0c6d767500b7dbc70a9197c31c3a99">m_pGameMenu</a></td></tr>
@@ -348,6 +349,7 @@ Membres hérités additionnels</h2></td></tr>
 <tr><td class="fieldname"><a id="a559c154d0a09ddb064f095c57d322042a74fdf1d3deadb7bd72a05846038c17eb" name="a559c154d0a09ddb064f095c57d322042a74fdf1d3deadb7bd72a05846038c17eb"></a>DEAD&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a559c154d0a09ddb064f095c57d322042af36ffb32264278d6572134eaf001f447" name="a559c154d0a09ddb064f095c57d322042af36ffb32264278d6572134eaf001f447"></a>WIN&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a559c154d0a09ddb064f095c57d322042a05ea3131d7fb3e9cd947e9aa8191e383" name="a559c154d0a09ddb064f095c57d322042a05ea3131d7fb3e9cd947e9aa8191e383"></a>END&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a559c154d0a09ddb064f095c57d322042a48f15304c91eb934a904556e3911e86d" name="a559c154d0a09ddb064f095c57d322042a48f15304c91eb934a904556e3911e86d"></a>RELOAD&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a559c154d0a09ddb064f095c57d322042a048275018b834ab536d1684cb0d6b04b" name="a559c154d0a09ddb064f095c57d322042a048275018b834ab536d1684cb0d6b04b"></a>PAUSE&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
@@ -443,7 +445,7 @@ Membres hérités additionnels</h2></td></tr>
 
 <p>Efface le message d'information. </p>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00813">813</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00815">815</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -470,7 +472,7 @@ Membres hérités additionnels</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00745">745</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00747">747</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -497,7 +499,7 @@ Membres hérités additionnels</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00767">767</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00769">769</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -518,7 +520,7 @@ Membres hérités additionnels</h2></td></tr>
 
 <p>Créer une animation de fondue entre deux level. </p>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00833">833</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00835">835</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -540,7 +542,7 @@ Membres hérités additionnels</h2></td></tr>
 <p>Calcule le nombre de level à partir des fichiers compris dans le dossier levels. </p>
 <dl class="section return"><dt>Renvoie</dt><dd>le nombre de level </dd></dl>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00897">897</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00906">906</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -594,7 +596,7 @@ Membres hérités additionnels</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00371">371</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00373">373</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -643,7 +645,7 @@ Membres hérités additionnels</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00651">651</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00653">653</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -675,7 +677,7 @@ Membres hérités additionnels</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00670">670</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00672">672</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -702,7 +704,7 @@ Membres hérités additionnels</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00642">642</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00644">644</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -874,7 +876,7 @@ Membres hérités additionnels</h2></td></tr>
 
 <p>Change le niveau. </p>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00883">883</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00892">892</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -903,7 +905,7 @@ Membres hérités additionnels</h2></td></tr>
 
 <p>Lance la musique de fond du level des boss. </p>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l01029">1029</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l01038">1038</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -932,7 +934,7 @@ Membres hérités additionnels</h2></td></tr>
 
 <p>Quitte le jeu. </p>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00876">876</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00885">885</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -961,7 +963,7 @@ Membres hérités additionnels</h2></td></tr>
 
 <p>Recommence le niveau. </p>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00868">868</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00877">877</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -990,7 +992,7 @@ Membres hérités additionnels</h2></td></tr>
 
 <p>Reprend le jeu après que le jeu ait été en pause. </p>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00858">858</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00867">867</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -1028,7 +1030,7 @@ Membres hérités additionnels</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00680">680</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00682">682</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -1049,7 +1051,7 @@ Membres hérités additionnels</h2></td></tr>
 
 <p>Réinitialise le level actif. </p>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00690">690</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00692">692</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -1070,7 +1072,7 @@ Membres hérités additionnels</h2></td></tr>
 
 <p>Créer les crédis de fin. </p>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00925">925</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00934">934</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -1095,7 +1097,7 @@ Membres hérités additionnels</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00824">824</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00826">826</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -1120,7 +1122,7 @@ Membres hérités additionnels</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00393">393</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8cpp_source.html#l00395">395</a> du fichier <a class="el" href="gamecore_8cpp_source.html">gamecore.cpp</a>.</p>
 
 </div>
 </div>
@@ -1145,7 +1147,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00120">120</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00121">121</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1169,7 +1171,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00102">102</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00103">103</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1207,7 +1209,7 @@ Membres hérités additionnels</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="elRef" href="https://doc.qt.io/qt-6/qdate.html">QDate</a> GameCore::date_modif = <a class="elRef" href="https://doc.qt.io/qt-6/qdate.html">QDate</a>(2026, 04, 23)</td>
+          <td class="memname"><a class="elRef" href="https://doc.qt.io/qt-6/qdate.html">QDate</a> GameCore::date_modif = <a class="elRef" href="https://doc.qt.io/qt-6/qdate.html">QDate</a>(2026, 04, 30)</td>
         </tr>
       </table>
   </td>
@@ -1289,7 +1291,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00097">97</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00098">98</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1313,7 +1315,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00123">123</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00124">124</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1337,7 +1339,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00125">125</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00126">126</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1361,7 +1363,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00131">131</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00132">132</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1385,7 +1387,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00098">98</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00099">99</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1433,7 +1435,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00107">107</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00108">108</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1457,7 +1459,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00106">106</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00107">107</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1481,7 +1483,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00109">109</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00110">110</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1505,7 +1507,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00108">108</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00109">109</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1553,7 +1555,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00136">136</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00137">137</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1577,7 +1579,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00100">100</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00101">101</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1625,7 +1627,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00099">99</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00100">100</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1649,7 +1651,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00144">144</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00145">145</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1673,7 +1675,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00110">110</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00111">111</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1697,7 +1699,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00129">129</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00130">130</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1721,7 +1723,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00130">130</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00131">131</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1745,7 +1747,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00132">132</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00133">133</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1769,7 +1771,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00104">104</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00105">105</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1793,7 +1795,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00143">143</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00144">144</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1817,7 +1819,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00142">142</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00143">143</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1841,7 +1843,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00095">95</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00096">96</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1865,7 +1867,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00119">119</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00120">120</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1889,7 +1891,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00118">118</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00119">119</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1913,7 +1915,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00117">117</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00118">118</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1937,7 +1939,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00091">91</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00092">92</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -1985,7 +1987,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00094">94</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00095">95</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -2009,7 +2011,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00092">92</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00093">93</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -2057,7 +2059,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00113">113</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00114">114</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -2081,7 +2083,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00114">114</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00115">115</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -2105,7 +2107,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00115">115</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00116">116</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -2129,7 +2131,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00133">133</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00134">134</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -2153,7 +2155,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00134">134</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00135">135</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -2177,7 +2179,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00135">135</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00136">136</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -2201,7 +2203,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00139">139</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00140">140</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -2225,7 +2227,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00096">96</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00097">97</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -2249,7 +2251,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00116">116</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00117">117</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -2273,7 +2275,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00124">124</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00125">125</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -2297,7 +2299,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00126">126</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00127">127</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
@@ -2321,7 +2323,7 @@ Membres hérités additionnels</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00101">101</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
+<p class="definition">Définition à la ligne <a class="el" href="gamecore_8h_source.html#l00102">102</a> du fichier <a class="el" href="gamecore_8h_source.html">gamecore.h</a>.</p>
 
 </div>
 </div>
