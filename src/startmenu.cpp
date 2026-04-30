@@ -36,12 +36,12 @@ void StartMenu::createElements() {
     if (bg.isNull()) {
         // Fond noir si l'image est introuvable
         m_pFallbackBackground = m_pScene->addRect(
-            0, 0, SW + 10, SH + 10,
+            0, 0, SW + 150, SH + 150,
             QPen(Qt::NoPen), QBrush(Qt::black)
         );
         m_pFallbackBackground->setZValue(2000);
     } else {
-        bg = bg.scaled(SW + 10, SH + 10, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+        bg = bg.scaled(SW + 150, SH + 150, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
         m_pBackground = new QGraphicsPixmapItem(bg);
         m_pBackground->setZValue(2000);
         m_pScene->addItem(m_pBackground);

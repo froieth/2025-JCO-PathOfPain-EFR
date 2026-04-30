@@ -77,7 +77,7 @@ var searchData=
   ['accessmask_74',['AccessMask',['https://doc.qt.io/qt-6/qdir.html#Filter-enum',1,'QDir']]],
   ['aceprocessingoptions_75',['AceProcessingOptions',['https://doc.qt.io/qt-6/qurl.html#AceProcessingOption-enum',1,'QUrl']]],
   ['acetransitionalprocessing_76',['AceTransitionalProcessing',['https://doc.qt.io/qt-6/qurl.html#AceProcessingOption-enum',1,'QUrl']]],
-  ['action_77',['action',['../struct_game_menu_1_1_menu_button.html#a08ddbdacfb4c4e2eaceec1e8d19c1aac',1,'GameMenu::MenuButton']]],
+  ['action_77',['action',['../struct_game_menu_1_1_menu_button.html#a08ddbdacfb4c4e2eaceec1e8d19c1aac',1,'GameMenu::MenuButton::action'],['../struct_start_menu_1_1_menu_button.html#a7f7b75fcd8c88a5c1b77674001055a12',1,'StartMenu::MenuButton::action']]],
   ['action_5fbutton_5fsize_78',['ACTION_BUTTON_SIZE',['../class_game_menu.html#ae47f36b0b00fc7a66ee864a9521e129c',1,'GameMenu']]],
   ['actionadded_79',['ActionAdded',['https://doc.qt.io/qt-6/qevent.html#Type-enum',1,'QEvent']]],
   ['actionchanged_80',['ActionChanged',['https://doc.qt.io/qt-6/qevent.html#Type-enum',1,'QEvent::ActionChanged'],['https://doc.qt.io/qt-6/qaccessible.html#Event-enum',1,'QAccessible::ActionChanged']]],

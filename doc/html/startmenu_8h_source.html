@@ -1,0 +1,203 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.16.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PathOfPain:  Fichier source de startmenu.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">PathOfPain<span id="projectnumber">&#160;0.1</span>
+   </div>
+   <div id="projectbrief">PathOfPain</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.16.1 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Recherche',false);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">startmenu.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="startmenu_8h.html">Aller à la documentation de ce fichier.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment">// #ifndef PATHOFPAIN_STARTMENU_H</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">// #define PATHOFPAIN_STARTMENU_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;QObject&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;QGraphicsRectItem&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;QGraphicsSimpleTextItem&gt;</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;QGraphicsPixmapItem&gt;</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &quot;<a class="code" href="gamescene_8h.html">gamescene.h</a>&quot;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &quot;<a class="code" href="resources_8h.html">resources.h</a>&quot;</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="foldopen" id="foldopen00019" data-start="{" data-end="};">
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="class_start_menu.html">   19</a></span><span class="keyword">class </span><a class="code hl_function" href="class_start_menu.html#ae4d1ccff76fb8a29b5c24fc3df791f6c">StartMenu</a> : <span class="keyword">public</span> <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qobject.html#QObject">QObject</a> {</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qobject.html#Q_OBJECT">Q_OBJECT</a></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="class_start_menu.html#ae4d1ccff76fb8a29b5c24fc3df791f6c">StartMenu</a>(<a class="code hl_class" href="class_game_scene.html">GameScene</a> *scene, <a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qobject.html#QObject">QObject</a> *<a class="code hl_functionRef" href="https://doc.qt.io/qt-6/qobject.html#parent">parent</a> = <span class="keyword">nullptr</span>);</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <a class="code hl_function" href="class_start_menu.html#a0586b30fd5cedbb22ad3a22c98913481">~StartMenu</a>();</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_start_menu.html#abe0fe5574b33ee2793ba17fa396f8330">show</a>();</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_start_menu.html#a44447ac013d11aa169e0793df6777fe7">hide</a>();</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_start_menu.html#a21fba2382ce470e49f558e57285aec0c">handleClick</a>(<a class="code hl_classRef" href="https://doc.qt.io/qt-6/qpointf.html">QPointF</a> mousePos);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_start_menu.html#a6601515a6fd88e554c70b84e68dd14db">handleKeyPress</a>(<span class="keywordtype">int</span> key);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="class_start_menu.html#aef9120dc82ec1a291411b73866a043a5">   30</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_start_menu.html#aef9120dc82ec1a291411b73866a043a5">isVisible</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="class_start_menu.html#a76467b03b0110edb047e9854259b9209">m_isVisible</a>; }</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>signals:</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keywordtype">void</span> <a class="code hl_signal" href="class_start_menu.html#a40316866dabe852ee5c931eb5fde164e">startGame</a>();</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordtype">void</span> <a class="code hl_signal" href="class_start_menu.html#aff58f89652b89899b21d40f3188b516d">quitGame</a>();</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="class_start_menu.html#ad6a19c9fd5c5014770964639484c5ecd">   37</a></span>    <span class="keyword">const</span> <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a> <a class="code hl_variable" href="class_start_menu.html#ad6a19c9fd5c5014770964639484c5ecd">PixelArmy</a>   = <span class="stringliteral">&quot;PixelArmy&quot;</span>;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="class_start_menu.html#ad588fe7937a68405e8d6626c5870da04">   38</a></span>    <span class="keyword">const</span> <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qcolor.html">QColor</a> <a class="code hl_variable" href="class_start_menu.html#ad588fe7937a68405e8d6626c5870da04">BUTTON_BACKGROUND_COLOR</a>          = <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qcolor.html">QColor</a>(30, 30, 30);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="class_start_menu.html#a06e7b7dafe7c56b92c790f0cab7c3ab9">   39</a></span>    <span class="keyword">const</span> <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qcolor.html">QColor</a> <a class="code hl_variable" href="class_start_menu.html#a06e7b7dafe7c56b92c790f0cab7c3ab9">BUTTON_BACKGROUND_COLOR_SELECTED</a> = <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qcolor.html">QColor</a>(255, 255, 255);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="class_start_menu.html#a3642655d95c889d4b6945356cd277171">   40</a></span>    <span class="keyword">const</span> <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qcolor.html">QColor</a> <a class="code hl_variable" href="class_start_menu.html#a3642655d95c889d4b6945356cd277171">BUTTON_TEXT_COLOR</a>                = <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qcolor.html">QColor</a>(255, 255, 255);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="class_start_menu.html#ac272f3ce15d78d8212762b60708e5a2b">   41</a></span>    <span class="keyword">const</span> <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qcolor.html">QColor</a> <a class="code hl_variable" href="class_start_menu.html#ac272f3ce15d78d8212762b60708e5a2b">BUTTON_TEXT_COLOR_SELECTED</a>       = <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qcolor.html">QColor</a>(0, 0, 0);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="class_start_menu.html#af0897d97de31db12776ad95092f6e78e">   42</a></span>    <span class="keyword">const</span> <span class="keywordtype">int</span>    <a class="code hl_variable" href="class_start_menu.html#af0897d97de31db12776ad95092f6e78e">BUTTON_WIDTH</a>  = 300;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="class_start_menu.html#af5d4574a3bc833e70a31cd957c5db615">   43</a></span>    <span class="keyword">const</span> <span class="keywordtype">int</span>    <a class="code hl_variable" href="class_start_menu.html#af5d4574a3bc833e70a31cd957c5db615">BUTTON_HEIGHT</a> = 80;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="class_start_menu.html#ac4efc43151ba3c8560eb73d3e83f4af4">   44</a></span>    <span class="keyword">const</span> <span class="keywordtype">int</span>    <a class="code hl_variable" href="class_start_menu.html#ac4efc43151ba3c8560eb73d3e83f4af4">BUTTON_SPACING</a> = 20;</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="};">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="struct_start_menu_1_1_menu_button.html">   46</a></span>    <span class="keyword">struct </span><a class="code hl_struct" href="struct_start_menu_1_1_menu_button.html">MenuButton</a> {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="struct_start_menu_1_1_menu_button.html#a5b9e090991f8cad67e06bc424a6b511e">   47</a></span>        <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qgraphicsrectitem.html">QGraphicsRectItem</a> *<a class="code hl_variable" href="struct_start_menu_1_1_menu_button.html#a5b9e090991f8cad67e06bc424a6b511e">background</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="struct_start_menu_1_1_menu_button.html#a3adb2f1c81630e46c890ab574834f2aa">   48</a></span>        <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qgraphicssimpletextitem.html">QGraphicsSimpleTextItem</a> *<a class="code hl_variable" href="struct_start_menu_1_1_menu_button.html#a3adb2f1c81630e46c890ab574834f2aa">text</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="struct_start_menu_1_1_menu_button.html#a281b2c7985868a7a6da55700e4a94a70">   49</a></span>        <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html">QGraphicsPixmapItem</a> *<a class="code hl_variable" href="struct_start_menu_1_1_menu_button.html#a281b2c7985868a7a6da55700e4a94a70">iconWhiteItem</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="struct_start_menu_1_1_menu_button.html#ad05c72e7ea8b743cf071f76714eb1a66">   50</a></span>        <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html">QGraphicsPixmapItem</a> *<a class="code hl_variable" href="struct_start_menu_1_1_menu_button.html#ad05c72e7ea8b743cf071f76714eb1a66">iconBlackItem</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="struct_start_menu_1_1_menu_button.html#a9407272aa2578961a29ff985c6f4ea07">   51</a></span>        <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qpixmap.html">QPixmap</a> <a class="code hl_variable" href="struct_start_menu_1_1_menu_button.html#a9407272aa2578961a29ff985c6f4ea07">iconWhite</a>;</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="struct_start_menu_1_1_menu_button.html#afc7d45d4cf1744f41654473144eaa48b">   52</a></span>        <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qpixmap.html">QPixmap</a> <a class="code hl_variable" href="struct_start_menu_1_1_menu_button.html#afc7d45d4cf1744f41654473144eaa48b">iconBlack</a>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="struct_start_menu_1_1_menu_button.html#a4c60c08fed6025444477d073443babb6">   53</a></span>        <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qrectf.html">QRectF</a> <a class="code hl_variable" href="struct_start_menu_1_1_menu_button.html#a4c60c08fed6025444477d073443babb6">hitbox</a>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="struct_start_menu_1_1_menu_button.html#a7f7b75fcd8c88a5c1b77674001055a12">   54</a></span>        <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qstring.html">QString</a> <a class="code hl_variable" href="struct_start_menu_1_1_menu_button.html#a7f7b75fcd8c88a5c1b77674001055a12">action</a>;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    };</div>
+</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="class_start_menu.html#a50a167a43e0f9d477eb4f97ab857c0ea">   57</a></span>    <a class="code hl_class" href="class_game_scene.html">GameScene</a> *<a class="code hl_variable" href="class_start_menu.html#a50a167a43e0f9d477eb4f97ab857c0ea">m_pScene</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="class_start_menu.html#a97a5d4b8d6401f1039caf8593d018cdc">   58</a></span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qgraphicsrectitem.html">QGraphicsRectItem</a> *<a class="code hl_variable" href="class_start_menu.html#a97a5d4b8d6401f1039caf8593d018cdc">m_pFallbackBackground</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="class_start_menu.html#a4aed2cff2858b896880081c3b7aefa4e">   59</a></span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html">QGraphicsPixmapItem</a> *<a class="code hl_variable" href="class_start_menu.html#a4aed2cff2858b896880081c3b7aefa4e">m_pBackground</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="class_start_menu.html#a93c89961207b70619470717fb9ca8744">   60</a></span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qgraphicssimpletextitem.html">QGraphicsSimpleTextItem</a> *<a class="code hl_variable" href="class_start_menu.html#a93c89961207b70619470717fb9ca8744">m_pTitle</a> = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="class_start_menu.html#a9c51ab2b850a356d521a87f0344036eb">   61</a></span>    <a class="code hl_classRef" href="https://doc.qt.io/qt-6/qlist.html">QList&lt;MenuButton&gt;</a> <a class="code hl_variable" href="class_start_menu.html#a9c51ab2b850a356d521a87f0344036eb">m_buttons</a>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="class_start_menu.html#a776420b9f77ac3b008d5c0e2717f5fa7">   62</a></span>    <span class="keywordtype">int</span> <a class="code hl_variable" href="class_start_menu.html#a776420b9f77ac3b008d5c0e2717f5fa7">m_selectedIndex</a> = 0;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="class_start_menu.html#a76467b03b0110edb047e9854259b9209">   63</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="class_start_menu.html#a76467b03b0110edb047e9854259b9209">m_isVisible</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_start_menu.html#ad772f575bf6ed2f9f8fc421b2b8f97d4">createElements</a>();</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_start_menu.html#ac6d53107b0e348bd1dc264f2d0d5a7c1">updateSelection</a>(<span class="keywordtype">int</span> newIndex);</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_start_menu.html#afdc1c17af9710023ca3fc3640169407f">activateSelected</a>();</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>};</div>
+</div>
+<div class="ttc" id="aclass_game_scene_html"><div class="ttname"><a href="class_game_scene.html">GameScene</a></div><div class="ttdoc">Représente l&#39;espace 2D du jeu.</div><div class="ttdef"><b>Definition</b> <a href="gamescene_8h_source.html#l00047">gamescene.h:48</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_a0586b30fd5cedbb22ad3a22c98913481"><div class="ttname"><a href="class_start_menu.html#a0586b30fd5cedbb22ad3a22c98913481">StartMenu::~StartMenu</a></div><div class="ttdeci">~StartMenu()</div><div class="ttdef"><b>Definition</b> <a href="startmenu_8cpp_source.html#l00026">startmenu.cpp:26</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_a06e7b7dafe7c56b92c790f0cab7c3ab9"><div class="ttname"><a href="class_start_menu.html#a06e7b7dafe7c56b92c790f0cab7c3ab9">StartMenu::BUTTON_BACKGROUND_COLOR_SELECTED</a></div><div class="ttdeci">const QColor BUTTON_BACKGROUND_COLOR_SELECTED</div><div class="ttdef"><b>Definition</b> <a href="#l00039">startmenu.h:39</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_a21fba2382ce470e49f558e57285aec0c"><div class="ttname"><a href="class_start_menu.html#a21fba2382ce470e49f558e57285aec0c">StartMenu::handleClick</a></div><div class="ttdeci">void handleClick(QPointF mousePos)</div><div class="ttdoc">Gère les clics de souris.</div><div class="ttdef"><b>Definition</b> <a href="startmenu_8cpp_source.html#l00213">startmenu.cpp:213</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_a3642655d95c889d4b6945356cd277171"><div class="ttname"><a href="class_start_menu.html#a3642655d95c889d4b6945356cd277171">StartMenu::BUTTON_TEXT_COLOR</a></div><div class="ttdeci">const QColor BUTTON_TEXT_COLOR</div><div class="ttdef"><b>Definition</b> <a href="#l00040">startmenu.h:40</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_a40316866dabe852ee5c931eb5fde164e"><div class="ttname"><a href="class_start_menu.html#a40316866dabe852ee5c931eb5fde164e">StartMenu::startGame</a></div><div class="ttdeci">void startGame()</div><div class="ttdef"><b>Definition</b> <a href="build_2_path_of_pain__autogen_2_e_w_i_e_g_a46_w_w_2moc__startmenu_8cpp_source.html#l00120">moc_startmenu.cpp:120</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_a44447ac013d11aa169e0793df6777fe7"><div class="ttname"><a href="class_start_menu.html#a44447ac013d11aa169e0793df6777fe7">StartMenu::hide</a></div><div class="ttdeci">void hide()</div><div class="ttdoc">Cache le menu de démarrage.</div><div class="ttdef"><b>Definition</b> <a href="startmenu_8cpp_source.html#l00155">startmenu.cpp:155</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_a4aed2cff2858b896880081c3b7aefa4e"><div class="ttname"><a href="class_start_menu.html#a4aed2cff2858b896880081c3b7aefa4e">StartMenu::m_pBackground</a></div><div class="ttdeci">QGraphicsPixmapItem * m_pBackground</div><div class="ttdef"><b>Definition</b> <a href="#l00059">startmenu.h:59</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_a50a167a43e0f9d477eb4f97ab857c0ea"><div class="ttname"><a href="class_start_menu.html#a50a167a43e0f9d477eb4f97ab857c0ea">StartMenu::m_pScene</a></div><div class="ttdeci">GameScene * m_pScene</div><div class="ttdef"><b>Definition</b> <a href="#l00057">startmenu.h:57</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_a6601515a6fd88e554c70b84e68dd14db"><div class="ttname"><a href="class_start_menu.html#a6601515a6fd88e554c70b84e68dd14db">StartMenu::handleKeyPress</a></div><div class="ttdeci">void handleKeyPress(int key)</div><div class="ttdoc">Gère la navigation clavier dans le menu.</div><div class="ttdef"><b>Definition</b> <a href="startmenu_8cpp_source.html#l00229">startmenu.cpp:229</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_a76467b03b0110edb047e9854259b9209"><div class="ttname"><a href="class_start_menu.html#a76467b03b0110edb047e9854259b9209">StartMenu::m_isVisible</a></div><div class="ttdeci">bool m_isVisible</div><div class="ttdef"><b>Definition</b> <a href="#l00063">startmenu.h:63</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_a776420b9f77ac3b008d5c0e2717f5fa7"><div class="ttname"><a href="class_start_menu.html#a776420b9f77ac3b008d5c0e2717f5fa7">StartMenu::m_selectedIndex</a></div><div class="ttdeci">int m_selectedIndex</div><div class="ttdef"><b>Definition</b> <a href="#l00062">startmenu.h:62</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_a93c89961207b70619470717fb9ca8744"><div class="ttname"><a href="class_start_menu.html#a93c89961207b70619470717fb9ca8744">StartMenu::m_pTitle</a></div><div class="ttdeci">QGraphicsSimpleTextItem * m_pTitle</div><div class="ttdef"><b>Definition</b> <a href="#l00060">startmenu.h:60</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_a97a5d4b8d6401f1039caf8593d018cdc"><div class="ttname"><a href="class_start_menu.html#a97a5d4b8d6401f1039caf8593d018cdc">StartMenu::m_pFallbackBackground</a></div><div class="ttdeci">QGraphicsRectItem * m_pFallbackBackground</div><div class="ttdef"><b>Definition</b> <a href="#l00058">startmenu.h:58</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_a9c51ab2b850a356d521a87f0344036eb"><div class="ttname"><a href="class_start_menu.html#a9c51ab2b850a356d521a87f0344036eb">StartMenu::m_buttons</a></div><div class="ttdeci">QList&lt; MenuButton &gt; m_buttons</div><div class="ttdef"><b>Definition</b> <a href="#l00061">startmenu.h:61</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_abe0fe5574b33ee2793ba17fa396f8330"><div class="ttname"><a href="class_start_menu.html#abe0fe5574b33ee2793ba17fa396f8330">StartMenu::show</a></div><div class="ttdeci">void show()</div><div class="ttdoc">Affiche le menu de démarrage.</div><div class="ttdef"><b>Definition</b> <a href="startmenu_8cpp_source.html#l00135">startmenu.cpp:135</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_ac272f3ce15d78d8212762b60708e5a2b"><div class="ttname"><a href="class_start_menu.html#ac272f3ce15d78d8212762b60708e5a2b">StartMenu::BUTTON_TEXT_COLOR_SELECTED</a></div><div class="ttdeci">const QColor BUTTON_TEXT_COLOR_SELECTED</div><div class="ttdef"><b>Definition</b> <a href="#l00041">startmenu.h:41</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_ac4efc43151ba3c8560eb73d3e83f4af4"><div class="ttname"><a href="class_start_menu.html#ac4efc43151ba3c8560eb73d3e83f4af4">StartMenu::BUTTON_SPACING</a></div><div class="ttdeci">const int BUTTON_SPACING</div><div class="ttdef"><b>Definition</b> <a href="#l00044">startmenu.h:44</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_ac6d53107b0e348bd1dc264f2d0d5a7c1"><div class="ttname"><a href="class_start_menu.html#ac6d53107b0e348bd1dc264f2d0d5a7c1">StartMenu::updateSelection</a></div><div class="ttdeci">void updateSelection(int newIndex)</div><div class="ttdoc">Met à jour le bouton sélectionné</div><div class="ttdef"><b>Definition</b> <a href="startmenu_8cpp_source.html#l00174">startmenu.cpp:174</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_ad588fe7937a68405e8d6626c5870da04"><div class="ttname"><a href="class_start_menu.html#ad588fe7937a68405e8d6626c5870da04">StartMenu::BUTTON_BACKGROUND_COLOR</a></div><div class="ttdeci">const QColor BUTTON_BACKGROUND_COLOR</div><div class="ttdef"><b>Definition</b> <a href="#l00038">startmenu.h:38</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_ad6a19c9fd5c5014770964639484c5ecd"><div class="ttname"><a href="class_start_menu.html#ad6a19c9fd5c5014770964639484c5ecd">StartMenu::PixelArmy</a></div><div class="ttdeci">const QString PixelArmy</div><div class="ttdef"><b>Definition</b> <a href="#l00037">startmenu.h:37</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_ad772f575bf6ed2f9f8fc421b2b8f97d4"><div class="ttname"><a href="class_start_menu.html#ad772f575bf6ed2f9f8fc421b2b8f97d4">StartMenu::createElements</a></div><div class="ttdeci">void createElements()</div><div class="ttdoc">Crée tous les éléments du menu.</div><div class="ttdef"><b>Definition</b> <a href="startmenu_8cpp_source.html#l00031">startmenu.cpp:31</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_ae4d1ccff76fb8a29b5c24fc3df791f6c"><div class="ttname"><a href="class_start_menu.html#ae4d1ccff76fb8a29b5c24fc3df791f6c">StartMenu::StartMenu</a></div><div class="ttdeci">StartMenu(GameScene *scene, QObject *parent=nullptr)</div><div class="ttdoc">Constructeur du menu de démarrage.</div><div class="ttdef"><b>Definition</b> <a href="startmenu_8cpp_source.html#l00019">startmenu.cpp:19</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_aef9120dc82ec1a291411b73866a043a5"><div class="ttname"><a href="class_start_menu.html#aef9120dc82ec1a291411b73866a043a5">StartMenu::isVisible</a></div><div class="ttdeci">bool isVisible() const</div><div class="ttdef"><b>Definition</b> <a href="#l00030">startmenu.h:30</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_af0897d97de31db12776ad95092f6e78e"><div class="ttname"><a href="class_start_menu.html#af0897d97de31db12776ad95092f6e78e">StartMenu::BUTTON_WIDTH</a></div><div class="ttdeci">const int BUTTON_WIDTH</div><div class="ttdef"><b>Definition</b> <a href="#l00042">startmenu.h:42</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_af5d4574a3bc833e70a31cd957c5db615"><div class="ttname"><a href="class_start_menu.html#af5d4574a3bc833e70a31cd957c5db615">StartMenu::BUTTON_HEIGHT</a></div><div class="ttdeci">const int BUTTON_HEIGHT</div><div class="ttdef"><b>Definition</b> <a href="#l00043">startmenu.h:43</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_afdc1c17af9710023ca3fc3640169407f"><div class="ttname"><a href="class_start_menu.html#afdc1c17af9710023ca3fc3640169407f">StartMenu::activateSelected</a></div><div class="ttdeci">void activateSelected()</div><div class="ttdoc">Active le bouton actuellement sélectionné</div><div class="ttdef"><b>Definition</b> <a href="startmenu_8cpp_source.html#l00198">startmenu.cpp:198</a></div></div>
+<div class="ttc" id="aclass_start_menu_html_aff58f89652b89899b21d40f3188b516d"><div class="ttname"><a href="class_start_menu.html#aff58f89652b89899b21d40f3188b516d">StartMenu::quitGame</a></div><div class="ttdeci">void quitGame()</div><div class="ttdef"><b>Definition</b> <a href="build_2_path_of_pain__autogen_2_e_w_i_e_g_a46_w_w_2moc__startmenu_8cpp_source.html#l00126">moc_startmenu.cpp:126</a></div></div>
+<div class="ttc" id="agamescene_8h_html"><div class="ttname"><a href="gamescene_8h.html">gamescene.h</a></div><div class="ttdoc">Déclaration de la classe GameScene.</div></div>
+<div class="ttc" id="aqcolor_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qcolor.html">QColor</a></div></div>
+<div class="ttc" id="aqgraphicspixmapitem_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicspixmapitem.html">QGraphicsPixmapItem</a></div></div>
+<div class="ttc" id="aqgraphicsrectitem_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicsrectitem.html">QGraphicsRectItem</a></div></div>
+<div class="ttc" id="aqgraphicssimpletextitem_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qgraphicssimpletextitem.html">QGraphicsSimpleTextItem</a></div></div>
+<div class="ttc" id="aqlist_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qlist.html">QList</a></div></div>
+<div class="ttc" id="aqobject_html_QObject"><div class="ttname"><a href="https://doc.qt.io/qt-6/qobject.html#QObject">QObject::QObject</a></div><div class="ttdeci">QObject(QObject *parent)</div></div>
+<div class="ttc" id="aqobject_html_Q_OBJECT"><div class="ttname"><a href="https://doc.qt.io/qt-6/qobject.html#Q_OBJECT">QObject::Q_OBJECT</a></div><div class="ttdeci">Q_OBJECTQ_OBJECT</div></div>
+<div class="ttc" id="aqobject_html_parent"><div class="ttname"><a href="https://doc.qt.io/qt-6/qobject.html#parent">QObject::parent</a></div><div class="ttdeci">QObject * parent() const const</div></div>
+<div class="ttc" id="aqpixmap_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpixmap.html">QPixmap</a></div></div>
+<div class="ttc" id="aqpointf_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qpointf.html">QPointF</a></div></div>
+<div class="ttc" id="aqrectf_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qrectf.html">QRectF</a></div></div>
+<div class="ttc" id="aqstring_html"><div class="ttname"><a href="https://doc.qt.io/qt-6/qstring.html">QString</a></div></div>
+<div class="ttc" id="aresources_8h_html"><div class="ttname"><a href="resources_8h.html">resources.h</a></div><div class="ttdoc">Méthodes utilitaires permettant d&#39;accéder aux ressources.</div></div>
+<div class="ttc" id="astruct_start_menu_1_1_menu_button_html"><div class="ttname"><a href="struct_start_menu_1_1_menu_button.html">StartMenu::MenuButton</a></div><div class="ttdef"><b>Definition</b> <a href="#l00046">startmenu.h:46</a></div></div>
+<div class="ttc" id="astruct_start_menu_1_1_menu_button_html_a281b2c7985868a7a6da55700e4a94a70"><div class="ttname"><a href="struct_start_menu_1_1_menu_button.html#a281b2c7985868a7a6da55700e4a94a70">StartMenu::MenuButton::iconWhiteItem</a></div><div class="ttdeci">QGraphicsPixmapItem * iconWhiteItem</div><div class="ttdef"><b>Definition</b> <a href="#l00049">startmenu.h:49</a></div></div>
+<div class="ttc" id="astruct_start_menu_1_1_menu_button_html_a3adb2f1c81630e46c890ab574834f2aa"><div class="ttname"><a href="struct_start_menu_1_1_menu_button.html#a3adb2f1c81630e46c890ab574834f2aa">StartMenu::MenuButton::text</a></div><div class="ttdeci">QGraphicsSimpleTextItem * text</div><div class="ttdef"><b>Definition</b> <a href="#l00048">startmenu.h:48</a></div></div>
+<div class="ttc" id="astruct_start_menu_1_1_menu_button_html_a4c60c08fed6025444477d073443babb6"><div class="ttname"><a href="struct_start_menu_1_1_menu_button.html#a4c60c08fed6025444477d073443babb6">StartMenu::MenuButton::hitbox</a></div><div class="ttdeci">QRectF hitbox</div><div class="ttdef"><b>Definition</b> <a href="#l00053">startmenu.h:53</a></div></div>
+<div class="ttc" id="astruct_start_menu_1_1_menu_button_html_a5b9e090991f8cad67e06bc424a6b511e"><div class="ttname"><a href="struct_start_menu_1_1_menu_button.html#a5b9e090991f8cad67e06bc424a6b511e">StartMenu::MenuButton::background</a></div><div class="ttdeci">QGraphicsRectItem * background</div><div class="ttdef"><b>Definition</b> <a href="#l00047">startmenu.h:47</a></div></div>
+<div class="ttc" id="astruct_start_menu_1_1_menu_button_html_a7f7b75fcd8c88a5c1b77674001055a12"><div class="ttname"><a href="struct_start_menu_1_1_menu_button.html#a7f7b75fcd8c88a5c1b77674001055a12">StartMenu::MenuButton::action</a></div><div class="ttdeci">QString action</div><div class="ttdef"><b>Definition</b> <a href="#l00054">startmenu.h:54</a></div></div>
+<div class="ttc" id="astruct_start_menu_1_1_menu_button_html_a9407272aa2578961a29ff985c6f4ea07"><div class="ttname"><a href="struct_start_menu_1_1_menu_button.html#a9407272aa2578961a29ff985c6f4ea07">StartMenu::MenuButton::iconWhite</a></div><div class="ttdeci">QPixmap iconWhite</div><div class="ttdef"><b>Definition</b> <a href="#l00051">startmenu.h:51</a></div></div>
+<div class="ttc" id="astruct_start_menu_1_1_menu_button_html_ad05c72e7ea8b743cf071f76714eb1a66"><div class="ttname"><a href="struct_start_menu_1_1_menu_button.html#ad05c72e7ea8b743cf071f76714eb1a66">StartMenu::MenuButton::iconBlackItem</a></div><div class="ttdeci">QGraphicsPixmapItem * iconBlackItem</div><div class="ttdef"><b>Definition</b> <a href="#l00050">startmenu.h:50</a></div></div>
+<div class="ttc" id="astruct_start_menu_1_1_menu_button_html_afc7d45d4cf1744f41654473144eaa48b"><div class="ttname"><a href="struct_start_menu_1_1_menu_button.html#afc7d45d4cf1744f41654473144eaa48b">StartMenu::MenuButton::iconBlack</a></div><div class="ttdeci">QPixmap iconBlack</div><div class="ttdef"><b>Definition</b> <a href="#l00052">startmenu.h:52</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Généré le <span class="timestamp"></span> pour PathOfPain par&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.16.1
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>

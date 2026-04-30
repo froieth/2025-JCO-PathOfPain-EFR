@@ -179,7 +179,7 @@ var searchData=
   ['pinchgesture_176',['PinchGesture',['https://doc.qt.io/qt-6/qt.html#GestureType-enum',1,'Qt']]],
   ['pitcairn_177',['Pitcairn',['https://doc.qt.io/qt-6/qlocale.html#Country-enum',1,'QLocale']]],
   ['pixelantialiasing_178',['PixelAntialiasing',['https://doc.qt.io/qt-6/qrawfont.html#AntialiasingType-enum',1,'QRawFont']]],
-  ['pixelarmy_179',['PixelArmy',['../class_game_core.html#a816b078f7fdc5c3df2d300df97d97f2f',1,'GameCore::PixelArmy'],['../class_game_menu.html#ad7d13ca063fcf38253810552711d73ad',1,'GameMenu::PixelArmy']]],
+  ['pixelarmy_179',['PixelArmy',['../class_game_core.html#a816b078f7fdc5c3df2d300df97d97f2f',1,'GameCore::PixelArmy'],['../class_game_menu.html#ad7d13ca063fcf38253810552711d73ad',1,'GameMenu::PixelArmy'],['../class_start_menu.html#ad6a19c9fd5c5014770964639484c5ecd',1,'StartMenu::PixelArmy']]],
   ['pixellari_180',['Pixellari',['../class_game_core.html#a4d1d83ad42a2cbed6e91f6f16593bec3',1,'GameCore']]],
   ['pixelpackbuffer_181',['PixelPackBuffer',['https://doc.qt.io/qt-6/qopenglbuffer.html#Type-enum',1,'QOpenGLBuffer']]],
   ['pixelscroll_182',['PixelScroll',['https://doc.qt.io/qt-6/qinputdevice.html#Capability-enum',1,'QInputDevice']]],

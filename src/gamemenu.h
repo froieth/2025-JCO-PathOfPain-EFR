@@ -16,6 +16,7 @@
 #include "gamescene.h"
 #include "resources.h"
 #include "statistiques.h"
+#include <QSoundEffect>
 
 /**
  * @brief Classe qui permet de gérer le menu.
@@ -51,16 +52,18 @@ private:
     void updateButtonSelection(int direction);
     void activateSelectedButton();
 
-
     GameScene* m_pScene;
     bool m_isVisible;
     int m_selectedButtonIndex;
     int nbreLVL;
     bool buttonChangeLevel = false;
     statistiques* m_stats;
+    QSoundEffect* m_musicAlert;
+    bool isMusicAlertPlaying = false;
 
     // Éléments visuels
     QGraphicsRectItem* m_pBackground;
+    QGraphicsPixmapItem* m_pMenuImage;
     QGraphicsSimpleTextItem* m_pTitle;
 
     struct MenuButton {

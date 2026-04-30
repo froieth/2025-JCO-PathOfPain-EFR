@@ -73,7 +73,7 @@ var searchData=
   ['hindi_70',['Hindi',['https://doc.qt.io/qt-6/qlocale.html#Language-enum',1,'QLocale']]],
   ['hiraganascript_71',['HiraganaScript',['https://doc.qt.io/qt-6/qlocale.html#Script-enum',1,'QLocale']]],
   ['hirimotu_72',['HiriMotu',['https://doc.qt.io/qt-6/qlocale.html#Language-enum',1,'QLocale']]],
-  ['hitbox_73',['hitbox',['../struct_game_menu_1_1_menu_button.html#ac3d0b2e7c6eb2fd9b657c07b456f72b7',1,'GameMenu::MenuButton']]],
+  ['hitbox_73',['hitbox',['../struct_game_menu_1_1_menu_button.html#ac3d0b2e7c6eb2fd9b657c07b456f72b7',1,'GameMenu::MenuButton::hitbox'],['../struct_start_menu_1_1_menu_button.html#a4c60c08fed6025444477d073443babb6',1,'StartMenu::MenuButton::hitbox']]],
   ['hline_74',['HLine',['https://doc.qt.io/qt-6/qframe.html#Shape-enum',1,'QFrame']]],
   ['homelocation_75',['HomeLocation',['https://doc.qt.io/qt-6/qstandardpaths.html#StandardLocation-enum',1,'QStandardPaths']]],
   ['honduras_76',['Honduras',['https://doc.qt.io/qt-6/qlocale.html#Country-enum',1,'QLocale']]],

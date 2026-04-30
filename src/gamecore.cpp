@@ -67,10 +67,10 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
         // Active ou désactive le cheat mod
         cheatModEnabled = !cheatModEnabled;
         if (cheatModEnabled) {
-            displayInformationAnimation("Cheat mode active");
+            displayInformation("Cheat mode active");
         } else {
             resetLevel();
-            displayInformationAnimation("Cheat mode desactive");
+            displayInformation("Cheat mode desactive");
         }
     });
 
@@ -78,7 +78,7 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     m_musicBackground = new QMediaPlayer(this);
     QAudioOutput *audioOutput = new QAudioOutput(this);
     m_musicBackground->setAudioOutput(audioOutput);
-    audioOutput->setVolume(0.4);
+    audioOutput->setVolume(0.6);
     m_musicBackground->setSource(QUrl::fromLocalFile(
         GameFramework::soundsPath() + "pathOfPain/background.mp3"
     ));
@@ -225,7 +225,7 @@ GameCore::GameCore(GameCanvas *pGameCanvas, QObject *pParent) : QObject(pParent)
     pLevel = new level();
 
     // Rectangle de fade pour l'animation entre les niveaux
-    m_pFadeRect = m_pScene->addRect(0, 0, SCENE_WIDTH + 100, SCENE_HEIGHT + 100, QPen(Qt::NoPen), QBrush(Qt::black));
+    m_pFadeRect = m_pScene->addRect(0, 0, SCENE_WIDTH + 150, SCENE_HEIGHT + 150, QPen(Qt::NoPen), QBrush(Qt::black));
     m_pFadeEffect = new QGraphicsOpacityEffect(this);
     m_pFadeRect->setGraphicsEffect(m_pFadeEffect);
     m_pFadeEffect->setOpacity(0);
@@ -292,11 +292,13 @@ void GameCore::keyPressed(int key) {
         if (key == Qt::Key_Space) {
             // Recommence le jeu au niveau 1
             m_stats->reset();
-            levelActuel = 0;
-            fadeToNextLevel();
-            m_musicBackground->play();
+            levelActuel = 1;
+            // Arrête la musique des crédits
             m_musicBackgroundCredits->stop();
-            m_stats->startTimer();
+            m_musicBackground->play();
+
+            m_etatPersonnage = RELOAD;
+            fadeToNextLevel();
             return;
         }
 
@@ -624,7 +626,7 @@ void GameCore::tick(long long elapsedTimeInMilliseconds) {
         }
 
         // Affiche les informations nécessaire pour réinitialiser le niveau
-        displayInformationAnimation("Appuyez sur \"espace\" pour recommencer");
+        displayInformation("Appuyez sur \"espace\" pour recommencer");
 
         // Cache le personnage et lance l'animation de mort
         m_pPersonnage->hide();
@@ -764,7 +766,7 @@ void GameCore::createExplosion(QPointF pos) {
  * @brief Affiche le message d'information donné au centre de l'espace de jeu avec une animation.
  * @param fullText Texte à afficher.
  */
-void GameCore::displayInformationAnimation(const QString &fullText) {
+void GameCore::displayInformation(const QString &fullText) {
     // Si un message est déjà affiché, il est remplacé par ce nouveau message.
     clearInformation();
 
@@ -843,10 +845,17 @@ void GameCore::fadeToNextLevel() {
 
     // Changer de niveau au milieu du fade
     QTimer::singleShot(duration/2, this, [this]() {
-        m_stats->levelComplete(levelActuel);
-        levelActuel++;
-        resetLevel();
-        m_pGameMenu->hide();
+        if (m_etatPersonnage != RELOAD) {
+            m_stats->levelComplete(levelActuel);
+            levelActuel++;
+            resetLevel();
+            m_pGameMenu->hide();
+        } else {
+            resetLevel();
+            m_pGameCanvas->stopTick();
+            m_etatPersonnage = PAUSE;
+            m_pStartMenu->show();
+        }
     });
 
     m_pFadeAnimation->start();

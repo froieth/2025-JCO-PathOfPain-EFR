@@ -1,0 +1,40 @@
+<map id="cmake&#45;build&#45;debug/PathOfPain_autogen/EWIEGA46WW/moc_startmenu.cpp" name="cmake&#45;build&#45;debug/PathOfPain_autogen/EWIEGA46WW/moc_startmenu.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="612,5,810,64"/>
+<area shape="rect" id="Node000002" href="$startmenu_8h.html" title="Définition de la classe StartMenu." alt="" coords="318,112,444,139"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="609,64,444,110,442,105,613,61"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="469,112,608,139"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="657,63,578,107,575,102,652,66"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="632,112,789,139"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="712,62,713,98,708,95,709,66"/>
+<area shape="rect" id="Node000018" title=" " alt="" coords="812,112,881,139"/>
+<area shape="poly" id="edge18_Node000001_Node000018" title=" " alt="" coords="755,62,817,104,812,103,754,67"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="905,112,1066,139"/>
+<area shape="poly" id="edge19_Node000001_Node000019" title=" " alt="" coords="800,62,934,107,929,107,800,67"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,336,75,363"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="315,129,239,135,152,145,75,162,47,174,29,188,19,203,14,219,12,255,20,291,30,322,25,323,14,292,7,256,9,218,14,201,25,185,45,170,74,157,151,140,238,130,320,127"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="39,187,177,213"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="332,141,172,185,170,180,335,137"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="201,187,375,213"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="367,138,318,179,314,175,363,141"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="399,187,553,213"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="398,137,450,177,445,177,397,142"/>
+<area shape="rect" id="Node000007" href="$gamescene_8h.html" title="Déclaration de la classe GameScene." alt="" coords="577,187,676,213"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="424,137,572,181,567,182,424,142"/>
+<area shape="rect" id="Node000014" href="$resources_8h.html" title="Méthodes utilitaires permettant d&#39;accéder aux ressources." alt="" coords="701,187,790,213"/>
+<area shape="poly" id="edge14_Node000002_Node000014" title=" " alt="" coords="445,136,688,185,683,187,445,142"/>
+<area shape="rect" id="Node000008" href="$gamecanvas_8h.html" title="Déclaration de la classe GameCanvas." alt="" coords="286,261,392,288"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="574,215,405,260,403,254,579,213"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="566,261,687,288"/>
+<area shape="poly" id="edge13_Node000007_Node000013" title=" " alt="" coords="628,212,629,247,625,244,625,216"/>
+<area shape="poly" id="edge8_Node000008_Node000003" title=" " alt="" coords="287,291,90,339,89,333,286,286"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="174,336,247,363"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="319,288,247,330,245,326,314,289"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="271,336,332,363"/>
+<area shape="poly" id="edge10_Node000008_Node000010" title=" " alt="" coords="334,287,316,324,313,320,330,290"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="356,336,420,363"/>
+<area shape="poly" id="edge11_Node000008_Node000011" title=" " alt="" coords="348,286,373,324,368,322,346,291"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="444,336,556,363"/>
+<area shape="poly" id="edge12_Node000008_Node000012" title=" " alt="" coords="367,286,461,329,455,329,366,291"/>
+<area shape="rect" id="Node000015" title=" " alt="" coords="713,261,778,288"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="747,212,747,247,743,244,744,216"/>
+</map>

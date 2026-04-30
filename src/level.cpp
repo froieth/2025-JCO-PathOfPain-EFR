@@ -82,6 +82,23 @@ void level::load(GameScene *scene, Sprite *pPersonnage, int levelNum, int nbreLe
         }
     }
 
+    // Corrige le bug pour les grands écrans
+    for (int i = 15; i < 16; i++) {
+        // Ajout du sol
+        Sprite *sol = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/mur/sol.png");
+        sol->setScale(3.0);
+        sol->setPos(96 * i, scene->height() - 370);
+        scene->addSpriteToScene(sol);
+        m_murs.append(sol);
+
+        // Ajout du plafond
+        Sprite *plafond = new Sprite(GameFramework::imagesPath() + "pathOfPain/interface/mur/plafond.png");
+        plafond->setScale(3.0);
+        plafond->setPos(96 * i, 0);
+        scene->addSpriteToScene(plafond);
+        m_murs.append(plafond);
+    }
+
     // Charge le level actuel depuis son fichier texte
     LevelData levelData = LevelLoader::loadLevel(levelNum);
 

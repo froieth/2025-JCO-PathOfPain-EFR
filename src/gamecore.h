@@ -47,7 +47,7 @@ public:
     void playAnimation(Sprite* s, const QStringList& frames, int frameDuration);
     void resetLevel();
     void createExplosion(QPointF pos);
-    void displayInformationAnimation(const QString &fullText);
+    void displayInformation(const QString &fullText);
     void clearInformation();
     void startScreenShake(int durationMs);
     void fadeToNextLevel();
@@ -66,7 +66,7 @@ public:
 
 private:
     QString game_version = "1.0";
-    QDate date_modif = QDate(2026, 03, 26);
+    QDate date_modif = QDate(2026, 04, 30);
     QString m_currentAnimatedText;
     QString m_fullAnimatedText;
 
@@ -85,6 +85,7 @@ private:
         DEAD,
         WIN,
         END,
+        RELOAD,
         PAUSE
     };
 

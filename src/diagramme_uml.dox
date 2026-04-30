@@ -1,0 +1,178 @@
+/**
+@page diagramme_uml Diagramme UML Global
+
+Diagramme de classes du projet en langage DOT (Graphviz). Pour comprendre la syntaxe, les relations et comment modifier ce diagramme, voir le guide dans le ReadMe.md du projet.
+
+@dot
+digraph UML {
+    rankdir=TB;
+    fontname="FreeSans";
+    fontsize=11;
+    dpi=150;
+    splines=ortho;
+    node [shape=Mrecord, fontname="FreeSans", fontsize=10, style=filled, margin="0.2,0.15"];
+    edge [fontname="FreeSans", fontsize=9];
+    ranksep=1.2;
+    nodesep=0.7;
+    newrank=true;
+
+    // Legende
+    subgraph cluster_legende {
+        label="Legende";
+        style=rounded;
+        color="#555555";
+        fontcolor="#555555";
+        fontsize=13;
+
+        node [shape=plaintext, fillcolor=white, fontname="FreeSans", fontsize=10];
+        legende [label=<
+            <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="8">
+            <TR><TD><FONT COLOR="#333333">&#9650;</FONT></TD><TD ALIGN="LEFT">Heritage (trait plein, fleche vide)</TD></TR>
+            <TR><TD><FONT COLOR="#2C3E50">&#9670;</FONT></TD><TD ALIGN="LEFT">Composition (trait plein, losange)</TD></TR>
+            <TR><TD><FONT COLOR="#7F8C8D">&#9654;</FONT></TD><TD ALIGN="LEFT">Association (trait pointille)</TD></TR>
+            <TR><TD COLSPAN="2" ALIGN="LEFT">+ public   - private   # protected</TD></TR>
+            </TABLE>
+        >];
+    }
+
+    // === Interface ===
+    subgraph cluster_ui {
+        label="Interface";
+        style="rounded,filled";
+        color="#95A5A6";
+        fontcolor="#555555";
+        fontsize=13;
+        fillcolor="#F9F9F9";
+
+        MainFrm [label="{MainFrm\n: QWidget|- ui : Ui::MainFrm*\l- m_pGameCanvas : GameCanvas*\l|+ MainFrm(QWidget*)\l}",fillcolor="#F2F3F4"];
+    }
+
+    // === Noyau ===
+    subgraph cluster_core {
+        label="Noyau du jeu";
+        style="rounded,filled";
+        color="#4A90D9";
+        fontcolor="#2C5F8A";
+        fontsize=13;
+        fillcolor="#EBF2FA";
+
+        GameCanvas [label="{GameCanvas\n: QObject|- m_pView : GameView*\l- m_pGameCore : GameCore*\l- m_tickTimer : QTimer\l- m_tickInterval : int\l- m_keepTicking : bool\l- m_lastUpdateTime : QElapsedTimer\l|+ createScene() : GameScene*\l+ setCurrentScene(GameScene*)\l+ currentScene() : GameScene*\l+ setHudScene(QGraphicsScene*)\l+ startTick(int)\l+ stopTick()\l+ isTicking() : bool\l+ startMouseTracking()\l+ stopMouseTracking()\l+ currentMousePosition() : QPointF\l+ gameView() : GameView*\l- onInit()\l- onTick()\l}",fillcolor="#D6EAF8"];
+
+        GameCore [label="{GameCore\n: QObject|- m_pGameCanvas : GameCanvas*\l- m_pScene : GameScene*\l- m_pPersonnage : Sprite*\l- m_pStartMenu : StartMenu*\l- m_pGameMenu : GameMenu*\l- pLevel : level*\l- cBoss : boss\l- m_stats : statistiques*\l- m_velocityY : double\l- m_isJumping : bool\l- m_etatPersonnage : EtatPersonnage\l- m_screenShake : bool\l- m_musicBackground : QMediaPlayer*\l- m_musicBackgroundBossFight : QMediaPlayer*\l- m_musicBackgroundCredits : QMediaPlayer*\l- m_soundDeath : QSoundEffect*\l- m_soundJump : QSoundEffect*\l- m_soundWin : QSoundEffect*\l- levelActuel : int\l- cheatModEnabled : bool\l- enabledToPassLevel : bool\l- m_pFadeRect : QGraphicsRectItem*\l- m_pFadeAnimation : QPropertyAnimation*\l- m_pEndCredits : QGraphicsTextItem*\l- m_isTransitioning : bool\l|+ keyPressed(int)\l+ keyReleased(int)\l+ mouseMoved(QPointF)\l+ mouseButtonPressed(QPointF, Qt::MouseButtons)\l+ mouseButtonReleased(QPointF, Qt::MouseButtons)\l+ loadLevel()\l+ resetLevel()\l+ tick(long long)\l+ playAnimation(Sprite*, QStringList, int)\l+ createExplosion(QPointF)\l+ displayInformationAnimation(QString)\l+ clearInformation()\l+ startScreenShake(int)\l+ fadeToNextLevel()\l+ getNbreLevel() : int\l+ showEndCredits()\l- onPlayBossFightMusic()\l- onResumeGame()\l- onRestartLevel()\l- onQuitGame()\l- onChangeLevel()\l}",fillcolor="#D6EAF8"];
+
+        GameScene [label="{GameScene\n: QGraphicsScene|- m_pBackgroundImage : QImage*\l- m_registeredForTickSpriteList : QList Sprite*\l|+ addSpriteToScene(Sprite*)\l+ addSpriteToScene(Sprite*, double, double)\l+ removeSpriteFromScene(Sprite*)\l+ collidingSprites(Sprite*) : QList Sprite*\l+ collidingSprites(QRectF) : QList Sprite*\l+ sprites() : QList Sprite*\l+ spriteAt(QPointF) : Sprite*\l+ createText(QPointF, QString, int, QColor) : QGraphicsSimpleTextItem*\l+ setBackgroundImage(QImage)\l+ setBackgroundColor(QColor)\l+ setWidth(int)\l+ setHeight(int)\l+ registerSpriteForTick(Sprite*)\l+ unregisterSpriteFromTick(Sprite*)\l+ isRegisteredForTick(Sprite*) : bool\l+ isInsideScene(QPointF) : bool\l+ isInsideScene(QRectF) : bool\l+ centerViewOn(Sprite*)\l+ centerViewOn(QPointF)\l+ tick(long long)\l}",fillcolor="#D6EAF8"];
+
+        GameView [label="{GameView\n: QGraphicsView|- m_fitToScreen : bool\l- m_clipScene : bool\l- m_clippingRectUpToDate : bool\l- m_pHudScene : QGraphicsScene*\l|+ setFitToScreenEnabled(bool)\l+ isFitToScreenEnabled() : bool\l+ setClipSceneEnabled(bool)\l+ isClipSceneEnabled() : bool\l+ setHudScene(QGraphicsScene*)\l+ hudScene() : QGraphicsScene*\l+ updateSceneDisplaySize()\l}",fillcolor="#D6EAF8"];
+    }
+
+    // === Entites ===
+    subgraph cluster_entities {
+        label="Entites du jeu";
+        style="rounded,filled";
+        color="#27AE60";
+        fontcolor="#1A7A42";
+        fontsize=13;
+        fillcolor="#EAF7EE";
+
+        Sprite [label="{Sprite\n: QObject, QGraphicsPixmapItem|# m_pParentScene : GameScene*\l- m_pTickHandler : SpriteTickHandler*\l- m_animationList : QList QList QPixmap\l- m_frameDuration : int\l- m_currentAnimationFrame : int\l- m_currentAnimationIndex : int\l- m_emitSignalEOA : bool\l- m_animateOnceOnly : bool\l- m_animationStopLater : bool\l- m_animationTimer : QTimer\l|+ addAnimationFrame(QPixmap)\l+ setCurrentAnimationFrame(int)\l+ currentAnimationFrame() : int\l+ clearAnimationFrames()\l+ showNextAnimationFrame()\l+ setAnimationSpeed(int)\l+ startAnimation()\l+ startAnimation(int)\l+ stopAnimation(AnimationStopMode)\l+ startAnimationOnce(int)\l+ isAnimationRunning() : bool\l+ addAnimation()\l+ clearAnimations()\l+ animationCount() : int\l+ setActiveAnimation(int)\l+ activeAnimationIndex() : int\l+ setEmitSignalEndOfAnimationEnabled(bool)\l+ width() : int\l+ height() : int\l+ left() : int\l+ top() : int\l+ right() : int\l+ bottom() : int\l+ globalBoundingRect() : QRectF\l+ globalShape() : QPainterPath\l+ setParentScene(GameScene*)\l+ setTickHandler(SpriteTickHandler*)\l+ tickHandler() : SpriteTickHandler*\l+ removeTickHandler()\l+ tick(long long)\l+ registerForTick()\l+ unregisterFromTick()\l+ parentScene() : GameScene*\l# collidingSprites() : QList Sprite*\l# collidingSprites(QRectF) : QList Sprite*\l}",fillcolor="#D5F5E3"];
+
+        boss [label="{boss\n: Sprite|- m_dance_animation : QStringList\l- m_idle_animation : QStringList\l- m_attack_animation : QStringList\l- m_walk_animation : QStringList\l- actualBossAnimation : BossAnimation\l|+ getBoss(float) : Sprite*\l+ changeBossAnimation(Sprite*, int, BossAnimation)\l}",fillcolor="#D5F5E3"];
+
+        obstacle [label="{obstacle|+ getPique() : Sprite*\l+ getFlamme() : Sprite*\l+ getLaser() : Sprite*\l+ getLaserNonStop() : Sprite*\l}",fillcolor="#D5F5E3"];
+
+        FinishPoint [label="{FinishPoint|+ getFinishPoint() : Sprite*\l+ changeFinishPointAnimation(Sprite*)\l+ getFinishKey() : Sprite*\l}",fillcolor="#D5F5E3"];
+
+        Trigger [label="{Trigger|- m_zone : QRectF\l- m_type : TriggerType\l- m_callback : function void()\l- m_oneTime : bool\l- m_triggered : bool\l|+ checkTrigger(QRectF) : bool\l+ reset()\l+ isTriggered() : bool\l}",fillcolor="#D5F5E3"];
+    }
+
+    // === Niveau ===
+    subgraph cluster_level {
+        label="Niveau";
+        style="rounded,filled";
+        color="#E67E22";
+        fontcolor="#A85A18";
+        fontsize=13;
+        fillcolor="#FDF3E8";
+
+        level [label="{level\n: QObject|- pObstacle : obstacle*\l- pFinishPoint : FinishPoint*\l- cBoss : boss*\l- m_traps : QList Sprite*\l- m_triggers : QList Trigger*\l- m_platforms : QList Sprite*\l- m_murs : QList Sprite*\l- m_flammes : QList Sprite*\l- m_bosses : QList Sprite*\l- m_level_affichage : QList Sprite*\l- m_movingFloors : QList MovingFloor\l- m_movingPlatforms : QList MovingPlatform\l- m_movingBosses : QList MovingBoss\l- m_activeTimers : QList QTimer*\l- pFinishDoor : Sprite*\l- pFinishKey : Sprite*\l- m_soundBrick : QSoundEffect*\l- m_cleared : bool\l- inversed : bool\l|+ load(GameScene*, Sprite*, int, int)\l+ animationEnd(GameScene*)\l+ clear(GameScene*)\l+ deleteTraps(GameScene*)\l+ getTraps() : QList Sprite*\l+ getBosses() : QList Sprite*\l+ getTriggers() : QList Trigger*\l+ getFinishDoor() : Sprite*\l+ getFinishKey() : Sprite*\l+ updateMovingFloor(Sprite*) : bool\l+ updateMovingPlatforms()\l+ updateMovingBosses()\l+ pauseTimers()\l+ resumeTimers()\l+ playBossFightMusic() [signal]\l}",fillcolor="#FDEBD0"];
+
+        LevelLoader [label="{LevelLoader\n(classe statique)|+ loadLevel(int) : LevelData\l}",fillcolor="#FDEBD0"];
+
+        LevelData [label="{LevelData\n(struct)|+ playerStart : QPointF\l+ spikes : QList QPointF\l+ fire : QList QPointF\l+ finishDoor : QPointF\l+ finishKey : QPointF\l+ platforms : QList QPointF\l+ triggers : QList TriggerData\l+ bosses : QList BossData\l|}",fillcolor="#FDEBD0"];
+    }
+
+    // === Menus ===
+    subgraph cluster_menus {
+        label="Menus";
+        style="rounded,filled";
+        color="#C0392B";
+        fontcolor="#8B2A1F";
+        fontsize=13;
+        fillcolor="#FBEAE8";
+
+        StartMenu [label="{StartMenu\n: QObject|- m_pScene : GameScene*\l- m_pFallbackBackground : QGraphicsRectItem*\l- m_pBackground : QGraphicsPixmapItem*\l- m_pTitle : QGraphicsSimpleTextItem*\l- m_buttons : QList MenuButton\l- m_selectedIndex : int\l- m_isVisible : bool\l|+ show()\l+ hide()\l+ handleClick(QPointF)\l+ handleKeyPress(int)\l+ isVisible() : bool\l+ startGame() [signal]\l+ quitGame() [signal]\l- createElements()\l- updateSelection(int)\l- activateSelected()\l}",fillcolor="#FADBD8"];
+
+        GameMenu [label="{GameMenu\n: QObject|- m_pScene : GameScene*\l- m_isVisible : bool\l- m_selectedButtonIndex : int\l- nbreLVL : int\l- buttonChangeLevel : bool\l- m_stats : statistiques*\l- m_buttons : QList MenuButton\l- m_pBackground : QGraphicsRectItem*\l- m_pTitle : QGraphicsSimpleTextItem*\l|+ show()\l+ hide()\l+ isVisible() : bool\l+ handleClick(QPointF)\l+ handleKeyPress(int)\l+ updateStats(statistiques*)\l+ getNewLevel() : QString\l+ resumeGame() [signal]\l+ restartLevel() [signal]\l+ quitGame() [signal]\l+ changeLevel() [signal]\l- createMenuElements()\l- updateButtonSelection(int)\l- activateSelectedButton()\l}",fillcolor="#FADBD8"];
+
+        statistiques [label="{statistiques|+ nbreMort : int\l+ LVLatteint : QList bool\l- debut : steady_clock::time_point\l- fin : steady_clock::time_point\l- timerEnCours : bool\l- m_accumulatedSeconds : int\l|+ levelComplete(int)\l+ startTimer()\l+ stopTimer()\l+ reset()\l+ getTotalSeconds() : int\l+ getTotalTime(int) : QList int\l}",fillcolor="#FADBD8"];
+    }
+
+    // === Tick Handlers ===
+    subgraph cluster_tick {
+        label="Tick Handlers";
+        style="rounded,filled";
+        color="#8E44AD";
+        fontcolor="#6C2D84";
+        fontsize=13;
+        fillcolor="#F3EAF7";
+
+        SpriteTickHandler [label="{SpriteTickHandler\n(abstract)|# m_pParentSprite : Sprite*\l|+ setParentSprite(Sprite*)\l+ init()\l+ tick(long long) = 0\l}",fillcolor="#E8DAEF"];
+
+        FollowerTickHandler [label="{FollowerTickHandler\n(abstract)\n: SpriteTickHandler|# m_pSpriteToFollow : Sprite*\l|}",fillcolor="#E8DAEF"];
+
+        ElasticFollowerTickHandler [label="{ElasticFollower\n: FollowerTickHandler|- m_initialDistance : int\l- m_elasticTension : float\l- m_elasticity : float\l|+ init()\l+ tick(long long)\l+ elasticity() : float\l+ setElasticity(float)\l}",fillcolor="#E8DAEF"];
+
+        RigidFollowerTickHandler [label="{RigidFollower\n: FollowerTickHandler|- m_posQueue : QQueue QPointF\l- m_delayMillisecs : int\l- m_shiftAmount : int\l|+ tick(long long)\l}",fillcolor="#E8DAEF"];
+    }
+
+    // === HERITAGE (trait plein, fleche vide) ===
+    edge [arrowhead=empty, style=solid, color="#333333", penwidth=1.5, weight=10];
+    boss -> Sprite;
+    FollowerTickHandler -> SpriteTickHandler;
+    ElasticFollowerTickHandler -> FollowerTickHandler;
+    RigidFollowerTickHandler -> FollowerTickHandler;
+
+    // === COMPOSITION (losange cote conteneur) ===
+    edge [arrowtail=diamond, arrowhead=none, dir=both, style=solid, color="#2C3E50", penwidth=1.2, labeldistance=2.5, labelangle=30, weight=5];
+    MainFrm -> GameCanvas [headlabel="1"];
+    GameCanvas -> GameCore [headlabel="1"];
+    GameCanvas -> GameScene [headlabel="0..*"];
+    GameCore -> level [headlabel="1"];
+    level -> obstacle [headlabel="1"];
+    level -> FinishPoint [headlabel="1"];
+    level -> boss [headlabel="1"];
+    level -> Trigger [headlabel="0..*"];
+
+    // Compositions GameCore -> Menus : constraint=false pour eviter de tirer les menus dans le rang de GameCore
+    edge [arrowtail=diamond, arrowhead=none, dir=both, style=solid, color="#2C3E50", penwidth=1.2, labeldistance=2.5, labelangle=30, weight=2, constraint=false];
+    GameCore -> StartMenu [headlabel="1"];
+    GameCore -> GameMenu [headlabel="1"];
+    GameCore -> statistiques [headlabel="1"];
+
+    // === ASSOCIATION (trait pointille) ===
+    edge [arrowhead=open, style=dashed, color="#7F8C8D", penwidth=1.0, labeldistance=2.5, labelangle=30, weight=1, constraint=false];
+    MainFrm -> GameView [headlabel="1"];
+    GameCanvas -> GameView [headlabel="1"];
+    GameCore -> Sprite [label="personnage"];
+    GameCore -> GameScene [headlabel="1"];
+    level -> LevelLoader [label="utilise"];
+    LevelLoader -> LevelData [label="retourne"];
+    StartMenu -> GameScene [headlabel="1"];
+    GameMenu -> GameScene [headlabel="1"];
+    GameMenu -> statistiques [label="lit", constraint=true];
+    Sprite -> SpriteTickHandler [headlabel="0..1"];
+    Sprite -> GameScene [headlabel="1"];
+}
+@enddot
+
+*/

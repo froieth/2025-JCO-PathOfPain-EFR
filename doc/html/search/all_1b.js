@@ -449,5 +449,6 @@ var searchData=
   ['_7eqxmlstreamreader_446',['~QXmlStreamReader',['https://doc.qt.io/qt-6/qxmlstreamreader.html#dtor.QXmlStreamReader',1,'QXmlStreamReader']]],
   ['_7eqxmlstreamwriter_447',['~QXmlStreamWriter',['https://doc.qt.io/qt-6/qxmlstreamwriter.html#dtor.QXmlStreamWriter',1,'QXmlStreamWriter']]],
   ['_7esprite_448',['~Sprite',['../class_sprite.html#a3c755f9671770919be9eb24f48d52067',1,'Sprite']]],
-  ['_7espritetickhandler_449',['~SpriteTickHandler',['../class_sprite_tick_handler.html#a1cb7fb2faf22b20c4c029e3c7ab08bda',1,'SpriteTickHandler']]]
+  ['_7espritetickhandler_449',['~SpriteTickHandler',['../class_sprite_tick_handler.html#a1cb7fb2faf22b20c4c029e3c7ab08bda',1,'SpriteTickHandler']]],
+  ['_7estartmenu_450',['~StartMenu',['../class_start_menu.html#a0586b30fd5cedbb22ad3a22c98913481',1,'StartMenu']]]
 ];
